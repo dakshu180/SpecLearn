@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+body, html {
+  margin: 0; padding: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+  background-size: 400% 400%;
+  animation: gradientChange 20s ease infinite;
+  color: #3b0b0b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@keyframes gradientChange {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.assignments-container {
+  max-width: 850px;
+  width: 90%;
+  background: rgba(255, 244, 230, 0.95);
+  border-radius: 25px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 0 35px rgba(255, 140, 110, 0.7);
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeInScale 1.6s ease forwards;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.animated-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #7c2800;
+  text-shadow: 0 0 10px #ffbba8;
+  animation: pulseText 4s ease-in-out infinite;
+}
+
+#logoutBtn {
+  background: #ff4444;
+  border: none;
+  border-radius: 26px;
+  color: white;
+  font-weight: 700;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff5b5bcc;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  user-select: none;
+}
+
+#logoutBtn:hover {
+  background: #cc3b3b;
+  transform: scale(1.06);
+  box-shadow: 0 0 35px #ff7f7fdd;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin-top: 0;
+  font-weight: 700;
+  color: #a2430f;
+  margin-bottom: 1rem;
+}
+
+ul {
+  padding-left: 1.5rem;
+  max-height: 140px;
+  overflow-y: auto;
+  color: #5a2611;
+  font-size: 1.05rem;
+  list-style-type: disc;
+}
+
+ul li {
+  margin-bottom: 0.6rem;
+  cursor: default;
+  transition: color 0.3s ease;
+}
+
+ul li:hover {
+  color: #d97b59;
+}
+
+form label,
+form select,
+form input,
+form textarea,
+form button {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+form select,
+form input,
+form textarea {
+  font-size: 1.1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 18px;
+  border: 1px solid #d2691e;
+  outline: none;
+  background: #fcebd8;
+  color: #8c3c12;
+  box-shadow: inset 0 1px 5px #f3a25d;
+  transition: box-shadow 0.3s ease;
+}
+
+form select:focus,
+form input:focus,
+form textarea:focus {
+  box-shadow: 0 0 10px 2px #f7b87a;
+}
+
+form button {
+  margin-top: 2rem;
+  background-color: #d34a0f;
+  color: white;
+  font-weight: 700;
+  padding: 0.85rem 1.7rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 28px #d4460e;
+  transition: background-color 0.4s ease, transform 0.3s ease;
+}
+
+form button:hover {
+  background-color: #ba3e0c;
+  transform: scale(1.05);
+  box-shadow: 0 0 40px #e06521cc;
+}
+
+#submitMessage {
+  margin-top: 1rem;
+  font-weight: 700;
+  min-height: 1.5em;
+  color: green;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  from {opacity: 0; transform: scale(0.85);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes pulseText {
+  0%, 100% {opacity: 1;}
+  50% {opacity: 0.6;}
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .assignments-container {
+    padding: 2rem 1rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+}

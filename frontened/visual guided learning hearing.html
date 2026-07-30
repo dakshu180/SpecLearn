@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Guided Learning - Hearing Mode</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f1fbfc, #e5f2ff);
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    color: #1a2447;
+  }
+  .container {
+    max-width: 720px;
+    background: white;
+    border-radius: 28px;
+    padding: 2.2rem 2.7rem 3rem 2.7rem;
+    box-shadow: 0 0 32px #a4caffc9;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.75rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #245f9b;
+    user-select:none;
+  }
+  #progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #cce2f4;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 1.8rem;
+  }
+  #progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #60a0ff, #3a74e0);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  #step-container {
+    font-weight: 600;
+    font-size: 1.18rem;
+    line-height: 1.6;
+    min-height: 140px;
+    user-select: text;
+  }
+  #step-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1.7rem;
+    margin-bottom: 0.6rem;
+    color: #2a4389;
+  }
+  .controls {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .btn {
+    background: #3a75e0;
+    color: white;
+    font-weight: 900;
+    border: none;
+    border-radius: 24px;
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  .btn:disabled {
+    background: #a4b8e6;
+    cursor: not-allowed;
+  }
+  .btn:hover:not(:disabled) {
+    background-color: #2c509d;
+  }
+  .step-image {
+    margin-top: 1rem;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 5px 28px #bfc7f0bb;
+  }
+
+  /* Animation for step changes */
+  #step-container.fade {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #step-container.visible {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-labelledby="mainHeading">
+  <h1 id="mainHeading">Visual Guided Learning Module</h1>
+  <div id="progress-bar" aria-label="Learning progress">
+    <div id="progress-fill"></div>
+  </div>
+  <div id="step-container" class="visible" tabindex="0" aria-live="polite" aria-atomic="true">
+    <h2 id="step-title"></h2>
+    <p id="step-text"></p>
+    <img id="step-image" class="step-image" alt="" />
+  </div>
+
+  <div class="controls">
+    <button id="prev-btn" class="btn" aria-label="Previous step">← Back</button>
+    <button id="next-btn" class="btn" aria-label="Next step">Next →</button>
+  </div>
+</div>
+
+<script>
+  const steps = [
+    {
+      title: "Introduction to Photosynthesis",
+      text: "Learn how plants convert sunlight into energy through a chemical process called photosynthesis.",
+      image: "https://cdn.pixabay.com/photo/2014/04/02/10/03/plants-304075_640.png",
+      alt: "Illustration of green leaf and sunlight"
+    },
+    {
+      title: "Light Dependent Reaction",
+      text: "The light-dependent reactions take place in the thylakoid membranes, where solar energy is converted to chemical energy.",
+      image: "https://cdn.pixabay.com/photo/2017/04/25/12/10/sunlight-2255541_640.png",
+      alt: "Sunlight rays shining on plant"
+    },
+    {
+      title: "Calvin Cycle Explained",
+      text: "The Calvin Cycle uses the chemical energy to produce glucose from carbon dioxide and water.",
+      image: "https://cdn.pixabay.com/photo/2018/04/18/18/46/sugar-3334726_640.jpg",
+      alt: "Close up of sugar molecules"
+    },
+    {
+      title: "Importance & Benefits",
+      text: "Photosynthesis is vital for life on earth as it provides oxygen and is the base of the food chain.",
+      image: "https://cdn.pixabay.com/photo/2018/07/28/08/52/flowers-3566306_640.jpg",
+      alt: "Blooming flower field"
+    },
+    {
+      title: "Summary & Quiz",
+      text: "Ready to test your knowledge? Proceed to the quiz for photosynthesis!",
+      image: "https://cdn.pixabay.com/photo/2017/04/09/18/30/question-mark-2215896_640.png",
+      alt: "Illustration of question mark on chalkboard"
+    }
+  ];
+
+  let currentStep = 0;
+
+  const stepTitle = document.getElementById('step-title');
+  const stepText = document.getElementById('step-text');
+  const stepImage = document.getElementById('step-image');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const progressFill = document.getElementById('progress-fill');
+  const stepContainer = document.getElementById('step-container');
+
+  function renderStep(stepIndex) {
+    stepContainer.classList.remove('visible');
+    setTimeout(() => {
+      const step = steps[stepIndex];
+      stepTitle.textContent = step.title;
+      stepText.textContent = step.text;
+      stepImage.src = step.image;
+      stepImage.alt = step.alt;
+      progressFill.style.width = `${((stepIndex + 1) / steps.length) * 100}%`;
+      stepContainer.classList.add('visible');
+      prevBtn.disabled = stepIndex === 0;
+      nextBtn.textContent = (stepIndex === steps.length - 1) ? "Go to Quiz →" : "Next →";
+      nextBtn.setAttribute('aria-label', (stepIndex === steps.length -1) ? "Go to Quiz page" : "Next step");
+    }, 400);
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if(currentStep > 0) {
+      currentStep--;
+      renderStep(currentStep);
+      stepContainer.focus();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if(currentStep < steps.length - 1) {
+      currentStep++;
+      renderStep(currentStep);
+      stepContainer.focus();
+    } else {
+      // Redirect to quiz page
+      window.location.href = 'hearing-accessible-quiz.html'; 
+    }
+  });
+
+  renderStep(currentStep);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scholarship Application - Accessible Online School</title>
+  <link rel="stylesheet" href="scholarship.css" />
+</head>
+<body>
+  <main class="scholarship-container" role="main" aria-label="Scholarship application and status">
+    <header>
+      <h1 class="animated-title">Scholarship Application Portal 🎓</h1>
+      <button id="logoutBtn" aria-label="Logout from scholarship page">Logout</button>
+    </header>
+
+    <section class="application-section" aria-label="Scholarship Application Form" tabindex="0">
+      <h2>Apply for Scholarship</h2>
+      <form id="scholarshipForm" novalidate>
+        <label for="guardianName">Guardian/Parent Name:</label>
+        <input type="text" id="guardianName" name="guardianName" required autocomplete="name" />
+
+        <label for="annualIncome">Annual Family Income (INR):</label>
+        <input type="number" id="annualIncome" name="annualIncome" required min="0" />
+
+        <label for="documents">Upload Supporting Documents:</label>
+        <input type="file" id="documents" name="documents" multiple accept=".pdf,.jpg,.jpeg,.png" />
+
+        <button type="submit" aria-label="Submit Scholarship Application">Submit Application</button>
+      </form>
+
+      <p id="appMessage" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="status-section" aria-label="Scholarship Application Status" tabindex="0">
+      <h2>Your Scholarship Status</h2>
+      <p id="scholarshipStatus">"You have applied for 1 scholarship yet"</p>
+  	<a href="exam.html"><span class="emoji">🎓</span>Check It</a>
+	</section>
+  </main>
+
+  <script src="scholarship.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scholarship Registration</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+  h1 {
+    margin-bottom: 1.5rem;
+    color: #773cff;
+  }
+  label {
+    font-weight: 600;
+    margin-top: 1.2rem;
+    display: block;
+  }
+  input, select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.4rem;
+    border-radius: 12px;
+    border: 2px solid #d1a8ff;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+  input:focus, select:focus {
+    border-color: #773cff;
+  }
+  button {
+    margin-top: 2rem;
+    width: 100%;
+    background-color: #773cff;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 1rem;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button:hover {
+    background-color: #5f2dcf;
+  }
+</style>
+</head>
+<body>
+<script>
+  document.getElementById('scholarshipForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    // Simple validation passed, auto-approval simulated
+    // Data can be saved to localStorage or sent to backend here if needed
+
+    // Redirect immediately to exam details page
+    window.location.href = 'exam.html';
+  });
+</script>
+</body>
+</html>

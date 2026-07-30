@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spec EduKids Sign Language Learning Hub</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #e4f1ff, #f9fcff);
+      color: #1d3557;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 30px;
+      padding: 2rem 2.8rem;
+      box-shadow: 0 0 35px #8aaaff50;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 2.9rem;
+      color: #1a3c6e;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    #searchBar {
+      padding: 0.75rem 1.4rem;
+      border-radius: 24px;
+      border: 2px solid #7ca6e5;
+      width: 100%;
+      max-width: 420px;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    #searchBar:focus {
+      border-color: #345db4;
+      outline: none;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+      gap: 1.45rem;
+    }
+    .video-card {
+      border-radius: 18px;
+      box-shadow: 0 0 22px #abc2ff88;
+      overflow: hidden;
+      background: #e7f1ff;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+    .video-card:hover {
+      box-shadow: 0 0 37px #5577ffcc;
+      transform: scale(1.05);
+    }
+    .video-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 18px 18px 0 0;
+      background-color: #cbdfff;
+    }
+    .video-info {
+      padding: 1rem 1.2rem;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .video-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 0.6rem 0;
+      color: #2f457c;
+    }
+    .video-desc {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #4b5878;
+    }
+
+    /* Modal styles */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 20, 50, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+    }
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      width: 90vw;
+      max-width: 640px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 0 48px #2e5bff99;
+      padding: 1rem;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 22px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2e5bff;
+      cursor: pointer;
+      user-select: none;
+    }
+    iframe {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      border: none;
+    }
+    @media(max-width: 480px) {
+      .video-thumb {
+        height: 140px;
+      }
+      iframe {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Sign Language Learning Hub">
+    <h1>Spec EduKids Sign Language Hub 👐</h1>
+    <input id="searchBar" type="search" aria-label="Search Sign Language videos" placeholder="Search signs, topics..." />
+
+    <div class="video-grid" id="videoGrid" role="list" aria-live="polite" aria-atomic="true">
+      <!-- Cards dynamically inserted here -->
+    </div>
+
+    <!-- Modal for playing videos -->
+    <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <div class="modal-content">
+        <div class="modal-close" id="modalClose" tabindex="0" role="button" aria-label="Close video">&#10006;</div>
+        <h2 id="modalTitle"></h2>
+        <iframe id="modalIframe" src="" allowfullscreen title="Sign Language Video"></iframe>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const videos = [
+    {title: "Hello in Sign Language", desc: "Learn how to say 'Hello'.", thumb: "https://i.ytimg.com/vi/vs9s8t3MRYo/hqdefault.jpg", url: "https://www.youtube.com/embed/vs9s8t3MRYo"},
+    {title: "Thank You Sign", desc: "Express 'Thank You' in sign language.", thumb: "https://i.ytimg.com/vi/XrYX3TFPPgo/hqdefault.jpg", url: "https://www.youtube.com/embed/XrYX3TFPPgo"},
+    {title: "Alphabet A-Z", desc: "American Sign Language Alphabet basics.", thumb: "https://i.ytimg.com/vi/OJRXOGeuF48/hqdefault.jpg", url: "https://www.youtube.com/embed/OJRXOGeuF48"},
+    {title: "Numbers 1-10", desc: "Counting from one to ten in sign language.", thumb: "https://i.ytimg.com/vi/7Q_D_--WAi0/hqdefault.jpg", url: "https://www.youtube.com/embed/7Q_D_--WAi0"},
+    {title: "Basic Greetings", desc: "Common greetings and polite phrases.", thumb: "https://i.ytimg.com/vi/pCs02mmYL9o/hqdefault.jpg", url: "https://www.youtube.com/embed/pCs02mmYL9o"},
+    {title: "Feelings & Emotions", desc: "Signs for emotions and how you feel.", thumb: "https://i.ytimg.com/vi/wYGk_oC8eGE/hqdefault.jpg", url: "https://www.youtube.com/embed/wYGk_oC8eGE"}
+  ];
+
+  const videoGrid = document.getElementById('videoGrid');
+  const searchBar = document.getElementById('searchBar');
+  const modal = document.getElementById('videoModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalIframe = document.getElementById('modalIframe');
+  const modalDesc = document.getElementById('modalDesc');
+
+  function createVideoCard(video, index) {
+    const card = document.createElement('div');
+    card.className = "video-card";
+    card.setAttribute('role', 'listitem');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Play video: ${video.title}`);
+    card.innerHTML = `
+      <img src="${video.thumb}" alt="${video.title} thumbnail" class="video-thumb" />
+      <div class="video-info">
+        <h3 class="video-title">${video.title}</h3>
+        <p class="video-desc">${video.desc}</p>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(index));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(index);
+      }
+    });
+    return card;
+  }
+
+  function renderVideos(filter = '') {
+    videoGrid.innerHTML = '';
+    const filtered = videos.filter(v =>
+      v.title.toLowerCase().includes(filter.toLowerCase()) ||
+      v.desc.toLowerCase().includes(filter.toLowerCase())
+    );
+    if(filtered.length === 0){
+      videoGrid.innerHTML = '<p style="color:#5577a4;">No videos found for your search.</p>';
+      return;
+    }
+    filtered.forEach((video, idx) => videoGrid.appendChild(createVideoCard(video, idx)));
+  }
+
+  searchBar.addEventListener('input', (e) => {
+    renderVideos(e.target.value);
+  });
+
+  function openModal(idx) {
+    modalTitle.textContent = videos[idx].title;
+    modalDesc.textContent = videos[idx].desc;
+    modalIframe.src = videos[idx].url + "?autoplay=1&rel=0";
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('show');
+    modalClose.focus();
+  }
+
+  function closeModal() {
+    modal.setAttribute('aria-hidden', 'true');
+    modal.classList.remove('show');
+    modalIframe.src = "";
+    searchBar.focus();
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalClose.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      closeModal();
+    }
+  });
+
+  modal.addEventListener('click', e => {
+    if(e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && modal.classList.contains('show')) {
+      closeModal();
+    }
+  });
+
+  renderVideos();
+</script>
+</body>
+</html>

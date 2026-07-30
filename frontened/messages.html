@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Messages - Accessible Online School</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff, #d9eaff);
+      font-family: 'Nunito', sans-serif;
+      color: #263859;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      user-select: none;
+    }
+
+    header {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #204a87;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-shadow: 0 0 10px #a2c8f7cc;
+      user-select: none;
+    }
+
+    main {
+      max-width: 750px;
+      width: 100%;
+      background: white;
+      border-radius: 24px;
+      padding: 3rem 3rem 4rem;
+      box-shadow: 0 15px 45px #a0bcedaa;
+      animation: fadeInUp 1.3s ease forwards;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message-list {
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 1rem;
+    }
+
+    .message {
+      background-color: #e8f1fb;
+      border-radius: 15px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 18px #9abefeb7;
+      font-weight: 600;
+      color: #244070;
+      line-height: 1.4;
+      user-select: text;
+      transition: background-color 0.3s ease;
+    }
+
+    .message:hover, .message:focus {
+      background-color: #c9deff;
+      outline: none;
+      box-shadow: 0 0 28px #8db8ffcc;
+    }
+
+    .message-header {
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+      color: #1d3557;
+    }
+
+    .message-date {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: #5274a9;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0eefe;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #99bbf1;
+      border-radius: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      main {
+        padding: 2rem 1.5rem 3rem;
+      }
+      header {
+        font-size: 2rem;
+      }
+      .message-header {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>Teacher Messages 📬</header>
+
+<main role="main" tabindex="0" aria-label="Messages from teachers">
+  <div class="message-list" role="list">
+    <article class="message" role="listitem" tabindex="0" aria-label="Message from Ms. Sharma">
+      <div class="message-header">Mr. Satyam Shrigopal</div>
+      <div class="message-date" datetime="2025-11-13T10:30">Nov 13, 2025, 10:30 AM</div>
+      <div class="message-content">Rohan has shown excellent progress in mathematics this term. Keep encouraging him!</div>
+    </article>
+    <article class="message" role="listitem" tabindex="0" aria-label="Message from Mr. Gupta">
+      <div class="message-header">Mr. Daksh</div>
+      <div class="message-date" datetime="2025-11-12T15:00">Nov 12, 2025, 3:00 PM</div>
+      <div class="message-content">Reminder: School will be closed on November 22 for the local holiday.</div>
+    </article>
+    <article class="message" role="listitem" tabindex="0" aria-label="Message from Mrs. Singh">
+      <div class="message-header">Mr. Saksham Verma</div>
+      <div class="message-date" datetime="2025-11-10T18:00">Nov 10, 2025, 6:00 PM</div>
+      <div class="message-content">Please check your child's homework folder daily for notes and feedback.</div>
+    </article>
+  </div>
+</main>
+
+</body>
+</html>

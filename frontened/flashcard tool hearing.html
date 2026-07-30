@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Flashcards - Hearing Accessibility</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #e0faff, #d1f4ff);
+    margin: 0;
+    padding: 2.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #1c3464;
+  }
+  .container {
+    max-width: 450px;
+    width: 95vw;
+    background: white;
+    border-radius: 32px;
+    padding: 2.8rem 3.2rem;
+    box-shadow: 0 0 32px #8bbbffbb;
+    box-sizing: border-box;
+    text-align: center;
+    user-select: none;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 2.8rem;
+    margin-bottom: 2rem;
+    color: #2263c0;
+  }
+  #flashcard {
+    width: 100%;
+    height: 220px;
+    background: #eff8ff;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px #5079d421;
+    cursor: pointer;
+    perspective: 1000px;
+    margin-bottom: 1.9rem;
+    position: relative;
+  }
+  .card-face {
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.7rem;
+    font-weight: 700;
+    padding: 1.4rem 1.6rem;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0; left: 0;
+  }
+  .front {
+    background: #d0eaff;
+    color: #1c3464;
+    transform: rotateY(0deg);
+  }
+  .back {
+    background: #2774ff;
+    color: #f0f8ff;
+    transform: rotateY(180deg);
+    text-align: center;
+  }
+  #flashcard.flipped .front {
+    transform: rotateY(-180deg);
+  }
+  #flashcard.flipped .back {
+    transform: rotateY(0deg);
+  }
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+  }
+  button {
+    background: #2865d7;
+    border: none;
+    color: white;
+    padding: 0.9rem 1.8rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    border-radius: 26px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background: #154a9b;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Hearing Accessible Flashcard Learning">
+  <h1>Flashcards 📚</h1>
+
+  <div id="flashcard" tabindex="0" aria-live="polite" aria-atomic="true" aria-label="Flashcard. Press Enter or Space to flip.">
+    <div class="card-face front"></div>
+    <div class="card-face back"></div>
+  </div>
+
+  <div class="buttons">
+    <button id="prevBtn" aria-label="Previous flashcard">← Previous</button>
+    <button id="nextBtn" aria-label="Next flashcard">Next →</button>
+  </div>
+</div>
+
+<script>
+  const flashcard = document.getElementById('flashcard');
+  const frontFace = flashcard.querySelector('.front');
+  const backFace = flashcard.querySelector('.back');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  const cards = [
+    {front: "H2O", back: "Water - chemical formula"},
+    {front: "CO2", back: "Carbon dioxide - important for photosynthesis"},
+    {front: "Hexagon", back: "A polygon with 6 sides"},
+    {front: "Mars", back: "Known as the Red Planet"},
+    {front: "12 x 12", back: "144"},
+  ];
+
+  let currentIndex = 0;
+  let flipped = false;
+
+  function renderCard(index) {
+    flipped = false;
+    flashcard.classList.remove('flipped');
+    frontFace.textContent = cards[index].front;
+    backFace.textContent = cards[index].back;
+    flashcard.focus();
+  }
+
+  flashcard.addEventListener('click', () => {
+    flipped = !flipped;
+    flashcard.classList.toggle('flipped');
+  });
+
+  flashcard.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      flipped = !flipped;
+      flashcard.classList.toggle('flipped');
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+    renderCard(currentIndex);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % cards.length;
+    renderCard(currentIndex);
+  });
+
+  renderCard(currentIndex);
+</script>
+
+</body>
+</html>

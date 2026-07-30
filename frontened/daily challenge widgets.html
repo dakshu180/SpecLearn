@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SpecLearn Daily Learning Challenge Based on Class</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+
+  body {
+    margin: 0;
+    padding: 2rem;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f7f9fc, #ddeeff);
+    color: #16325c;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    background: white;
+    max-width: 460px;
+    border-radius: 28px;
+    box-shadow: 0 6px 24px rgba(66, 133, 244, 0.24);
+    padding: 2.2rem;
+  }
+
+  h2 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.3rem;
+    margin-bottom: 0.8rem;
+    color: #276ef1;
+    user-select: none;
+    text-align: center;
+  }
+
+  .select-class {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    padding: 0.55rem 0.8rem;
+    width: 100%;
+    border-radius: 18px;
+    border: 2px solid #8ba7ea;
+  }
+
+  .challenge-question {
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: #eff4ff;
+    border-radius: 20px;
+    padding: 1.1rem 1.4rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px #b6cefb;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(18px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .timer {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1.4rem;
+    user-select: none;
+    color: #2a3f6d;
+    text-align: center;
+  }
+
+  .answer-section {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.3rem;
+  }
+
+  input.answer-input {
+    flex: 1;
+    padding: 0.8rem 1.2rem;
+    font-size: 1.15rem;
+    border-radius: 20px;
+    border: 2px solid #8ca7ff;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  input.answer-input:focus {
+    border-color: #3b5de7;
+    box-shadow: 0 0 9px #3b5de7aa;
+  }
+
+  button.submit-btn {
+    padding: 0.85rem 1.6rem;
+    background: #548aff;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease;
+  }
+
+  button.submit-btn:hover {
+    background: #3b5de7;
+  }
+
+  .feedback {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2a6a31;
+    min-height: 1.6rem;
+    margin-bottom: 1.6rem;
+    user-select: none;
+    text-align: center;
+  }
+
+  .feedback.incorrect {
+    color: #b82e2e;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="region" aria-label="Daily Learning Challenge with class based questions">
+  <h2>Daily Learning Challenge</h2>
+  <label for="classSelector">Select Your Class</label>
+  <select id="classSelector" class="select-class" aria-required="true" aria-label="Choose your class">
+    <option value="" disabled selected>Select your class range</option>
+    <option value="1-5">Class 1-5</option>
+    <option value="6-8">Class 6-8</option>
+    <option value="9-10">Class 9-10</option>
+    <option value="11-12">Class 11-12</option>
+  </select>
+
+  <div class="challenge-question" id="challengeQuestion" tabindex="0" aria-live="polite" aria-atomic="true">Please select your class above to get started.</div>
+  <div class="timer" id="countdownTimer" aria-live="assertive"></div>
+
+  <div class="answer-section">
+    <input class="answer-input" id="answerInput" aria-label="Type your answer here" type="text" autocomplete="off" disabled />
+    <button class="submit-btn" id="submitAnswerBtn" aria-label="Submit answer" disabled>Submit</button>
+  </div>
+
+  <div class="feedback" id="feedbackMessage" aria-live="polite"></div>
+</div>
+
+<script>
+  const questionData = {
+    "1-5": [
+      { question: "What is 5 + 7?", answer: "12" },
+      { question: "What color do you get when you mix red and white?", answer: "Pink" },
+      { question: "How many legs does a spider have?", answer: "8" }
+    ],
+    "6-8": [
+      { question: "Solve for x: 2x + 3 = 11", answer: "4" },
+      { question: "What is the boiling point of water in Celsius?", answer: "100" },
+      { question: "Name the process plants use to make food.", answer: "Photosynthesis" }
+    ],
+    "9-10": [
+      { question: "What is the formula for acceleration?", answer: "Change in velocity divided by time" },
+      { question: "Who wrote 'Macbeth'?", answer: "Shakespeare" },
+      { question: "What is the chemical symbol for Gold?", answer: "Au" }
+    ],
+    "11-12": [
+      { question: "Define Newton's Second Law of Motion.", answer: "Force equals mass times acceleration" },
+      { question: "Explain the significance of Mendel's laws in genetics.", answer: "They describe inheritance patterns" },
+      { question: "What is the integral of sin(x) dx?", answer: "-cos(x) + C" }
+    ]
+  };
+
+  const classSelector = document.getElementById('classSelector');
+  const challengeQuestionEl = document.getElementById('challengeQuestion');
+  const answerInputEl = document.getElementById('answerInput');
+  const submitAnswerBtn = document.getElementById('submitAnswerBtn');
+  const feedbackMessageEl = document.getElementById('feedbackMessage');
+  const countdownTimerEl = document.getElementById('countdownTimer');
+
+  let currentChallenge = null;
+  const CHALLENGE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
+
+  classSelector.addEventListener('change', () => {
+    loadChallengeForClass(classSelector.value);
+  });
+
+  submitAnswerBtn.addEventListener('click', () => {
+    if(!answerInputEl.value.trim()) {
+      feedbackMessageEl.textContent = "Please enter your answer.";
+      feedbackMessageEl.classList.add('incorrect');
+      return;
+    }
+    checkAnswer(answerInputEl.value.trim());
+  });
+
+  function loadChallengeForClass(classRange) {
+    const stored = JSON.parse(localStorage.getItem('dailyChallengeData') || '{}');
+    const now = Date.now();
+
+    // Check stored challenge for today
+    if(stored.classRange === classRange && now - stored.startTime < CHALLENGE_DURATION) {
+      displayChallenge(stored.challenge);
+    } else {
+      // Pick new challenge from class pool
+      const questionPool = questionData[classRange] || [];
+      if(questionPool.length === 0) {
+        challengeQuestionEl.textContent = "No challenges available for selected class yet.";
+        answerInputEl.disabled = true;
+        submitAnswerBtn.disabled = true;
+        return;
+      }
+      const challenge = questionPool[Math.floor(Math.random() * questionPool.length)];
+      localStorage.setItem('dailyChallengeData', JSON.stringify({
+        classRange,
+        startTime: now,
+        challenge
+      }));
+      displayChallenge(challenge);
+    }
+    startCountdown();
+  }
+
+  function displayChallenge(challenge) {
+    currentChallenge = challenge;
+    challengeQuestionEl.textContent = challenge.question;
+    answerInputEl.disabled = false;
+    submitAnswerBtn.disabled = false;
+    answerInputEl.value = '';
+    feedbackMessageEl.textContent = '';
+    feedbackMessageEl.classList.remove('incorrect');
+  }
+
+  function checkAnswer(userAnswer) {
+    if(!currentChallenge) return;
+    if(userAnswer.toLowerCase() === currentChallenge.answer.toLowerCase()) {
+      feedbackMessageEl.textContent = "✔️ Correct! Well done!";
+      feedbackMessageEl.classList.remove('incorrect');
+      saveResult(true);
+    } else {
+      feedbackMessageEl.textContent = "❌ That's not correct. Try again!";
+      feedbackMessageEl.classList.add('incorrect');
+      saveResult(false);
+    }
+  }
+
+  function saveResult(isCorrect) {
+    const results = JSON.parse(localStorage.getItem('dailyChallengeResults') || '[]');
+    const today = new Date().toLocaleDateString();
+    // Push new result if not already saved today
+    const exists = results.some(r => r.date === today);
+    if(!exists) {
+      results.push({ date: today, correct: isCorrect, question: currentChallenge.question });
+      if(results.length > 7) results.shift(); // keep last 7
+      localStorage.setItem('dailyChallengeResults', JSON.stringify(results));
+    }
+  }
+
+  function startCountdown() {
+    const stored = JSON.parse(localStorage.getItem('dailyChallengeData') || '{}');
+    if(!stored.startTime) {
+      countdownTimerEl.textContent = '';
+      return;
+    }
+    const endTime = stored.startTime + CHALLENGE_DURATION;
+
+    function updateTimer() {
+      const now = Date.now();
+      let diff = endTime - now;
+      if(diff <= 0) {
+        countdownTimerEl.textContent = "⏳ New challenge coming soon!";
+        answerInputEl.disabled = true;
+        submitAnswerBtn.disabled = true;
+        return;
+      }
+      const hrs = Math.floor(diff / (3600000));
+      diff %= 3600000;
+      const mins = Math.floor(diff / (60000));
+      diff %= 60000;
+      const secs = Math.floor(diff / 1000);
+      countdownTimerEl.textContent = `⌛ Time left: ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+      setTimeout(updateTimer, 1000);
+    }
+
+    updateTimer();
+  }
+</script>
+
+</body>
+</html>

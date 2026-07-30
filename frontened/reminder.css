@@ -1,0 +1,56 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fef9f6;
+  color: #5a4129;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+button#backBtn {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  background: transparent;
+  border: none;
+  font-size: 1.7rem;
+  color: #ad7c44;
+  cursor: pointer;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 1rem;
+  color: #6d4b2e;
+}
+
+input#studyHours {
+  width: 60px;
+  font-size: 1.2rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  border: 1px solid #c2a575;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+button#setReminder {
+  background-color: #a97440;
+  border: none;
+  color: white;
+  padding: 0.7rem 1.6rem;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 0 30px #bc8c4a;
+  transition: background-color 0.3s ease;
+}
+button#setReminder:hover {
+  background-color: #875f2d;
+}
+#reminderStatus {
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #86642e;
+}

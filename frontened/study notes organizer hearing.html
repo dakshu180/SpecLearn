@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Study Notes Organizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #f0fbff, #d6e8ff);
+    color: #2d3f67;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    background: #fff;
+    max-width: 780px;
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 0 34px #83a4ff77;
+    padding: 2rem 3rem;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.8rem;
+    color: #2471d0;
+    text-align: center;
+    user-select: none;
+    margin-bottom: 1.8rem;
+  }
+  form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  input[type="text"] {
+    flex-grow: 1;
+    padding: 0.85rem 1.1rem;
+    border-radius: 18px;
+    border: 2px solid #8fb8ff;
+    outline: none;
+    font-size: 1.1rem;
+  }
+  input[type="text"]:focus {
+    border-color: #4979ea;
+  }
+  button {
+    background-color: #3d5aff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.85rem 1.7rem;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+    user-select: none;
+  }
+  button:disabled {
+    background-color: #a2b3ff85;
+    cursor: not-allowed;
+  }
+  button:hover:enabled {
+    background-color: #2749d6;
+  }
+  .note-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 440px;
+    overflow-y: auto;
+    border-top: 3px solid #aac7ff;
+    border-radius: 14px;
+  }
+  .note-item {
+    padding: 1rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dde7ff;
+  }
+  .note-item:last-child {
+    border-bottom: none;
+  }
+  .note-content {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .note-tags {
+    font-size: 0.85rem;
+    color: #5574aa;
+    user-select:none;
+    padding-left: 8px;
+  }
+  .btn-remove {
+    background: transparent;
+    border: none;
+    color: #d52c3b;
+    font-weight: 900;
+    font-size: 1.3rem;
+    cursor: pointer;
+    user-select: none;
+    margin-left: 1rem;
+    transition: color 0.2s ease;
+  }
+  .btn-remove:hover {
+    color: #a5121d;
+  }
+  .tag-filter {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .tag-btn {
+    padding: 0.5rem 1.15rem;
+    background-color: #aec8ff;
+    color: #2c3f66;
+    border-radius: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .tag-btn.active,
+  .tag-btn:hover {
+    background-color: #3e65ac;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Spec EduKids study notes organizer including tags">
+  <h1>Study Notes & Resources Organizer</h1>
+
+  <form id="noteForm" aria-label="Add a new study note">
+    <input type="text" id="noteInput" placeholder="Enter study note or resource name..." aria-label="Note text" autocomplete="off" />
+    <input type="text" id="tagInput" placeholder="Add comma separated tags (e.g. Maths, Chemistry)" aria-label="Tags" autocomplete="off" />
+    <button type="submit" aria-disabled="true" disabled>Add Note</button>
+  </form>
+
+  <div class="tag-filter" aria-label="Filter notes by tags" role="list">
+  </div>
+
+  <ul class="note-list" id="noteList" aria-live="polite"></ul>
+</div>
+
+<script>
+  const noteForm = document.getElementById('noteForm');
+  const noteInput = document.getElementById('noteInput');
+  const tagInput = document.getElementById('tagInput');
+  const addBtn = noteForm.querySelector('button[type="submit"]');
+  const noteList = document.getElementById('noteList');
+  const tagFilter = document.querySelector('.tag-filter');
+
+  let notes = [];
+  let activeTag = null;
+
+  function updateAddButton() {
+    addBtn.disabled = noteInput.value.trim() === '';
+  }
+
+  noteInput.addEventListener('input', updateAddButton);
+
+  noteForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if(noteInput.value.trim() === '') return;
+    let tags = tagInput.value.split(',').map(t => t.trim().toLowerCase()).filter(t => t);
+    const note = {
+      id: Date.now(),
+      text: noteInput.value.trim(),
+      tags: tags
+    };
+    notes.push(note);
+    noteInput.value = '';
+    tagInput.value = '';
+    updateAddButton();
+    activeTag = null;
+    renderNotes();
+    renderTagFilter();
+  });
+
+  function renderNotes() {
+    noteList.innerHTML = '';
+    const filteredNotes = activeTag ? notes.filter(n => n.tags.includes(activeTag)) : notes;
+    if(filteredNotes.length === 0) {
+      noteList.innerHTML = '<li style="text-align:center;color:#667799;font-style:italic;">No notes to display.</li>';
+      return;
+    }
+    filteredNotes.forEach(note => {
+      const li = document.createElement('li');
+      li.className = 'note-item';
+      const tagsDisplay = note.tags.length ? ' [' + note.tags.join(', ') + ']' : '';
+      li.innerHTML = `<span class="note-content">${note.text}</span><span class="note-tags">${tagsDisplay}</span><button class="btn-remove" aria-label="Delete note">&times;</button>`;
+
+      li.querySelector('.btn-remove').addEventListener('click', () => {
+        notes = notes.filter(n => n.id !== note.id);
+        renderNotes();
+        renderTagFilter();
+      });
+      noteList.appendChild(li);
+    });
+  }
+
+  function renderTagFilter() {
+    const allTags = [...new Set(notes.flatMap(n => n.tags))].sort();
+    tagFilter.innerHTML = '';
+    if(allTags.length === 0) return;
+    
+    const allBtn = document.createElement('button');
+    allBtn.className = 'tag-btn' + (activeTag===null?' active':'');
+    allBtn.textContent = 'All';
+    allBtn.setAttribute('role', 'listitem');
+    allBtn.addEventListener('click', () => {
+      activeTag = null;
+      renderTagFilter();
+      renderNotes();
+    });
+    tagFilter.appendChild(allBtn);
+
+    allTags.forEach(tag => {
+      const btn = document.createElement('button');
+      btn.className = 'tag-btn' + (activeTag===tag?' active':'');
+      btn.textContent = tag;
+      btn.setAttribute('role', 'listitem');
+      btn.addEventListener('click', () => {
+        activeTag = tag;
+        renderTagFilter();
+        renderNotes();
+      });
+      tagFilter.appendChild(btn);
+    });
+  }
+
+  // Initialize
+  updateAddButton();
+  renderNotes();
+  renderTagFilter();
+</script>
+
+</body>
+</html>

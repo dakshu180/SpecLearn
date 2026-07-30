@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Events - Accessible Online School</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff, #c5d8f9);
+      font-family: 'Poppins', sans-serif;
+      color: #2f3e61;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 3rem;
+      user-select: none;
+    }
+
+    header {
+      font-size: 2.9rem;
+      font-weight: 900;
+      color: #27496d;
+      margin-bottom: 2rem;
+      text-align: center;
+      text-shadow: 1px 1px 8px #a7c3e7cc;
+    }
+
+    main {
+      max-width: 750px;
+      width: 100%;
+      background: white;
+      border-radius: 24px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 15px 50px #8da6d7cc;
+      animation: fadeInUp 1.3s ease forwards;
+    }
+
+    ul.events-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li.event-item {
+      border-bottom: 2px solid #c7d5ed;
+      padding: 1.6rem 0;
+      user-select: text;
+    }
+
+    li.event-item:last-child {
+      border-bottom: none;
+    }
+
+    h2.event-title {
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: #3467a1;
+      margin-bottom: 6px;
+    }
+
+    time.event-date {
+      font-style: italic;
+      font-weight: 600;
+      color: #648bb1;
+      user-select: none;
+    }
+
+    p.event-location {
+      margin: 0.25rem 0 0.4rem 0;
+      font-weight: 600;
+      color: #425a81;
+    }
+
+    p.event-description {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #344f7b;
+      margin-top: 0.2rem;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      main {
+        padding: 2rem 1.8rem;
+      }
+      header {
+        font-size: 2.3rem;
+      }
+      h2.event-title {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>Upcoming School Events 📅</header>
+
+<main>
+  <ul class="events-list" role="list" aria-label="Upcoming school events">
+    <li class="event-item">
+      <h2 class="event-title">Parent-Teacher Meeting</h2>
+      <time class="event-date" datetime="2025-11-20">November 20, 2025</time>
+      <p class="event-description">Discuss your child's academic progress and classroom behavior with ai teachers.</p>
+    </li>
+
+    <li class="event-item">
+      <h2 class="event-title">Science Fair</h2>
+      <time class="event-date" datetime="2025-12-10">December 10, 2025</time>
+      
+      <p class="event-description">Explore innovative projects presented by students across all grades.</p>
+    </li>
+
+    <li class="event-item">
+      <h2 class="event-title">Winter Holidays Begin</h2>
+      <time class="event-date" datetime="2025-12-24">December 24, 2025</time>
+      <p class="event-description">School break starts - enjoy your winter holiday with family and friends!</p>
+    </li>
+  </ul>
+</main>
+
+</body>
+</html>

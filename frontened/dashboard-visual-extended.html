@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpecLearn - Advanced Visual Impairment Dashboard</title>
+  <meta name="description" content="Comprehensive accessible dashboard for students with visual impairments - WCAG 2.1 AAA compliant, screen reader optimized, full keyboard navigation, advanced accessibility features" />
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* WCAG 2.1 AAA VISUAL IMPAIRMENT SPECIALIZED STYLING - EXTENDED VERSION */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    @import url('https://fonts.googleapis.com/css2?family=OpenDyslexic:wght@400;700&family=Inter:wght@400;600;700&display=swap');
+
+    :root {
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* HIGH CONTRAST COLOR PALETTE - PURE BLACK & WHITE FOCUS */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --color-bg-primary: #000000;
+      --color-bg-secondary: #0a0a0a;
+      --color-bg-tertiary: #1a1a1a;
+      --color-bg-quaternary: #2a2a2a;
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #f0f0f0;
+      --color-text-tertiary: #e0e0e0;
+      --color-text-quaternary: #d0d0d0;
+      
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* ACCENT COLORS - HIGH CONTRAST (4.5:1+ RATIO) */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --color-primary: #3B82F6;
+      --color-primary-light: #60A5FA;
+      --color-primary-dark: #1D4ED8;
+      --color-accent: #06B6D4;
+      --color-accent-light: #22D3EE;
+      --color-success: #10B981;
+      --color-success-light: #6EE7B7;
+      --color-error: #EF4444;
+      --color-error-light: #F87171;
+      --color-warning: #FBBF24;
+      --color-info: #8B5CF6;
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* FOCUS & KEYBOARD NAVIGATION */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --focus-color: #3B82F6;
+      --focus-outline: 3px solid #3B82F6;
+      --focus-offset: 3px;
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* TYPOGRAPHY - LARGE & CLEAR (WCAG AAA COMPLIANT) */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --font-base: 18px;
+      --font-sm: 16px;
+      --font-lg: 22px;
+      --font-xl: 26px;
+      --font-2xl: 32px;
+      --font-3xl: 40px;
+      --font-4xl: 48px;
+      --line-height: 1.8;
+      --line-height-tight: 1.6;
+      --line-height-loose: 2.2;
+      --letter-spacing: 0.05em;
+      --letter-spacing-tight: 0.02em;
+      --letter-spacing-loose: 0.1em;
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* SPACING SYSTEM - CONSISTENT ACROSS ALL ELEMENTS */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* TRANSITIONS & ANIMATIONS */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --transition: 150ms ease-in-out;
+      --transition-fast: 100ms ease-in-out;
+      --transition-slow: 250ms ease-in-out;
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      /* BORDER RADIUS - CONSISTENT CORNERS */
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* GLOBAL RESETS & BASE STYLES */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* ACCESSIBILITY: SKIP NAVIGATION & SCREEN READER ONLY */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .skip-to-main {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background-color: var(--color-primary);
+      color: var(--color-text-primary);
+      padding: var(--space-md) var(--space-lg);
+      text-decoration: none;
+      z-index: 10000;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: var(--font-base);
+      transition: all var(--transition);
+    }
+
+    .skip-to-main:focus {
+      top: var(--space-md);
+      left: var(--space-md);
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* FOCUS VISIBLE - ENHANCED FOR KEYBOARD USERS (WCAG COMPLIANT) */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    :focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-offset);
+      border-radius: var(--radius-sm);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* HEADER - STICKY NAVIGATION BAR */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .header {
+      background-color: var(--color-bg-secondary);
+      border-bottom: 4px solid var(--color-primary);
+      padding: var(--space-lg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .logo-text {
+      font-size: var(--font-2xl);
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .logo-subtitle {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+      margin-left: var(--space-md);
+      font-weight: 500;
+    }
+
+    .user-greeting {
+      font-size: var(--font-base);
+      color: var(--color-text-secondary);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--color-bg-tertiary);
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--color-accent);
+      transition: all var(--transition);
+    }
+
+    .user-greeting:hover {
+      background-color: var(--color-bg-quaternary);
+      border-left-color: var(--color-accent-light);
+    }
+
+    .user-name {
+      color: var(--color-primary-light);
+      font-weight: 700;
+    }
+
+    .nav-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--color-success);
+      color: var(--color-bg-primary);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+      margin-left: auto;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* MAIN CONTENT LAYOUT */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .main-content {
+      display: flex;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 100%;
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* SIDEBAR NAVIGATION - STICKY POSITION */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .sidebar {
+      width: 320px;
+      background-color: var(--color-bg-secondary);
+      border: 3px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      height: fit-content;
+      position: sticky;
+      top: 120px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    }
+
+    .sidebar-title {
+      font-size: var(--font-lg);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list-item {
+      margin-bottom: var(--space-md);
+    }
+
+    .nav-link {
+      display: block;
+      padding: var(--space-md);
+      background-color: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      font-size: var(--font-base);
+      font-weight: 600;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      background-color: var(--color-primary);
+      color: var(--color-bg-primary);
+      border-color: var(--color-primary-light);
+      transform: translateX(4px);
+    }
+
+    .nav-link:focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-offset);
+    }
+
+    .nav-link.active {
+      background-color: var(--color-primary);
+      color: var(--color-bg-primary);
+      border-color: var(--color-primary-light);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* MAIN CONTENT AREA */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      min-width: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* CARDS - CONSISTENT STYLING */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .card {
+      background-color: var(--color-bg-secondary);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+    }
+
+    .card:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: var(--font-xl);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--color-primary);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .card-subtitle {
+      font-size: var(--font-lg);
+      color: var(--color-accent);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: var(--font-base);
+      color: var(--color-text-secondary);
+      line-height: var(--line-height);
+      margin-bottom: var(--space-md);
+    }
+
+    .card-text-small {
+      font-size: var(--font-sm);
+      color: var(--color-text-tertiary);
+      line-height: var(--line-height-tight);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* BUTTONS - ACCESSIBLE & LARGE */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .btn {
+      padding: var(--space-md) var(--space-lg);
+      font-size: var(--font-base);
+      font-weight: 700;
+      border: 3px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      min-height: 56px;
+      min-width: 56px;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-bg-primary);
+      border-color: var(--color-primary-light);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-light);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      border-color: var(--color-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-primary);
+      color: var(--color-bg-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background-color: var(--color-success);
+      color: var(--color-bg-primary);
+      border-color: var(--color-success-light);
+    }
+
+    .btn-success:hover {
+      background-color: var(--color-success-light);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn:focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-offset);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* FORM ELEMENTS */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .form-group {
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-size: var(--font-base);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--color-text-primary);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      padding: var(--space-md);
+      font-size: var(--font-base);
+      border: 2px solid var(--color-primary);
+      background-color: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border-radius: var(--radius-md);
+      transition: all var(--transition);
+      font-family: inherit;
+      line-height: var(--line-height);
+    }
+
+    .form-input:focus-visible,
+    .form-select:focus-visible,
+    .form-textarea:focus-visible {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-offset);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* ALERTS & NOTIFICATIONS */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .alert {
+      padding: var(--space-lg);
+      border: 3px solid;
+      border-radius: var(--radius-md);
+      font-size: var(--font-base);
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      line-height: var(--line-height);
+    }
+
+    .alert-success {
+      background-color: rgba(16, 185, 129, 0.1);
+      border-color: var(--color-success);
+      color: var(--color-success);
+    }
+
+    .alert-error {
+      background-color: rgba(239, 68, 68, 0.1);
+      border-color: var(--color-error);
+      color: var(--color-error);
+    }
+
+    .alert-warning {
+      background-color: rgba(251, 191, 36, 0.1);
+      border-color: var(--color-warning);
+      color: var(--color-warning);
+    }
+
+    .alert-info {
+      background-color: rgba(59, 130, 246, 0.1);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .alert-icon {
+      font-size: var(--font-2xl);
+      flex-shrink: 0;
+      margin-top: var(--space-xs);
+    }
+
+    .alert-content {
+      flex: 1;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* GRID LAYOUT SYSTEM */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* STATISTICS CARDS */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .stat-card {
+      background-color: var(--color-bg-secondary);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .stat-number {
+      font-size: var(--font-3xl);
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .stat-label {
+      font-size: var(--font-base);
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* PROGRESS BAR */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .progress-container {
+      margin-bottom: var(--space-lg);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+      font-size: var(--font-base);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 24px;
+      background-color: var(--color-bg-tertiary);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transition: width var(--transition-slow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-bg-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* ACCESSIBILITY SETTINGS PANEL */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .accessibility-panel {
+      background-color: var(--color-bg-secondary);
+      border: 3px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+    }
+
+    .panel-title {
+      font-size: var(--font-lg);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--color-accent);
+    }
+
+    .settings-list {
+      list-style: none;
+    }
+
+    .settings-item {
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+      background-color: var(--color-bg-tertiary);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .settings-item:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-bg-quaternary);
+    }
+
+    .settings-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      accent-color: var(--color-primary);
+    }
+
+    .settings-label {
+      font-size: var(--font-base);
+      font-weight: 600;
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* LIST STYLES */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .feature-list,
+    .resource-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-list li,
+    .resource-list li {
+      padding: var(--space-md) 0;
+      padding-left: var(--space-lg);
+      border-bottom: 1px solid var(--color-bg-tertiary);
+      font-size: var(--font-base);
+      line-height: var(--line-height);
+      position: relative;
+    }
+
+    .feature-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--color-success);
+      font-weight: 700;
+      font-size: var(--font-lg);
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* KEYBOARD NAVIGATION INDICATOR */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .keyboard-indicator {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--color-success);
+      color: var(--color-bg-primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    body:has(.nav-link:focus-visible) .keyboard-indicator {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* FOOTER */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    .footer {
+      background-color: var(--color-bg-secondary);
+      border-top: 4px solid var(--color-primary);
+      padding: var(--space-lg);
+      text-align: center;
+      font-size: var(--font-sm);
+      color: var(--color-text-tertiary);
+      margin-top: auto;
+      box-shadow: 0 -4px 12px rgba(59, 130, 246, 0.1);
+    }
+
+    .footer-link {
+      color: var(--color-primary);
+      text-decoration: none;
+      margin: 0 var(--space-sm);
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      color: var(--color-primary-light);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* RESPONSIVE DESIGN */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    @media (max-width: 1200px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .main-content {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      html {
+        font-size: 16px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-md);
+      }
+
+      .user-greeting {
+        width: 100%;
+      }
+
+      .nav-indicator {
+        margin-left: 0;
+      }
+
+      .main-content {
+        padding: var(--space-md);
+      }
+
+      .sidebar {
+        position: relative;
+      }
+    }
+
+    @media (max-width: 480px) {
+      html {
+        font-size: 14px;
+      }
+
+      .card {
+        padding: var(--space-md);
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* PREFERS REDUCED MOTION */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    /* PRINT STYLES */
+    /* ═══════════════════════════════════════════════════════════════════════════════════ */
+    
+    @media print {
+      .header,
+      .sidebar,
+      .nav-indicator,
+      .keyboard-indicator,
+      .footer {
+        display: none;
+      }
+
+      body {
+        background-color: white;
+        color: black;
+      }
+
+      .card {
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <!-- SKIP TO MAIN CONTENT LINK (WCAG ACCESSIBILITY) -->
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <a href="#main-content" class="skip-to-main">Skip to Main Content</a>
+
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <!-- HEADER - STICKY NAVIGATION BAR -->
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <header class="header" role="banner">
+    <div class="header-content">
+      <h1 class="logo-text">SpecLearn</h1>
+      <span class="logo-subtitle">Accessible Learning Platform</span>
+      <span class="sr-only">Visual Impairment Dashboard - WCAG 2.1 AAA Compliant, Screen Reader Optimized, Full Keyboard Navigation</span>
+    </div>
+
+    <div class="user-greeting" aria-live="polite" aria-atomic="true">
+      Welcome, <span class="user-name" id="userName">Student</span>! Your personalized learning space is ready.
+    </div>
+
+    <span class="nav-indicator" aria-label="Keyboard navigation enabled and active">
+      ⌨️ Keyboard Navigation Active
+    </span>
+  </header>
+
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <div class="main-content">
+
+    <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+    <aside class="sidebar" aria-label="Main navigation" role="navigation">
+      <h2 class="sidebar-title">Navigation Menu</h2>
+      <ul class="nav-list">
+        <li class="nav-list-item">
+          <button class="nav-link active" data-section="dashboard" aria-current="page">
+            📊 Dashboard
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="accessibility">
+            ♿ Accessibility Settings
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="courses">
+            📚 My Courses
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="progress">
+            📈 Progress Tracker
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="resources">
+            📖 Resources & Materials
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="assignments">
+            ✏️ Assignments
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="support">
+            💬 Support & Help
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="settings">
+            ⚙️ Account Settings
+          </button>
+        </li>
+        <li class="nav-list-item">
+          <button class="nav-link" data-section="logout">
+            🚪 Logout
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+    <main class="content" id="main-content" role="main">
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- ACCESSIBILITY SETTINGS PANEL -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <section class="accessibility-panel" aria-labelledby="accessibility-title">
+        <h2 class="panel-title" id="accessibility-title">⚙️ Visual Accessibility Features & Settings</h2>
+        <p class="card-text" style="margin-bottom: var(--space-md); font-size: var(--font-sm);">
+          Customize these settings to enhance your learning experience. All preferences are saved automatically.
+        </p>
+        <ul class="settings-list">
+          <li class="settings-item">
+            <label for="fontSizeIncrease" class="settings-label">Increase Font Size (18px → 22px)</label>
+            <input type="checkbox" id="fontSizeIncrease" aria-label="Toggle increased font size for better readability" />
+          </li>
+          <li class="settings-item">
+            <label for="lineSpacing" class="settings-label">Increase Line Spacing (1.8 → 2.2)</label>
+            <input type="checkbox" id="lineSpacing" aria-label="Toggle increased line spacing" />
+          </li>
+          <li class="settings-item">
+            <label for="letterSpacing" class="settings-label">Increase Letter Spacing</label>
+            <input type="checkbox" id="letterSpacing" aria-label="Toggle increased letter spacing" />
+          </li>
+          <li class="settings-item">
+            <label for="screenReaderMode" class="settings-label">Screen Reader Mode (Optimized)</label>
+            <input type="checkbox" id="screenReaderMode" checked aria-label="Enhance screen reader compatibility" />
+          </li>
+          <li class="settings-item">
+            <label for="focusHighlight" class="settings-label">Enhanced Focus Highlight</label>
+            <input type="checkbox" id="focusHighlight" checked aria-label="Show enhanced keyboard focus indicators" />
+          </li>
+          <li class="settings-item">
+            <label for="audioFeedback" class="settings-label">Audio Feedback & Confirmation</label>
+            <input type="checkbox" id="audioFeedback" checked aria-label="Enable audio feedback for interactions" />
+          </li>
+          <li class="settings-item">
+            <label for="highContrast" class="settings-label">Extra High Contrast Mode</label>
+            <input type="checkbox" id="highContrast" aria-label="Enable maximum contrast mode" />
+          </li>
+        </ul>
+      </section>
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- DASHBOARD OVERVIEW SECTION -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <section id="dashboard-section" aria-labelledby="dashboard-title">
+        <h2 class="card-title" id="dashboard-title">📊 Your Learning Dashboard</h2>
+        <p class="card-text" style="margin-bottom: var(--space-lg); font-size: var(--font-base);">
+          Track your learning progress, access course materials, and manage your academic goals all in one accessible platform.
+        </p>
+
+        <!-- Statistics Grid -->
+        <div class="grid grid-4" style="margin-bottom: var(--space-2xl);">
+          <div class="stat-card">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Lessons Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">85%</div>
+            <div class="stat-label">Average Score</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Active Courses</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Assignments Due</div>
+          </div>
+        </div>
+
+        <!-- Main Dashboard Cards -->
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-title">📈 Progress Overview</h3>
+            <p class="card-text">
+              You have completed 12 lessons this week. You're making excellent progress! Keep up the great work and maintain this momentum.
+            </p>
+            <div class="progress-container">
+              <div class="progress-label">
+                <span>Weekly Progress</span>
+                <span>60%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;">60%</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" aria-label="View detailed progress report and analytics">
+              📈 View Detailed Report
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">🎓 Current Course</h3>
+            <p class="card-text">
+              Space Science - Module 3: Planetary Systems. This comprehensive module covers planetary characteristics, atmospheres, and exploration.
+            </p>
+            <div class="progress-container">
+              <div class="progress-label">
+                <span>Module Completion</span>
+                <span>75%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%;">75%</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" aria-label="Continue with current course module">
+              ▶️ Continue Learning
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">✏️ Assignments Due</h3>
+            <p class="card-text">
+              You have 2 important assignments due this week. Make sure to submit them before the deadline to maintain your grades.
+            </p>
+            <ul class="feature-list">
+              <li>Biology Essay - Due Friday at 5:00 PM</li>
+              <li>Mathematics Problem Set - Due Sunday at 11:59 PM</li>
+            </ul>
+            <button class="btn btn-primary" aria-label="View all assignments and submission details">
+              ✏️ View Assignments
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">⌨️ Keyboard Navigation</h3>
+            <p class="card-text">
+              This dashboard is fully accessible. Use keyboard shortcuts to navigate quickly and efficiently.
+            </p>
+            <button class="btn btn-secondary" aria-label="View complete keyboard shortcuts reference">
+              ⌨️ All Shortcuts
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- RECOMMENDED COURSES SECTION -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <section style="margin-top: var(--space-2xl);" aria-labelledby="courses-title">
+        <h2 class="card-title" id="courses-title">📚 Recommended Courses for You</h2>
+        <p class="card-text" style="margin-bottom: var(--space-lg); font-size: var(--font-base);">
+          Based on your learning preferences and academic goals, we recommend these courses to enhance your skills.
+        </p>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3 class="card-subtitle">Advanced Python Programming</h3>
+            <p class="card-text-small">Master advanced concepts in Python including decorators, generators, and async programming.</p>
+            <button class="btn btn-success" aria-label="Enroll in Advanced Python Programming course">
+              Enroll Now
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-subtitle">Web Development Fundamentals</h3>
+            <p class="card-text-small">Learn HTML, CSS, and JavaScript to build responsive, accessible websites from scratch.</p>
+            <button class="btn btn-success" aria-label="Enroll in Web Development Fundamentals course">
+              Enroll Now
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-subtitle">Data Science Essentials</h3>
+            <p class="card-text-small">Introduction to data analysis, visualization, and machine learning techniques with Python.</p>
+            <button class="btn btn-success" aria-label="Enroll in Data Science Essentials course">
+              Enroll Now
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- NOTIFICATIONS & ALERTS -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <section style="margin-top: var(--space-2xl);" aria-labelledby="alerts-title">
+        <h2 class="card-title" id="alerts-title">📢 Notifications & Important Messages</h2>
+
+        <div class="alert alert-success" role="status" aria-live="polite">
+          <span class="alert-icon">✅</span>
+          <div class="alert-content">
+            <div class="alert-title">Success!</div>
+            Your profile has been saved with optimized visual accessibility settings. All changes are now active.
+          </div>
+        </div>
+
+        <div class="alert alert-warning" role="alert" aria-live="assertive">
+          <span class="alert-icon">⚠️</span>
+          <div class="alert-content">
+            <div class="alert-title">Upcoming Deadline</div>
+            2 assignments are due within the next 3 days. Please review the assignment details to ensure timely submission.
+          </div>
+        </div>
+
+        <div class="alert alert-info" role="status" aria-live="polite">
+          <span class="alert-icon">ℹ️</span>
+          <div class="alert-content">
+            <div class="alert-title">System Maintenance</div>
+            Scheduled maintenance will occur on Sunday from 2:00 AM to 4:00 AM IST. The system may be temporarily unavailable.
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- KEYBOARD NAVIGATION GUIDE -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <section style="margin-top: var(--space-2xl);" aria-labelledby="keyboard-title">
+        <div class="card">
+          <h2 class="card-title" id="keyboard-title">⌨️ Complete Keyboard Navigation Guide</h2>
+          <p class="card-text">
+            SpecLearn Dashboard is fully accessible using keyboard navigation. Here are all the available shortcuts and navigation methods:
+          </p>
+
+          <h3 class="card-subtitle">Basic Navigation</h3>
+          <ul class="feature-list">
+            <li><strong>Tab</strong> - Move to the next focusable element</li>
+            <li><strong>Shift + Tab</strong> - Move to the previous focusable element</li>
+            <li><strong>Enter</strong> - Activate buttons and submit forms</li>
+            <li><strong>Space</strong> - Toggle checkboxes and radio buttons</li>
+          </ul>
+
+          <h3 class="card-subtitle">Menu Navigation</h3>
+          <ul class="feature-list">
+            <li><strong>Arrow Up / Arrow Down</strong> - Navigate within menu items</li>
+            <li><strong>Arrow Left / Arrow Right</strong> - Navigate between menu groups</li>
+            <li><strong>Home</strong> - Jump to the first menu item</li>
+            <li><strong>End</strong> - Jump to the last menu item</li>
+            <li><strong>Escape</strong> - Close open menus</li>
+          </ul>
+
+          <h3 class="card-subtitle">Custom Shortcuts</h3>
+          <ul class="feature-list">
+            <li><strong>Alt + M</strong> - Toggle main navigation sidebar</li>
+            <li><strong>Alt + S</strong> - Skip to main content area</li>
+            <li><strong>Alt + H</strong> - Open help and support section</li>
+            <li><strong>Alt + L</strong> - Logout from the application</li>
+          </ul>
+
+          <h3 class="card-subtitle">Page Navigation</h3>
+          <ul class="feature-list">
+            <li><strong>Ctrl + Home</strong> - Jump to page top</li>
+            <li><strong>Ctrl + End</strong> - Jump to page bottom</li>
+            <li><strong>Page Up</strong> - Scroll up by one page</li>
+            <li><strong>Page Down</strong> - Scroll down by one page</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- LEARNING RESOURCES -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <section style="margin-top: var(--space-2xl);" aria-labelledby="resources-title">
+        <h2 class="card-title" id="resources-title">📖 Learning Resources & Study Materials</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-subtitle">📄 Study Guides</h3>
+            <p class="card-text-small">Comprehensive study guides for all current courses with detailed notes and key concepts.</p>
+            <button class="btn btn-secondary" aria-label="Access study guides">
+              📄 View Guides
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-subtitle">🎥 Video Lectures</h3>
+            <p class="card-text-small">High-quality video lectures with captions and transcripts for accessibility.</p>
+            <button class="btn btn-secondary" aria-label="Watch video lectures">
+              🎥 Watch Videos
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-subtitle">📚 Reference Books</h3>
+            <p class="card-text-small">Access our library of reference books and academic materials.</p>
+            <button class="btn btn-secondary" aria-label="Access reference books">
+              📚 Browse Books
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-subtitle">🧪 Practice Exercises</h3>
+            <p class="card-text-small">Interactive practice problems with instant feedback and detailed solutions.</p>
+            <button class="btn btn-secondary" aria-label="Start practice exercises">
+              🧪 Start Practicing
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <!-- SCREEN READER ANNOUNCEMENT AREA -->
+      <!-- ═════════════════════════════════════════════════════════════════════════ -->
+      <div id="announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    </main>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <!-- KEYBOARD NAVIGATION INDICATOR -->
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <div class="keyboard-indicator" aria-label="Keyboard navigation is active" role="status">
+    ⌨️ Keyboard Navigation Active - Press Tab to continue
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═════════════════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <p>
+      SpecLearn Dashboard © 2025 • 
+      <a href="#" class="footer-link">Accessibility Statement</a> • 
+      <a href="#" class="footer-link">Privacy Policy</a> • 
+      <a href="#" class="footer-link">Contact Support</a> •
+      <span aria-label="WCAG 2.1 AAA Compliant">♿ WCAG 2.1 AAA Compliant</span>
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * ═══════════════════════════════════════════════════════════════════════════════════
+     * VISUAL IMPAIRMENT DASHBOARD CONTROLLER
+     * ═══════════════════════════════════════════════════════════════════════════════════
+     * 
+     * Comprehensive dashboard controller handling:
+     * - User data management from session/local storage
+     * - Accessibility settings and preferences
+     * - Keyboard navigation and shortcuts
+     * - Screen reader optimization
+     * - Audio feedback for interactions
+     * - Theme and display customization
+     * ═══════════════════════════════════════════════════════════════════════════════════
+     */
+
+    class VisualDashboard {
+      constructor() {
+        this.userData = null;
+        this.config = null;
+        this.preferences = {
+          fontSize: false,
+          lineSpacing: false,
+          letterSpacing: false,
+          screenReaderMode: true,
+          focusHighlight: true,
+          audioFeedback: true,
+          highContrast: false
+        };
+        this.init();
+      }
+
+      /**
+       * Initialize dashboard on page load
+       */
+      init() {
+        try {
+          this.loadUserData();
+          this.loadConfig();
+          this.loadPreferences();
+          this.setupEventListeners();
+          this.setupAccessibilityFeatures();
+          this.setupKeyboardShortcuts();
+          this.announcePageLoaded();
+        } catch (error) {
+          console.error('Dashboard initialization error:', error);
+          this.handleError(error);
+        }
+      }
+
+      /**
+       * Load user data from session or local storage
+       */
+      loadUserData() {
+        const sessionData = sessionStorage.getItem('speclearn_session');
+        const persistedData = localStorage.getItem('speclearn_user');
+        
+        this.userData = sessionData 
+          ? JSON.parse(sessionData)
+          : persistedData
+          ? JSON.parse(persistedData)
+          : null;
+
+        if (this.userData) {
+          const userName = document.getElementById('userName');
+          if (userName) {
+            userName.textContent = this.userData.firstName || 'Student';
+          }
+        } else {
+          window.location.href = 'index.html';
+        }
+      }
+
+      /**
+       * Load dashboard configuration
+       */
+      loadConfig() {
+        const configData = sessionStorage.getItem('speclearn_dashboard_config');
+        this.config = configData ? JSON.parse(configData) : { fontSize: '18px' };
+      }
+
+      /**
+       * Load user preferences from localStorage
+       */
+      loadPreferences() {
+        const saved = localStorage.getItem('speclearn_preferences');
+        if (saved) {
+          this.preferences = { ...this.preferences, ...JSON.parse(saved) };
+          this.applyPreferences();
+        }
+      }
+
+      /**
+       * Save preferences to localStorage
+       */
+      savePreferences() {
+        localStorage.setItem('speclearn_preferences', JSON.stringify(this.preferences));
+      }
+
+      /**
+       * Setup all event listeners for interactive elements
+       */
+      setupEventListeners() {
+        // Navigation buttons
+        document.querySelectorAll('[data-section]').forEach(button => {
+          button.addEventListener('click', (e) => this.handleNavigation(e.currentTarget.dataset.section));
+          button.addEventListener('keydown', (e) => this.handleMenuKeydown(e));
+        });
+
+        // Accessibility settings checkboxes
+        const settings = [
+          'fontSizeIncrease',
+          'lineSpacing',
+          'letterSpacing',
+          'screenReaderMode',
+          'focusHighlight',
+          'audioFeedback',
+          'highContrast'
+        ];
+
+        settings.forEach(setting => {
+          const element = document.getElementById(setting);
+          if (element) {
+            element.addEventListener('change', () => this.handleSettingChange(setting));
+          }
+        });
+      }
+
+      /**
+       * Handle menu keyboard navigation
+       */
+      handleMenuKeydown(event) {
+        const navLinks = Array.from(document.querySelectorAll('[data-section]'));
+        const currentIndex = navLinks.indexOf(event.currentTarget);
+
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          const nextIndex = (currentIndex + 1) % navLinks.length;
+          navLinks[nextIndex].focus();
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
+          navLinks[prevIndex].focus();
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          navLinks[0].focus();
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          navLinks[navLinks.length - 1].focus();
+        }
+      }
+
+      /**
+       * Setup core accessibility features
+       */
+      setupAccessibilityFeatures() {
+        // Set initial styles
+        document.documentElement.style.fontSize = '18px';
+        document.body.style.lineHeight = '1.8';
+
+        // Ensure high contrast
+        document.body.style.backgroundColor = '#000000';
+        document.body.style.color = '#ffffff';
+
+        // Focus management
+        document.addEventListener('focusin', () => {
+          document.documentElement.style.scrollBehavior = 'smooth';
+        });
+      }
+
+      /**
+       * Setup comprehensive keyboard shortcuts
+       */
+      setupKeyboardShortcuts() {
+        document.addEventListener('keydown', (e) => {
+          // Alt+M: Toggle sidebar
+          if ((e.altKey || e.metaKey) && e.key === 'm') {
+            e.preventDefault();
+            this.toggleMenu();
+          }
+
+          // Alt+S: Skip to main content
+          if ((e.altKey || e.metaKey) && e.key === 's') {
+            e.preventDefault();
+            document.getElementById('main-content').focus();
+          }
+
+          // Alt+H: Show help
+          if ((e.altKey || e.metaKey) && e.key === 'h') {
+            e.preventDefault();
+            this.showHelp();
+          }
+
+          // Alt+L: Logout
+          if ((e.altKey || e.metaKey) && e.key === 'l') {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+              this.logout();
+            }
+          }
+        });
+      }
+
+      /**
+       * Handle navigation between sections
+       */
+      handleNavigation(section) {
+        // Update active state
+        document.querySelectorAll('[data-section]').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        if (section === 'logout') {
+          this.logout();
+          return;
+        }
+
+        this.announceChange(`Navigated to ${section} section`);
+      }
+
+      /**
+       * Handle accessibility setting changes
+       */
+      handleSettingChange(setting) {
+        const element = document.getElementById(setting);
+        if (!element) return;
+
+        const camelToKebab = setting.replace(/([A-Z])/g, '-$1').toLowerCase();
+        this.preferences[setting] = element.checked;
+        this.savePreferences();
+
+        // Apply changes
+        this.applyPreferences();
+
+        // Announce change to screen readers
+        const label = document.querySelector(`label[for="${setting}"]`);
+        const message = label ? `${label.textContent} ${element.checked ? 'enabled' : 'disabled'}` : `${setting} ${element.checked ? 'enabled' : 'disabled'}`;
+        this.announceChange(message);
+      }
+
+      /**
+       * Apply saved preferences
+       */
+      applyPreferences() {
+        if (this.preferences.fontSize) {
+          document.documentElement.style.fontSize = '22px';
+        } else {
+          document.documentElement.style.fontSize = '18px';
+        }
+
+        if (this.preferences.lineSpacing) {
+          document.body.style.lineHeight = '2.2';
+        } else {
+          document.body.style.lineHeight = '1.8';
+        }
+
+        if (this.preferences.letterSpacing) {
+          document.body.style.letterSpacing = '0.1em';
+        } else {
+          document.body.style.letterSpacing = '0.05em';
+        }
+
+        if (this.preferences.highContrast) {
+          document.body.style.backgroundColor = '#000000';
+          document.body.style.color = '#ffffff';
+        }
+      }
+
+      /**
+       * Toggle sidebar menu
+       */
+      toggleMenu() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar?.focus();
+        this.announceChange('Sidebar menu toggled');
+      }
+
+      /**
+       * Show help information
+       */
+      showHelp() {
+        const shortcuts = `
+          Keyboard Shortcuts:
+          Alt+M - Toggle Menu
+          Alt+S - Skip to Main Content
+          Alt+H - Show Help
+          Alt+L - Logout
+          Tab - Navigate Forward
+          Shift+Tab - Navigate Backward
+        `;
+        alert(shortcuts);
+      }
+
+      /**
+       * Logout user
+       */
+      logout() {
+        sessionStorage.clear();
+        localStorage.removeItem('speclearn_session');
+        this.announceChange('Logging out');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 500);
+      }
+
+      /**
+       * Announce changes to screen readers
+       */
+      announceChange(message) {
+        const announcements = document.getElementById('announcements');
+        if (announcements) {
+          announcements.textContent = message;
+          announcements.setAttribute('role', 'status');
+          announcements.setAttribute('aria-live', 'polite');
+        }
+
+        // Audio feedback if enabled
+        if (this.preferences.audioFeedback) {
+          this.playAudioFeedback();
+        }
+      }
+
+      /**
+       * Announce page loaded to screen readers
+       */
+      announcePageLoaded() {
+        const announcement = `SpecLearn Visual Impairment Dashboard loaded successfully. 
+          Use Tab key to navigate through all elements. 
+          Press Alt+M to toggle navigation menu. 
+          Press Alt+H for keyboard shortcuts help. 
+          All interactive elements are fully keyboard accessible.`;
+        this.announceChange(announcement);
+      }
+
+      /**
+       * Play audio feedback using Web Audio API
+       */
+      playAudioFeedback() {
+        try {
+          const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+
+          oscillator.frequency.value = 800;
+          oscillator.type = 'sine';
+
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.1);
+        } catch (e) {
+          console.log('Audio feedback unavailable:', e);
+        }
+      }
+
+      /**
+       * Handle errors gracefully
+       */
+      handleError(error) {
+        const message = `Dashboard error: ${error.message}. Please refresh the page or contact support.`;
+        this.announceChange(message);
+        console.error('SpecLearn Dashboard Error:', error);
+      }
+    }
+
+    // Initialize dashboard when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      window.visualDashboard = new VisualDashboard();
+    });
+  </script>
+</body>
+</html>

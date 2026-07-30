@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Olympiad - Hearing Friendly Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #dee6fe, #eff8ff);
+    margin: 0;
+    padding: 2rem;
+    display: flex; justify-content: center; align-items: flex-start;
+    height: 100vh;
+    color: #2a2a72;
+  }
+  .quiz-container {
+    width: 90vw;
+    max-width: 620px;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 0 38px #8f9fff40;
+    padding: 2rem 2.5rem 3rem;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.7rem;
+    margin-top: 0; margin-bottom: 1.3rem;
+    color: #4857a3;
+    text-align: center;
+    user-select:none;
+  }
+  #timer {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: #20529d;
+    margin: 1rem 0 1.6rem 0;
+    user-select: none;
+    text-align: center;
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 16px #a0b9ff; }
+    50% { text-shadow: 0 0 28px #465ac9; }
+  }
+  #question-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  ul.options {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+  }
+  ul.options li {
+    border: 3px solid #9eabfc;
+    padding: 1rem 1.3rem;
+    border-radius: 18px;
+    margin-bottom: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+    user-select: none;
+  }
+  ul.options li:hover, ul.options li:focus {
+    background: #bbc7ff;
+    border-color: #505dff;
+    outline: none;
+  }
+  ul.options li.selected {
+    background: #505dff;
+    color: white;
+    border-color: #3d49db;
+    font-weight: 700;
+  }
+  button#next-btn {
+    background: #5274ff;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 26px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 0 28px #5b7bffbb;
+    user-select:none;
+  }
+  button#next-btn:disabled {
+    background: #a5b2ff88;
+    cursor: not-allowed;
+  }
+  .progress-info {
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+    color: #36478b;
+    text-align: center;
+  }
+  #feedback {
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-align: center;
+    margin: 1.8rem 0;
+    color: #217622;
+    min-height: 1.6rem;
+    user-select:none;
+  }
+</style>
+</head>
+<body>
+  <div class="quiz-container" role="main" aria-live="polite" aria-label="Hearing accessible study quiz">
+    <h1>Spec EduKids Quiz 📝</h1>
+    <div id="timer" aria-live="assertive" aria-atomic="true">00:30</div>
+    <div class="progress-info" id="progress">Question 1 of 5</div>
+    <div id="question-text"></div>
+    <ul class="options" id="options-list" role="listbox"></ul>
+    <button id="next-btn" disabled>Next Question</button>
+    <div id="feedback" aria-live="polite"></div>
+  </div>
+
+<script>
+  const questions = [
+    {
+      question: "What is the chemical symbol for water?",
+      options: ["H2O", "CO2", "NaCl", "O2"],
+      answer: 0
+    },
+    {
+      question: "How many sides does a hexagon have?",
+      options: ["5", "6", "7", "8"],
+      answer: 1
+    },
+    {
+      question: "Which planet is known as the Red Planet?",
+      options: ["Earth", "Venus", "Mars", "Jupiter"],
+      answer: 2
+    },
+    {
+      question: "What is 12 x 12?",
+      options: ["144", "121", "132", "112"],
+      answer: 0
+    },
+    {
+      question: "Which gas do plants absorb to perform photosynthesis?",
+      options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+      answer: 1
+    }
+  ];
+
+  let currentIndex = 0;
+  let timerDuration = 30; // seconds per question
+  let timerInterval = null;
+  const timerEl = document.getElementById('timer');
+  const questionEl = document.getElementById('question-text');
+  const optionsEl = document.getElementById('options-list');
+  const nextBtn = document.getElementById('next-btn');
+  const progressEl = document.getElementById('progress');
+  const feedbackEl = document.getElementById('feedback');
+
+  function startTimer() {
+    let timeLeft = timerDuration;
+    timerEl.textContent = `00:${timeLeft.toString().padStart(2, '0')}`;
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = `00:${timeLeft.toString().padStart(2, '0')}`;
+      if(timeLeft <= 0){
+        clearInterval(timerInterval);
+        feedbackEl.textContent = "Time's up for this question!";
+        nextBtn.disabled = false;
+        disableOptions();
+      }
+    }, 1000);
+  }
+
+  function loadQuestion(index) {
+    clearInterval(timerInterval);
+    feedbackEl.textContent = '';
+    nextBtn.disabled = true;
+    const q = questions[index];
+    questionEl.textContent = q.question;
+    optionsEl.innerHTML = '';
+    progressEl.textContent = `Question ${index + 1} of ${questions.length}`;
+    q.options.forEach((option, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('tabindex', '0');
+      li.setAttribute('role', 'option');
+      li.textContent = option;
+      li.addEventListener('click', () => selectOption(i));
+      li.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectOption(i);
+        }
+      });
+      optionsEl.appendChild(li);
+    });
+    startTimer();
+  }
+
+  let selectedOption = null;
+
+  function selectOption(i) {
+    selectedOption = i;
+    nextBtn.disabled = false;
+    Array.from(optionsEl.children).forEach((li, idx) => {
+      li.classList.toggle('selected', i === idx);
+    });
+  }
+
+  function disableOptions() {
+    Array.from(optionsEl.children).forEach(li => {
+      li.removeEventListener('click', () => {});
+      li.setAttribute('aria-disabled', 'true');
+      li.style.pointerEvents = 'none';
+    });
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if(selectedOption === null){
+      feedbackEl.textContent = "Please select an option.";
+      return;
+    }
+    clearInterval(timerInterval);
+    const correctAnswer = questions[currentIndex].answer;
+    if(selectedOption === correctAnswer){
+      feedbackEl.textContent = "Correct ✅";
+    } else {
+      feedbackEl.textContent = `Wrong ❌. Correct answer: ${questions[currentIndex].options[correctAnswer]}`;
+    }
+    disableOptions();
+    nextBtn.disabled = true;
+    setTimeout(() => {
+      currentIndex++;
+      if(currentIndex < questions.length){
+        selectedOption = null;
+        loadQuestion(currentIndex);
+      } else {
+        questionEl.textContent = "Quiz completed! 🎉";
+        optionsEl.innerHTML = '';
+        feedbackEl.textContent = '';
+        timerEl.textContent = '';
+        nextBtn.style.display = 'none';
+        progressEl.textContent = '';
+      }
+    }, 2000);
+  });
+
+  // Initial load
+  loadQuestion(0);
+</script>
+
+</body>
+</html>

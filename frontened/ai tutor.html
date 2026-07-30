@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpecLearn - AI Tutor Assistant</title>
+  <meta name="description" content="SpecLearn AI Tutor - Get instant help with your studies from our intelligent assistant">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      /* Space Theme Colors */
+      --space-primary: #3b82f6;
+      --space-primary-light: #60a5fa;
+      --space-primary-dark: #2563eb;
+      --space-secondary: #8b5cf6;
+      --space-secondary-light: #a78bfa;
+      --space-accent: #06b6d4;
+      --space-accent-light: #22d3ee;
+      
+      /* Backgrounds */
+      --bg-space-dark: #0f172a;
+      --bg-space-darker: #020617;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      
+      /* Text Colors */
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      
+      /* Spacing */
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      
+      /* Transitions */
+      --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-space-darker);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       SPACE BACKGROUND
+       ========================================== */
+
+    .space-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(ellipse at bottom, #1e293b 0%, #020617 100%);
+    }
+
+    .stars-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatPlanet ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatPlanet {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .planet-blue {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
+      box-shadow: inset -15px -15px 30px rgba(0, 0, 0, 0.5), 0 0 50px rgba(59, 130, 246, 0.5);
+      top: 10%;
+      right: 8%;
+      animation-duration: 20s;
+    }
+
+    .planet-purple {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed);
+      box-shadow: inset -12px -12px 25px rgba(0, 0, 0, 0.5), 0 0 40px rgba(139, 92, 246, 0.5);
+      bottom: 15%;
+      left: 5%;
+      animation-duration: 25s;
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: nebulaPulse 15s ease-in-out infinite;
+    }
+
+    .nebula-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: -100px;
+      left: -100px;
+    }
+
+    .nebula-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #8b5cf6, transparent);
+      bottom: -150px;
+      right: -150px;
+      animation-delay: 7s;
+    }
+
+    @keyframes nebulaPulse {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.2); }
+    }
+
+    /* ==========================================
+       LAYOUT
+       ========================================== */
+
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       HEADER
+       ========================================== */
+
+    .header {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: var(--space-4) var(--space-6);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 8px;
+      color: var(--space-primary-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .back-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateX(-3px);
+    }
+
+    /* ==========================================
+       MAIN CONTENT
+       ========================================== */
+
+    .main-content {
+      flex: 1;
+      padding: var(--space-6);
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-header {
+      margin-bottom: var(--space-6);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-3);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8)); }
+    }
+
+    .page-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================
+       CHAT INTERFACE
+       ========================================== */
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-height: calc(100vh - 280px);
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .ai-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(139, 92, 246, 0.8); }
+    }
+
+    .ai-info h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .ai-status {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ==========================================
+       CHAT MESSAGES
+       ========================================== */
+
+    .chat-messages {
+      flex: 1;
+      padding: var(--space-6);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(59, 130, 246, 0.5) transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.5);
+      border-radius: 3px;
+    }
+
+    .message {
+      display: flex;
+      gap: var(--space-3);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .message.ai .message-avatar {
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .message.user .message-avatar {
+      background: linear-gradient(135deg, var(--space-accent), var(--space-accent-light));
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .message-content {
+      max-width: 70%;
+      background: rgba(30, 41, 59, 0.6);
+      padding: var(--space-4);
+      border-radius: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .message-content strong { color: var(--space-primary-light); font-weight: 700; }
+    .message-content em { color: var(--space-accent-light); font-style: italic; }
+    .message-content br { display: block; margin-bottom: 0.5em; }
+
+    .message.user .message-content {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .message-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: var(--space-2);
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: var(--space-3);
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--space-primary-light);
+      border-radius: 50%;
+      animation: typing 1.4s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
+      30% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    /* ==========================================
+       CHAT INPUT
+       ========================================== */
+
+    .chat-input-container {
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .chat-input-wrapper {
+      display: flex;
+      gap: var(--space-3);
+      align-items: end;
+    }
+
+    .input-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .chat-input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: rgba(30, 41, 59, 0.8);
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      resize: none;
+      min-height: 50px;
+      max-height: 120px;
+      transition: all var(--transition);
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--space-primary);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .chat-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .quick-action-btn {
+      padding: var(--space-2) var(--space-3);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 6px;
+      color: var(--space-primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .quick-action-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .send-btn {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-accent));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================
+       WELCOME SCREEN
+       ========================================== */
+
+    .welcome-screen {
+      padding: var(--space-8);
+      text-align: center;
+    }
+
+    .welcome-icon {
+      font-size: 4rem;
+      margin-bottom: var(--space-4);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .welcome-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .welcome-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-6);
+      line-height: 1.6;
+    }
+
+    .suggestions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .suggestion-card {
+      background: rgba(30, 41, 59, 0.6);
+      padding: var(--space-4);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .suggestion-card:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--space-primary);
+      transform: translateY(-3px);
+    }
+
+    .suggestion-icon {
+      font-size: 1.5rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .suggestion-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       RESPONSIVE
+       ========================================== */
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page-title {
+        font-size: 2rem;
+      }
+
+      .chat-container {
+        max-height: calc(100vh - 320px);
+      }
+
+      .message-content {
+        max-width: 85%;
+      }
+
+      .suggestions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .planet-blue,
+      .planet-purple {
+        display: none;
+      }
+    }
+
+    /* ==========================================
+       ACCESSIBILITY
+       ========================================== */
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--space-primary);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="space-background" role="presentation" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="planet planet-blue"></div>
+    <div class="planet planet-purple"></div>
+  </div>
+
+  <div class="page-wrapper">
+    
+    <header class="header">
+      <div class="header-content">
+        <a href="dashboard.html" class="logo-section">
+          <div class="logo-icon" role="img" aria-label="SpecLearn logo">🤖</div>
+          <span class="logo-text">SpecLearn</span>
+        </a>
+        <a href="dashboard.html" class="back-btn">
+          <span>←</span>
+          <span>Back to Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <section class="page-header">
+        <h1 class="page-title">AI Tutor Assistant</h1>
+        <p class="page-subtitle">Get instant help with your questions, 24/7</p>
+      </section>
+
+      <div class="chat-container">
+        
+        <div class="chat-header">
+          <div class="ai-avatar">🤖</div>
+          <div class="ai-info">
+            <h2>SpecLearn AI</h2>
+            <div class="ai-status">
+              <span class="status-dot"></span>
+              <span>Online & Ready to Help</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          
+          <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-icon">🚀</div>
+            <h2 class="welcome-title">Hello! I'm your AI Tutor</h2>
+            <p class="welcome-text">
+              I'm here to help you with your studies. Ask me anything about your subjects,
+              homework, or learning concepts. I'll do my best to explain and guide you!
+            </p>
+            
+            <div class="suggestions-grid">
+              <div class="suggestion-card" data-question="Explain photosynthesis">
+                <div class="suggestion-icon">🌱</div>
+                <div class="suggestion-text">Explain photosynthesis</div>
+              </div>
+              <div class="suggestion-card" data-question="Help with algebra">
+                <div class="suggestion-icon">📐</div>
+                <div class="suggestion-text">Help with algebra</div>
+              </div>
+              <div class="suggestion-card" data-question="World War 2 summary">
+                <div class="suggestion-icon">🗺️</div>
+                <div class="suggestion-text">World War 2 summary</div>
+              </div>
+              <div class="suggestion-card" data-question="Grammar tips">
+                <div class="suggestion-icon">📖</div>
+                <div class="suggestion-text">Grammar tips</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="chat-input-container">
+          <div class="chat-input-wrapper">
+            <div class="input-box">
+              <textarea 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Type your question here..."
+                rows="1"
+                aria-label="Chat input"
+              ></textarea>
+              <div class="quick-actions">
+                <button class="quick-action-btn" data-action="math">📊 Math Help</button>
+                <button class="quick-action-btn" data-action="science">🔬 Science</button>
+                <button class="quick-action-btn" data-action="language">📚 Language</button>
+              </div>
+            </div>
+            <button class="send-btn" id="sendBtn" aria-label="Send message">
+              ➤
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // ⚠️ REAL GEMINI AI INTEGRATION
+    // ==========================================
+    const API_KEY = "AIzaSyB6juTwp-Z1CCYWNw_J6OoaCV5Gxqklki8"; 
+
+    // ==========================================
+    // SPACE BACKGROUND ANIMATION
+    // ==========================================
+
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      const starCount = 150;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+        
+        container.appendChild(star);
+      }
+    }
+
+    createStars();
+
+    // ==========================================
+    // CHAT FUNCTIONALITY (REAL + BACKUP AI)
+    // ==========================================
+
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+
+    let conversationStarted = false;
+
+    // Auto-resize textarea
+    chatInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+    });
+
+    // Send message function
+    async function sendMessage() {
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      // Hide welcome screen
+      if (welcomeScreen && !conversationStarted) {
+        welcomeScreen.style.display = 'none';
+        conversationStarted = true;
+      }
+
+      // Add user message
+      addMessage(message, 'user');
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+
+      // Show typing indicator
+      showTypingIndicator();
+
+      // --- HYBRID BRAIN LOGIC ---
+      try {
+        // Attempt Real API Call
+        const responseText = await fetchGeminiResponse(message);
+        hideTypingIndicator();
+        addMessage(responseText, 'ai');
+      } catch (error) {
+        // If API fails (Network/Key issue), use Backup Brain
+        console.error("AI Error:", error);
+        hideTypingIndicator();
+        const backupResponse = generateBackupResponse(message);
+        // Add a small disclaimer if using backup
+        addMessage("⚠️ <i>(Offline Mode Active)</i><br>" + backupResponse, 'ai');
+      }
+    }
+
+    // 1. REAL AI FUNCTION (Google Gemini)
+    async function fetchGeminiResponse(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+      
+      const payload = {
+        contents: [{
+          parts: [{ text: prompt }]
+        }]
+      };
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const text = data.candidates[0].content.parts[0].text;
+      return formatAIResponse(text);
+    }
+
+    // 2. BACKUP BRAIN (Offline Logic)
+    function generateBackupResponse(question) {
+        const q = question.toLowerCase();
+        
+        if (q.includes('hello') || q.includes('hi')) return "Hello! I am SpecLearn AI. How can I help you with your studies today?";
+        if (q.includes('math') || q.includes('solve')) return "I can help with Math! Try asking me specific equations or concepts like 'Pythagoras theorem'.";
+        if (q.includes('science') || q.includes('physics')) return "Science is fascinating! Ask me about laws of motion, atoms, or biology concepts.";
+        if (q.includes('thank')) return "You're welcome! Keep studying hard! 🚀";
+        if (q.includes('photosynthesis')) return "Photosynthesis is how plants make food using sunlight, water, and CO2!";
+        
+        // Default Fallback
+        return "That's an interesting topic! Since my internet connection seems weak, I can't access my full database right now. Please check your network connection.";
+    }
+
+    // Text Formatter
+    function formatAIResponse(text) {
+        let formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        formatted = formatted.replace(/\*(.*?)\*/g, '<em>$1</em>');
+        formatted = formatted.replace(/\n/g, '<br>');
+        return formatted;
+    }
+
+    // Add message to chat
+    function addMessage(text, sender) {
+      const messageEl = document.createElement('div');
+      messageEl.className = `message ${sender}`;
+      
+      const avatar = document.createElement('div');
+      avatar.className = 'message-avatar';
+      avatar.textContent = sender === 'ai' ? '🤖' : '👤';
+      
+      const content = document.createElement('div');
+      content.className = 'message-content';
+      content.innerHTML = `
+        <div>${text}</div>
+        <div class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+      `;
+      
+      messageEl.appendChild(avatar);
+      messageEl.appendChild(content);
+      chatMessages.appendChild(messageEl);
+      
+      // Scroll to bottom
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Typing indicator
+    function showTypingIndicator() {
+      const indicator = document.createElement('div');
+      indicator.className = 'message ai';
+      indicator.id = 'typingIndicator';
+      indicator.innerHTML = `
+        <div class="message-avatar">🤖</div>
+        <div class="message-content">
+          <div class="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+        </div>
+      `;
+      chatMessages.appendChild(indicator);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+      const indicator = document.getElementById('typingIndicator');
+      if (indicator) indicator.remove();
+    }
+
+    // Event listeners
+    sendBtn.addEventListener('click', sendMessage);
+    
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Suggestion cards
+    document.querySelectorAll('.suggestion-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const question = card.dataset.question;
+        chatInput.value = question;
+        sendMessage();
+      });
+    });
+
+    // Quick action buttons
+    document.querySelectorAll('.quick-action-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        let question = '';
+        
+        switch(action) {
+          case 'math':
+            question = 'I need help with a math problem';
+            break;
+          case 'science':
+            question = 'Can you explain a science concept?';
+            break;
+          case 'language':
+            question = 'I have a question about language/grammar';
+            break;
+        }
+        
+        if (question) {
+          chatInput.value = question;
+          chatInput.focus();
+        }
+      });
+    });
+
+    // Console branding
+    console.log('%c🤖 SpecLearn AI Ready', 'color: #00ff00; font-size: 20px;');
+
+  </script>
+
+</body>
+</html>

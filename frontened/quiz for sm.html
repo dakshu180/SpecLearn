@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World History Timeline Quiz - SpecLearn</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --space-primary: #3b82f6;
+      --space-primary-light: #60a5fa;
+      --space-secondary: #8b5cf6;
+      --space-secondary-light: #a78bfa;
+      --space-accent: #06b6d4;
+      --space-green: #10b981;
+      --space-pink: #ec4899;
+      --bg-space-darker: #020617;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-space-darker);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Space Background */
+    .space-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(ellipse at bottom, #1e293b 0%, #020617 100%);
+    }
+
+    .stars-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      animation: nebulaPulse 20s ease-in-out infinite;
+    }
+
+    .nebula-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: -120px;
+      left: -120px;
+    }
+
+    .nebula-2 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #8b5cf6, transparent);
+      bottom: -180px;
+      right: -180px;
+      animation-delay: 10s;
+    }
+
+    @keyframes nebulaPulse {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+
+    /* Navigation */
+    .navbar {
+      position: relative;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn {
+      padding: 0.75rem 1.5rem;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid var(--space-primary);
+      color: var(--text-primary);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn:hover {
+      background: var(--space-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    /* Quiz Header */
+    .quiz-header {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      padding: 3rem;
+      border-radius: 30px;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 3rem;
+      animation: slideDown 0.8s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--space-primary), var(--space-secondary), var(--space-pink));
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .quiz-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .quiz-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: rgba(59, 130, 246, 0.1);
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    .stat-box:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+    }
+
+    /* Quiz Container */
+    .quiz-container {
+      display: none;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      padding: 3rem;
+      border-radius: 30px;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .quiz-container.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--space-primary), var(--space-secondary));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .question-number {
+      font-size: 0.9rem;
+      color: var(--space-primary-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .option {
+      padding: 1.2rem;
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .option:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--space-primary);
+      transform: translateX(10px);
+    }
+
+    .option.selected {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.2));
+      border-color: var(--space-primary);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .option.correct {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.2));
+      border-color: var(--space-green);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .option.incorrect {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.2));
+      border-color: #ef4444;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .quiz-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    .quiz-btn {
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 1rem;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .next-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+    }
+
+    .next-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Results */
+    .results-container {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .results-container.active {
+      display: block;
+    }
+
+    .results-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .results-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .results-score {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .results-text {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .restart-btn {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .quiz-title {
+        font-size: 2rem;
+      }
+
+      .quiz-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .question-text {
+        font-size: 1.2rem;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--space-primary);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--space-primary-light);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="space-background">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars-container" id="starsContainer"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span>📚</span>
+      <span>SpecLearn Study Materials</span>
+    </div>
+    <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <div class="quiz-icon">⏰</div>
+      <h1 class="quiz-title">World History Timeline Quiz</h1>
+      <p class="quiz-subtitle">Test your knowledge on major historical events from 1000 BCE to present day.</p>
+      
+      <div class="quiz-stats">
+        <div class="stat-box">
+          <div class="stat-label">Duration</div>
+          <div class="stat-value">20 mins</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Difficulty</div>
+          <div class="stat-value">Advanced</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Questions</div>
+          <div class="stat-value">15</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Grade Level</div>
+          <div class="stat-value">11-12</div>
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="startQuiz()">Start Quiz 🚀</button>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="quiz-container" id="quizContainer">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-number" id="questionNumber"></div>
+      <h2 class="question-text" id="questionText"></h2>
+
+      <div class="options" id="optionsContainer"></div>
+
+      <div class="quiz-buttons">
+        <button class="quiz-btn next-btn" id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+      </div>
+    </div>
+
+    <!-- Results Container -->
+    <div class="results-container" id="resultsContainer">
+      <div class="results-icon" id="resultIcon">🎉</div>
+      <h2 class="results-title">Quiz Completed!</h2>
+      <div class="results-score" id="scoreDisplay">0/15</div>
+      <p class="results-text" id="resultText"></p>
+      <button class="restart-btn" onclick="location.reload()">Retake Quiz 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    // Create stars
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      const starCount = 200;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+        container.appendChild(star);
+      }
+    }
+    createStars();
+
+    // Quiz Questions
+    const questions = [
+      {
+        question: "In what year did the fall of the Roman Empire occur?",
+        options: ["476 CE", "410 CE", "313 CE", "500 CE"],
+        correct: 0
+      },
+      {
+        question: "Which ancient wonder is still standing today?",
+        options: ["Hanging Gardens of Babylon", "Great Pyramid of Giza", "Colossus of Rhodes", "Lighthouse of Alexandria"],
+        correct: 1
+      },
+      {
+        question: "In what year did Columbus reach the Americas?",
+        options: ["1490", "1492", "1500", "1480"],
+        correct: 1
+      },
+      {
+        question: "Which empire built the Great Wall of China?",
+        options: ["Han Dynasty", "Ming Dynasty", "Tang Dynasty", "Song Dynasty"],
+        correct: 1
+      },
+      {
+        question: "What year did the American Revolution begin?",
+        options: ["1775", "1776", "1777", "1774"],
+        correct: 0
+      },
+      {
+        question: "In which year did the French Revolution begin?",
+        options: ["1787", "1788", "1789", "1790"],
+        correct: 2
+      },
+      {
+        question: "When did World War I end?",
+        options: ["1917", "1918", "1919", "1920"],
+        correct: 1
+      },
+      {
+        question: "In what year did World War II begin?",
+        options: ["1938", "1939", "1940", "1941"],
+        correct: 1
+      },
+      {
+        question: "When did the Berlin Wall fall?",
+        options: ["1988", "1989", "1990", "1991"],
+        correct: 1
+      },
+      {
+        question: "In which year did the Industrial Revolution begin?",
+        options: ["1750", "1760", "1770", "1780"],
+        correct: 1
+      },
+      {
+        question: "When did the Titanic sink?",
+        options: ["1910", "1911", "1912", "1913"],
+        correct: 2
+      },
+      {
+        question: "In what year did India gain independence?",
+        options: ["1945", "1946", "1947", "1948"],
+        correct: 2
+      },
+      {
+        question: "When was the Declaration of Independence signed?",
+        options: ["1774", "1775", "1776", "1777"],
+        correct: 2
+      },
+      {
+        question: "In which year did the Renaissance begin in Italy?",
+        options: ["13th century", "14th century", "15th century", "16th century"],
+        correct: 1
+      },
+      {
+        question: "When did the Soviet Union collapse?",
+        options: ["1989", "1990", "1991", "1992"],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedAnswer = null;
+
+    function startQuiz() {
+      document.querySelector('.quiz-header').style.display = 'none';
+      document.getElementById('quizContainer').classList.add('active');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      document.getElementById('questionText').textContent = q.question;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.textContent = option;
+        button.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(button);
+      });
+
+      selectedAnswer = null;
+      document.getElementById('nextBtn').disabled = true;
+      updateProgress();
+    }
+
+    function selectAnswer(index) {
+      selectedAnswer = index;
+      const options = document.querySelectorAll('.option');
+      options.forEach((opt, i) => {
+        opt.classList.remove('selected');
+        if (i === index) {
+          opt.classList.add('selected');
+        }
+      });
+      document.getElementById('nextBtn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (selectedAnswer === null) return;
+
+      const q = questions[currentQuestion];
+      const options = document.querySelectorAll('.option');
+
+      if (selectedAnswer === q.correct) {
+        score++;
+        options[selectedAnswer].classList.add('correct');
+      } else {
+        options[selectedAnswer].classList.add('incorrect');
+        options[q.correct].classList.add('correct');
+      }
+
+      document.getElementById('nextBtn').disabled = true;
+
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      }, 1500);
+    }
+
+    function updateProgress() {
+      const progress = ((currentQuestion + 1) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function showResults() {
+      document.getElementById('quizContainer').classList.remove('active');
+      document.getElementById('resultsContainer').classList.add('active');
+
+      const percentage = (score / questions.length) * 100;
+      document.getElementById('scoreDisplay').textContent = `${score}/${questions.length}`;
+
+      let resultText = '';
+      let icon = '';
+      if (percentage === 100) {
+        resultText = 'Perfect Score! You are a history master! 🌟';
+        icon = '⭐';
+      } else if (percentage >= 80) {
+        resultText = 'Excellent work! You have a strong grasp of history! 🎯';
+        icon = '🏆';
+      } else if (percentage >= 60) {
+        resultText = 'Good job! Keep learning and exploring history! 📚';
+        icon = '👍';
+      } else {
+        resultText = 'Keep practicing! History is fascinating - try again! 💪';
+        icon = '🚀';
+      }
+
+      document.getElementById('resultIcon').textContent = icon;
+      document.getElementById('resultText').textContent = resultText;
+    }
+  </script>
+
+</body>
+</html>

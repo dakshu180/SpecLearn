@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Notification Center</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #f3fbff, #cee9f3);
+    min-height: 100vh;
+    margin: 0;
+    padding: 2.5rem 1rem;
+    color: #2c3e50;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    max-width: 620px;
+    width: 95vw;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 0 36px #99caf922;
+    padding: 2rem 2.7rem;
+    box-sizing: border-box;
+  }
+  h1 {
+    text-align: center;
+    font-weight: 800;
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem;
+    margin-bottom: 1.6rem;
+    color: #2477a8;
+    text-shadow: 0 0 10px #75b9e8aa;
+    user-select: none;
+  }
+  #notificationList {
+    max-height: 440px;
+    overflow-y: auto;
+    border-radius: 20px;
+    box-shadow: inset 0 0 15px #cce9f1;
+    padding: 1rem 1.5rem;
+    background: #f7fbfc;
+  }
+  .notification {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    margin: 0.8rem 0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px #cdf0ff;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .notification.unread {
+    background: #d1f0ff;
+    box-shadow: 0 0 18px #58a6ff;
+  }
+  .notification .icon {
+    margin-right: 1rem;
+    font-size: 1.6rem;
+  }
+  .notification .content {
+    flex-grow: 1;
+  }
+  .notification button.close-btn {
+    border: none;
+    background: transparent;
+    color: #888;
+    font-weight: 900;
+    font-size: 1.3rem;
+    cursor: pointer;
+    user-select: none;
+    padding: 0 10px;
+    opacity: 0.7;
+    transition: color 0.2s ease;
+  }
+  .notification button.close-btn:hover {
+    color: #2477a8;
+  }
+  .badge {
+    background: #399be9;
+    color: white;
+    padding: 3px 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 18px;
+    margin-left: 1rem;
+  }
+  .filters {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .filters button {
+    padding: 0.55rem 1.4rem;
+    border-radius: 25px;
+    border: 2px solid transparent;
+    background: #98c8eb;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .filters button.active,
+  .filters button:hover {
+    background: white;
+    color: #2477a8;
+    border-color: #2477a8;
+  }
+  .empty-state {
+    text-align: center;
+    font-style: italic;
+    color: #aaa;
+    margin-top: 100px;
+    font-size: 1.2rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="region" aria-label="Notification Center for Hearing accessible dashboard">
+  <h1>Visual Reminder & Notification Center</h1>
+  <div class="filters" role="tablist" aria-label="Filter Notifications">
+    <button role="tab" aria-selected="true" class="active" data-filter="all">All</button>
+    <button role="tab" aria-selected="false" data-filter="assignment">Assignments</button>
+    <button role="tab" aria-selected="false" data-filter="message">Messages</button>
+    <button role="tab" aria-selected="false" data-filter="exam">Exams</button>
+  </div>
+  <div id="notificationList" role="tabpanel" tabindex="0" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<script>
+  const notificationList = document.getElementById('notificationList');
+  const filterButtons = document.querySelectorAll('.filters button');
+
+  // Sample notifications
+  let notifications = [
+    {id:1, type:'assignment', content:'Assignment 3 due tomorrow!', unread:true},
+    {id:2, type:'message', content:'New reply from your teacher.', unread:true},
+    {id:3, type:'exam', content:'Final exams scheduled from Dec 5.', unread:false},
+    {id:4, type:'assignment', content:'Science project submissions open.', unread:true},
+  ];
+
+  function renderNotifications(filter='all') {
+    const filtered = filter === 'all' ? notifications : notifications.filter(n => n.type === filter);
+    notificationList.innerHTML = '';
+    if(filtered.length === 0){
+      notificationList.innerHTML = `<p class="empty-state">No notifications to display.</p>`;
+      return;
+    }
+    filtered.forEach(n => {
+      const notif = document.createElement('div');
+      notif.className = `notification${n.unread ? ' unread' : ''}`;
+      notif.innerHTML = `
+        <span class="icon">${iconForType(n.type)}</span> 
+        <div class="content">${n.content}</div>
+        <button aria-label="Mark notification as read" class="close-btn">×</button>
+      `;
+      notif.querySelector('.close-btn').addEventListener('click', () => {
+        markRead(n.id);
+      });
+      notificationList.appendChild(notif);
+    });
+  }
+
+  function iconForType(type) {
+    switch(type) {
+      case 'assignment': return '📝';
+      case 'message': return '💬';
+      case 'exam': return '📅';
+      default: return 'ℹ️';
+    }
+  }
+
+  function markRead(id) {
+    notifications = notifications.map(n => n.id === id ? {...n, unread:false} : n);
+    renderNotifications(currentFilter);
+  }
+
+  let currentFilter = 'all';
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      filterButtons.forEach(b => { if(b !== btn) b.setAttribute('aria-selected', 'false'); });
+      currentFilter = btn.getAttribute('data-filter');
+      renderNotifications(currentFilter);
+    });
+  });
+
+  renderNotifications();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Personalized Learning - Accessible Online School</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #c4f0ff, #e5dafc);
+    font-family: 'Baloo 2', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #3b1a63;
+    padding: 2rem 1rem;
+  }
+
+  header {
+    font-weight: 900;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #5f3a97;
+    text-shadow: 0 0 15px #a18be0a8;
+    user-select: none;
+  }
+
+  main {
+    background: #fff5fd;
+    max-width: 720px;
+    width: 100%;
+    border-radius: 25px;
+    padding: 3rem 3rem 4rem;
+    box-shadow: 0 15px 45px #9e88ddea;
+    text-align: center;
+    animation: fadeInUp 1.5s ease forwards;
+  }
+
+  p.intro {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    color: #6f4891;
+  }
+
+  .motivation {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #7e57c2;
+    margin-bottom: 3rem;
+    min-height: 5rem;
+    user-select: none;
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  button#startLearning {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: white;
+    background: linear-gradient(90deg, #6a1b9a, #ab47bc);
+    border: none;
+    border-radius: 35px;
+    padding: 1.1rem 3rem;
+    cursor: pointer;
+    box-shadow: 0 0 25px #a67cca;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;
+  }
+
+  button#startLearning:hover {
+    background: linear-gradient(90deg, #4a1183, #7b34ae);
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #c49ff7cc;
+  }
+
+  button#startLearning:focus {
+    outline: none;
+    box-shadow: 0 0 50px #c49ff7cc;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      text-shadow: 0 0 10px #9c67e6;
+      color: #7e57c2;
+    }
+    50% {
+      text-shadow: 0 0 30px #b496f8;
+      color: #a673d1;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 600px) {
+    main {
+      padding: 2rem 1.5rem 3rem;
+    }
+    header {
+      font-size: 2.4rem;
+    }
+    p.intro {
+      font-size: 1.2rem;
+    }
+    button#startLearning {
+      font-size: 1.4rem;
+      padding: 1rem 2.5rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <header>
+    Personalized Learning Journey 🎯
+  </header>
+  <main aria-live="polite" aria-atomic="true">
+    <p class="intro">
+      Welcome! You’re about to start a unique learning adventure designed just for you.<br/>
+      Let's unlock your potential and have fun learning together!
+    </p>
+
+    <div class="motivation" id="motivationalMsg">
+      “Believe in yourself and all that you are.” 🌟
+    </div>
+
+    <button id="startLearning" aria-label="Start personalized learning journey">
+      Start Learning
+    </button>
+  </main>
+
+  <script>
+    const motivationalMsgs = [
+      "Education is the key to your bright future! 🔑",
+      "Every small step leads to big progress! 🚀",
+      "Your curiosity is your superpower! 🦸‍♂️",
+      "Keep going! Success is near! 🌈",
+      "Learning is fun when done your way! 🎉"
+    ];
+
+    let msgIndex = 0;
+    const motivationEl = document.getElementById('motivationalMsg');
+
+    setInterval(() => {
+      msgIndex = (msgIndex + 1) % motivationalMsgs.length;
+      motivationEl.textContent = motivationalMsgs[msgIndex];
+    }, 5000);
+
+    document.getElementById('startLearning').addEventListener('click', () => {
+      // Redirect to secure device page after encouragement
+      alert("Great! Redirecting you to Secure Device setup for a safe learning experience.");
+      window.location.href = 'secure-device.html';
+    });
+  </script>
+</body>
+</html>

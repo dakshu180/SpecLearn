@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Verification | SpecLearn</title>
+<style>
+    /* =========================================
+       1. THEME & VARIABLES
+       ========================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39+Text&display=swap');
+
+    :root {
+        --bg-deep: #020617;
+        --neon-cyan: #00f3ff;
+        --neon-blue: #0066ff;
+        --neon-green: #0aff60;
+        --neon-red: #ff0055;
+        --glass: rgba(15, 25, 45, 0.85);
+        --border: rgba(0, 243, 255, 0.3);
+        --font-tech: 'Orbitron', sans-serif;
+        --font-main: 'Inter', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background-color: var(--bg-deep);
+        color: white;
+        font-family: var(--font-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* =========================================
+       2. BACKGROUND ANIMATION (The Matrix Grid)
+       ========================================= */
+    .cyber-grid {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+        background-image: 
+            linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        perspective: 500px;
+        transform: scale(1.1);
+        animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { 0% { transform: translateY(0) scale(1.1); } 100% { transform: translateY(30px) scale(1.1); } }
+
+    .vignette {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+        background: radial-gradient(circle, transparent 40%, #020617 90%);
+    }
+
+    /* =========================================
+       3. NAVIGATION & HEADER
+       ========================================= */
+    .top-bar {
+        position: absolute; top: 0; left: 0; width: 100%; padding: 20px;
+        display: flex; justify-content: space-between; align-items: center;
+        z-index: 10;
+    }
+
+    .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-family: var(--font-tech); color: var(--neon-cyan); font-weight: 800; letter-spacing: 2px;
+    }
+
+    .back-btn {
+        text-decoration: none; color: white; padding: 8px 16px;
+        border: 1px solid rgba(255,255,255,0.2); border-radius: 30px;
+        font-size: 0.8rem; font-weight: 600; background: rgba(0,0,0,0.5);
+        transition: 0.3s;
+    }
+    .back-btn:hover { background: white; color: black; }
+
+    /* =========================================
+       4. THE OFFICIAL ID CARD
+       ========================================= */
+    .card-container {
+        position: relative; width: 90%; max-width: 420px;
+        perspective: 1000px; display: none; /* Hidden until loaded */
+        animation: cardEntry 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes cardEntry { from { transform: translateY(50px) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+    .digital-id {
+        background: linear-gradient(160deg, #0f172a, #1e293b);
+        border: 2px solid var(--neon-cyan);
+        border-radius: 20px; overflow: hidden;
+        box-shadow: 0 0 60px rgba(0, 243, 255, 0.15);
+        position: relative;
+    }
+
+    /* Scanning Laser Effect */
+    .scan-laser {
+        position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+        background: var(--neon-cyan);
+        box-shadow: 0 0 20px var(--neon-cyan);
+        z-index: 5; opacity: 0.5;
+        animation: scan 3s ease-in-out infinite;
+    }
+    @keyframes scan { 0%, 100% { top: 0; opacity: 0; } 50% { top: 100%; opacity: 1; } }
+
+    /* Header */
+    .id-header {
+        background: var(--neon-cyan); padding: 15px; text-align: center;
+        color: #020617; font-family: var(--font-tech); font-weight: 900; letter-spacing: 2px;
+        position: relative;
+    }
+    .id-header::after { content: 'OFFICIAL RECORD'; display: block; font-size: 0.6rem; letter-spacing: 4px; font-weight: 600; opacity: 0.8; }
+
+    /* Photo Section */
+    .photo-section {
+        padding: 30px 0 10px; text-align: center; position: relative;
+    }
+    .photo-ring {
+        width: 130px; height: 130px; margin: 0 auto;
+        border-radius: 50%; padding: 4px;
+        border: 2px dashed var(--neon-cyan);
+        animation: spinBorder 10s linear infinite;
+    }
+    @keyframes spinBorder { 100% { transform: rotate(360deg); } }
+    
+    .student-photo {
+        width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+        box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    }
+    .initials-box {
+        width: 100%; height: 100%; border-radius: 50%; background: #0b1120;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 3rem; color: var(--neon-cyan); font-family: var(--font-tech);
+    }
+
+    /* Badge */
+    .verification-badge {
+        display: inline-flex; align-items: center; gap: 5px;
+        background: rgba(10, 255, 96, 0.1); color: var(--neon-green);
+        border: 1px solid var(--neon-green); padding: 6px 16px; border-radius: 20px;
+        font-size: 0.8rem; font-weight: 700; margin-top: -15px; position: relative; z-index: 2; background: #020617;
+    }
+
+    /* Details */
+    .data-table {
+        padding: 20px 30px;
+    }
+    .data-row {
+        display: flex; justify-content: space-between; padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem;
+    }
+    .data-label { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+    .data-value { color: white; font-weight: 600; text-align: right; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+
+    .highlight-val { color: var(--neon-cyan); font-family: var(--font-tech); }
+
+    /* Footer */
+    .id-footer {
+        background: #0b1120; padding: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .barcode {
+        font-family: 'Libre Barcode 39 Text', cursive; color: white; font-size: 2.5rem; opacity: 0.8;
+        transform: scaleY(1.5); display: block; margin-bottom: 5px;
+    }
+    .inst-details { font-size: 0.7rem; color: #64748b; line-height: 1.4; }
+
+    /* =========================================
+       5. LOADING SCREEN (DECRYPTION ANIMATION)
+       ========================================= */
+    .loader-container {
+        text-align: center; font-family: var(--font-tech);
+    }
+    .loader-text {
+        font-size: 1.2rem; color: var(--neon-cyan); letter-spacing: 2px;
+        animation: pulseText 1s infinite alternate; margin-bottom: 20px;
+    }
+    .loader-bar {
+        width: 300px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
+    }
+    .loader-progress {
+        width: 0%; height: 100%; background: var(--neon-cyan);
+        box-shadow: 0 0 15px var(--neon-cyan);
+        animation: loadProgress 2s ease-in-out forwards;
+    }
+    @keyframes loadProgress { 0%{width:0%} 100%{width:100%} }
+    @keyframes pulseText { 0%{opacity:0.5} 100%{opacity:1} }
+    
+    /* Error State */
+    .error-box {
+        text-align: center; border: 1px solid var(--neon-red); padding: 30px;
+        border-radius: 12px; background: rgba(239, 68, 68, 0.1); display: none;
+    }
+
+</style>
+</head>
+<body>
+
+  <div class="cyber-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="top-bar">
+    <div class="brand"><span>🛡️</span> SECURE DATABASE</div>
+    <a href="Spec Learn Profile.html" class="back-btn">❮ Return to Profile</a>
+  </div>
+
+  <div id="loader" class="loader-container">
+     <div class="loader-text">DECRYPTING SECURE DATA...</div>
+     <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+
+  <div id="errorBox" class="error-box">
+      <h2 style="color:var(--neon-red); font-family:var(--font-tech); margin-bottom:10px;">ACCESS DENIED</h2>
+      <p style="color:#fca5a5; font-size:0.9rem;">Invalid or expired verification token.</p>
+      <button onclick="window.location.href='Spec Learn Profile.html'" style="margin-top:20px; padding:10px 20px; background:var(--neon-red); color:white; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">Return</button>
+  </div>
+
+  <div id="idCard" class="card-container">
+      <div class="digital-id">
+          <div class="scan-laser"></div>
+          
+          <div class="id-header">SPECLEARN ACADEMY</div>
+          
+          <div class="photo-section">
+              <div class="photo-ring">
+                  <img id="uPhoto" src="" class="student-photo" style="display:none;">
+                  <div id="uInit" class="initials-box">U</div>
+              </div>
+              <br>
+              <div class="verification-badge">✔ VERIFIED STUDENT</div>
+          </div>
+
+          <div class="data-table">
+              <div class="data-row">
+                  <span class="data-label">Full Name</span>
+                  <span class="data-value" id="uName">--</span>
+              </div>
+              <div class="data-row">
+                  <span class="data-label">Student ID</span>
+                  <span class="data-value highlight-val" id="uID">--</span>
+              </div>
+              <div class="data-row">
+                  <span class="data-label">Academic Class</span>
+                  <span class="data-value" id="uClass">--</span>
+              </div>
+              <div class="data-row">
+                  <span class="data-label">Stream</span>
+                  <span class="data-value" id="uStream">--</span>
+              </div>
+              <div class="data-row">
+                  <span class="data-label">Blood Group</span>
+                  <span class="data-value" id="uBlood">--</span>
+              </div>
+              <div class="data-row">
+                  <span class="data-label">Emergency</span>
+                  <span class="data-value" id="uEmergency">--</span>
+              </div>
+          </div>
+
+          <div class="id-footer">
+              <div class="barcode" id="uBarcode">*ID-0000*</div>
+              <div class="inst-details">
+                  <strong>SpecLearn Institute of Excellence</strong><br>
+                  Raipur, Chhattisgarh • +91 6267282808<br>
+                  info.speclearn@gmail.com
+              </div>
+          </div>
+      </div>
+  </div>
+
+<script>
+    /**
+     * =============================================
+     * SECURE VERIFICATION LOGIC
+     * =============================================
+     */
+    window.onload = function() {
+        // 1. Get Data from URL
+        const params = new URLSearchParams(window.location.search);
+        const encryptedData = params.get('data');
+
+        // 2. Artificial "Decryption" Delay (2 Seconds)
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+
+            if (encryptedData) {
+                try {
+                    // 3. Decode JSON Data
+                    const data = JSON.parse(decodeURIComponent(encryptedData));
+                    renderIDCard(data);
+                } catch (e) {
+                    showError();
+                }
+            } else {
+                showError();
+            }
+        }, 2200); // Wait for progress bar animation
+    };
+
+    function renderIDCard(data) {
+        // Show Card
+        const card = document.getElementById('idCard');
+        card.style.display = 'block';
+
+        // Fill Text Data
+        document.getElementById('uName').innerText = data.n.toUpperCase();
+        document.getElementById('uID').innerText = data.i;
+        document.getElementById('uClass').innerText = data.c;
+        document.getElementById('uStream').innerText = (data.s || "GENERAL").toUpperCase();
+        
+        // Fill Private Data (Simulated or Passed)
+        // If data.b (blood) is missing (old QR), simulate it
+        document.getElementById('uBlood').innerText = data.b || "O+";
+        document.getElementById('uEmergency').innerText = data.e || data.m; // Fallback to mobile
+
+        // Barcode
+        document.getElementById('uBarcode').innerText = "*" + data.i + "*";
+
+        // Photo Logic
+        // 1. Check if 'p' (photo flag) is 'yes' -> Try LocalStorage (Same Device)
+        // 2. Else -> Show Initials
+        const localPhoto = localStorage.getItem('speclearn_photo');
+        
+        if (data.p === "yes" && localPhoto) {
+            document.getElementById('uPhoto').src = localPhoto;
+            document.getElementById('uPhoto').style.display = 'block';
+            document.getElementById('uInit').style.display = 'none';
+        } else {
+            document.getElementById('uInit').innerText = data.n.charAt(0);
+        }
+    }
+
+    function showError() {
+        document.getElementById('errorBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

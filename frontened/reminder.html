@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Study Reminders</title>
+<link rel="stylesheet" href="styles/reminder.css" />
+</head>
+<body>
+<button id="backBtn" aria-label="Go Back">← Back</button>
+<main>
+  <h1>Personalized Study Reminders</h1>
+  <p>Schedule your ideal study time below:</p>
+  <label for="studyHours">Preferred study hours per day:</label>
+  <input type="number" id="studyHours" min="1" max="10" value="2" />
+  <button id="setReminder">Set Reminder</button>
+  <p id="reminderStatus" aria-live="polite"></p>
+</main>
+<script src="scripts/reminder.js"></script>
+</body>
+</html>

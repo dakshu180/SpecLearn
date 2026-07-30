@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Profile | SpecLearn</title>
+<meta name="description" content="SpecLearn User Profile Management">
+
+<style>
+  /* =========================================
+     1. CORE VARIABLES & RESET (The Foundation)
+     ========================================= */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+128&display=swap'); /* Added for ID Card */
+
+  :root {
+    /* Theme Palette - Deep Space & Neon */
+    --space-bg: #020617; /* Darker Space */
+    --space-bg-secondary: #0f172a;
+    
+    --neon-blue: #3b82f6;
+    --neon-cyan: #00d2ff;
+    --neon-purple: #8b5cf6;
+    --neon-red: #ef4444;
+    --neon-green: #10b981;
+    
+    /* Glassmorphism Variables */
+    --glass-surface: rgba(15, 23, 42, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.03);
+    
+    /* Typography */
+    --font-main: 'Inter', sans-serif;
+    --font-tech: 'Orbitron', sans-serif;
+    
+    --text-white: #f8fafc;
+    --text-gray: #94a3b8;
+    
+    /* Animation Speeds */
+    --anim-fast: 0.2s ease;
+    --anim-med: 0.4s ease;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-main);
+    background-color: var(--space-bg);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden; /* Hide scrollbars during animations */
+  }
+
+  /* =========================================
+     2. BACKGROUND EFFECTS
+     ========================================= */
+  .cosmos-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    background: radial-gradient(circle at 50% 100%, #1e293b 0%, #020617 80%);
+  }
+
+  .stars { position: absolute; width: 100%; height: 100%; }
+  .star-point {
+    position: absolute; background: white; border-radius: 50%;
+    animation: pulseStar infinite alternate;
+  }
+
+  @keyframes pulseStar {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .nebula-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    filter: blur(60px); border-radius: 50%;
+    animation: floatNebula 20s infinite alternate;
+  }
+  .nebula-1 { top: -10%; left: -10%; background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%); }
+  .nebula-2 { bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, transparent 70%); }
+
+  @keyframes floatNebula {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 30px); }
+  }
+
+  /* =========================================
+     3. NAVIGATION
+     ========================================= */
+  .top-bar {
+    position: fixed; top: 0; left: 0; width: 100%;
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .back-button-wrapper { pointer-events: auto; }
+
+  .back-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--neon-cyan);
+    padding: 10px 20px; border-radius: 8px;
+    color: var(--neon-cyan); text-decoration: none;
+    font-family: var(--font-tech); font-size: 0.9rem; font-weight: 600;
+    transition: var(--anim-fast); backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+  }
+
+  .back-btn:hover {
+    background: rgba(0, 210, 255, 0.15);
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.3);
+    transform: translateX(5px);
+  }
+
+  .live-indicator {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--neon-green);
+    padding: 8px 16px; border-radius: 20px;
+    backdrop-filter: blur(5px);
+  }
+  .dot { width: 8px; height: 8px; background: var(--neon-green); border-radius: 50%; animation: blink 2s infinite; }
+  .live-text { color: var(--neon-green); font-size: 0.8rem; font-weight: 700; font-family: var(--font-tech); }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* =========================================
+     4. PROFILE LAYOUT GRID
+     ========================================= */
+  .profile-container {
+    max-width: 1400px; margin: 80px auto 40px auto; padding: 0 2rem;
+    display: grid; grid-template-columns: 350px 1fr; gap: 2rem;
+    position: relative; z-index: 10;
+  }
+
+  /* --- LEFT COLUMN: IDENTITY CARD --- */
+  .identity-card {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px); border-radius: 24px; padding: 2.5rem 1.5rem;
+    text-align: center; position: sticky; top: 100px; height: fit-content;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .avatar-container {
+    width: 140px; height: 140px; margin: 0 auto 1.5rem auto;
+    border-radius: 50%; background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 2px solid var(--neon-blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative;
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+  }
+  
+  .avatar-status {
+    position: absolute; bottom: 5px; right: 5px;
+    width: 24px; height: 24px; background: var(--neon-green);
+    border: 3px solid #0f172a; border-radius: 50%;
+  }
+
+  .user-name {
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 5px;
+    background: linear-gradient(90deg, #fff, #cbd5e1);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .user-badge {
+    display: inline-block; padding: 4px 12px;
+    background: rgba(59, 130, 246, 0.15); border: 1px solid var(--neon-blue);
+    border-radius: 12px; color: var(--neon-blue);
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .info-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; text-align: left; }
+  .info-item {
+    background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 12px;
+    border: 1px solid var(--glass-border);
+  }
+  .info-label { font-size: 0.75rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+  .info-value { font-size: 1rem; font-weight: 600; color: var(--text-white); font-family: var(--font-tech); }
+
+  /* NEW ID BUTTON */
+  .access-id-btn {
+      width: 100%; padding: 12px; margin-top: 20px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+      border: none; border-radius: 12px; color: #020617;
+      font-family: var(--font-tech); font-weight: 800; cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.3); transition: 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .access-id-btn:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(0, 210, 255, 0.5); color: white; }
+
+  /* --- RIGHT COLUMN: DASHBOARD CONTENT --- */
+  .dashboard-content { display: flex; flex-direction: column; gap: 2rem; }
+
+  .dash-section {
+    background: var(--glass-surface); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px); border-radius: 24px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+
+  .section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+  }
+  .section-title { font-size: 1.25rem; font-weight: 700; color: var(--text-white); display: flex; align-items: center; gap: 10px; }
+  .icon-glow { text-shadow: 0 0 15px rgba(255,255,255,0.3); }
+
+  /* Progress Grid */
+  .progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .subject-card {
+    background: rgba(0,0,0,0.2); border-radius: 16px; padding: 1.5rem;
+    border: 1px solid var(--glass-border); position: relative;
+  }
+  .subject-top { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  .subject-name { font-weight: 600; font-size: 1.1rem; }
+  .subject-perc { color: var(--neon-cyan); font-weight: 700; font-family: var(--font-tech); }
+
+  .progress-bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+    width: 0%; transition: width 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+    box-shadow: 0 0 10px var(--neon-blue);
+  }
+
+  /* Activity Feed */
+  .activity-feed { list-style: none; }
+  .activity-item {
+    display: flex; gap: 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); transition: var(--anim-fast);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-item:hover { background: rgba(255,255,255,0.02); padding-left: 10px; border-radius: 8px; }
+  .act-icon {
+    width: 40px; height: 40px; border-radius: 10px; background: rgba(139, 92, 246, 0.15); 
+    color: var(--neon-purple); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .act-details h4 { font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+  .act-time { font-size: 0.8rem; color: var(--text-gray); }
+
+  /* Settings Form */
+  .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .input-group { display: flex; flex-direction: column; gap: 8px; }
+  .input-label { font-size: 0.85rem; color: var(--text-gray); }
+  .styled-input {
+    background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); padding: 12px;
+    border-radius: 8px; color: white; outline: none; transition: var(--anim-fast);
+  }
+  .styled-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 210, 255, 0.15); }
+  .save-btn {
+    grid-column: span 2; margin-top: 1rem; padding: 14px; 
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+    border: none; border-radius: 8px; color: white; font-weight: 700; cursor: pointer;
+    font-family: var(--font-tech); text-transform: uppercase; letter-spacing: 1px; transition: var(--anim-fast);
+  }
+  .save-btn:hover { box-shadow: 0 0 30px rgba(59, 130, 246, 0.5); transform: translateY(-2px); }
+
+  /* =========================================
+     5. NEW: 3D ID CARD MODAL STYLES
+     ========================================= */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;
+    background: rgba(0,0,0,0.9); backdrop-filter: blur(15px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: 0.4s;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+
+  .id-scene { width: 340px; height: 540px; perspective: 1000px; }
+  .id-card-wrapper {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .id-card-wrapper.flipped { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: 20px; overflow: hidden;
+    background: linear-gradient(145deg, #0f172a, #1e293b);
+    border: 2px solid var(--neon-cyan); box-shadow: 0 0 50px rgba(0, 243, 255, 0.2);
+    display: flex; flex-direction: column;
+  }
+  
+  /* Hologram Effect */
+  .face::after {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+    animation: holo 4s infinite linear; pointer-events: none;
+  }
+  @keyframes holo { 0% {top:-50%;} 100% {top:150%;} }
+
+  .face-back { transform: rotateY(180deg); background: #050510; border-color: var(--neon-purple); }
+
+  /* ID Card Content */
+  .id-header { background: var(--neon-cyan); padding: 15px; text-align: center; color: black; font-weight: 800; font-family: var(--font-tech); letter-spacing: 2px; }
+  
+  .id-photo-frame {
+    width: 120px; height: 120px; margin: 20px auto; border-radius: 12px;
+    border: 2px solid var(--neon-cyan); overflow: hidden; background: #000;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .id-pic { width: 100%; height: 100%; object-fit: cover; }
+  
+  .id-details { padding: 0 20px; text-align: center; flex: 1; }
+  .id-name { font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 5px; text-transform: uppercase; font-family: var(--font-main); }
+  .id-role { color: var(--neon-cyan); font-family: var(--font-tech); font-size: 0.8rem; margin-bottom: 20px; display: block;}
+  
+  .id-row { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 8px 0; font-size: 0.85rem; }
+  .lbl { color: var(--text-gray); }
+  .val { color: white; font-weight: 600; text-transform: uppercase; font-family: var(--font-tech); }
+
+  /* Back Content */
+  .back-content { padding: 30px; height: 100%; display: flex; flex-direction: column; text-align: center; }
+  .inst-title { color: var(--neon-purple); font-family: var(--font-tech); font-size: 1rem; margin-bottom: 20px; border-bottom: 1px dashed var(--neon-purple); padding-bottom: 10px; }
+  .contact-row { margin-bottom: 10px; font-size: 0.9rem; color: #ccc; }
+  .contact-row strong { color: var(--neon-purple); display: block; font-size: 0.7rem; }
+
+  .qr-box {
+    margin-top: auto; background: white; padding: 10px; border-radius: 12px;
+    width: 150px; height: 150px; margin: auto;
+    border: 4px solid var(--neon-purple); cursor: pointer;
+  }
+  .qr-image { width: 100%; height: 100%; object-fit: contain; }
+  .scan-text { font-size: 0.7rem; color: var(--neon-cyan); margin-top: 10px; font-family: var(--font-tech); letter-spacing: 1px; }
+
+  .flip-btn {
+    width: 100%; padding: 15px; background: rgba(255,255,255,0.1); border: none;
+    color: white; cursor: pointer; font-weight: 600; font-family: var(--font-tech);
+    transition: 0.3s;
+  }
+  .flip-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .close-id-btn {
+    position: absolute; top: 30px; right: 30px; background: none; border: 2px solid var(--neon-red);
+    color: var(--neon-red); width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+    transition: 0.3s; display: flex; align-items: center; justify-content: center;
+  }
+  .close-id-btn:hover { background: var(--neon-red); color: white; transform: rotate(90deg); }
+
+  @media (max-width: 900px) {
+    .profile-container { grid-template-columns: 1fr; }
+    .identity-card { position: relative; top: 0; }
+    .edit-grid { grid-template-columns: 1fr; }
+    .save-btn { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="cosmos-background">
+    <div class="nebula-glow nebula-1"></div>
+    <div class="nebula-glow nebula-2"></div>
+    <div class="stars" id="starsContainer"></div>
+  </div>
+
+  <div class="top-bar">
+    <div class="back-button-wrapper">
+      <a href="dashboard.html" class="back-btn">
+        <span>❮</span> Back to Dashboard
+      </a>
+    </div>
+    
+    <div class="live-indicator">
+      <div class="dot"></div>
+      <span class="live-text" id="sessionTimer">Session: 00m 00s</span>
+    </div>
+  </div>
+
+  <div class="profile-container">
+
+    <aside class="identity-card">
+      <div class="avatar-container">
+        <span id="userAvatarInitials">U</span>
+        <div class="avatar-status"></div>
+      </div>
+      
+      <h2 class="user-name" id="displayFullName">Loading...</h2>
+      <span class="user-badge" id="displayRole">Student</span>
+
+      <div class="info-grid" style="margin-top: 20px;">
+        <div class="info-item">
+          <span class="info-label">Class & Stream</span>
+          <span class="info-value" id="displayClassInfo">--</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Membership Plan</span>
+          <span class="info-value" id="displayPlan" style="color:var(--neon-green)">--</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Learning Streak</span>
+          <span class="info-value" id="displayStreak">0 Days</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Total Time Spent</span>
+          <span class="info-value" id="displayTotalTime">0h 0m</span>
+        </div>
+      </div>
+
+      <button class="access-id-btn" onclick="openID()">
+          🪪 ACCESS HOLOGRAPHIC ID
+      </button>
+    </aside>
+
+    <main class="dashboard-content">
+
+      <section class="dash-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="icon-glow">📊</span> Curriculum Progress
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-gray);">Updated: Just now</div>
+        </div>
+
+        <div class="progress-grid" id="progressGrid">
+           <p style="color:white; opacity:0.5;">Loading academic data...</p>
+        </div>
+      </section>
+
+      <section class="dash-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="icon-glow">⚙️</span> Profile Settings
+          </div>
+        </div>
+
+        <form id="profileForm" class="edit-grid">
+          <div class="input-group">
+            <label class="input-label">First Name</label>
+            <input type="text" class="styled-input" id="editFirstName">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Last Name</label>
+            <input type="text" class="styled-input" id="editLastName">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Mobile Number (Locked)</label>
+            <input type="text" class="styled-input" id="editMobile" readonly style="opacity:0.5; cursor:not-allowed;">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Bio / Goal</label>
+            <input type="text" class="styled-input" id="editBio" placeholder="e.g. Aspiring Data Scientist">
+          </div>
+          <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+      </section>
+
+      <section class="dash-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="icon-glow">⚡</span> Activity Log
+          </div>
+        </div>
+        <ul class="activity-feed" id="activityFeed">
+          </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="idModal">
+    <div class="id-scene">
+      <div class="id-card-wrapper" id="cardObj">
+        
+        <div class="face">
+          <div class="id-header">SPECLEARN ACADEMY</div>
+          
+          <div class="id-photo-frame">
+             <div id="cardInitials" style="font-size:3rem; color:#555;">📷</div>
+             <img id="cardPhoto" src="" style="display:none; width:100%; height:100%; object-fit:cover;">
+          </div>
+
+          <div class="id-details">
+             <h2 class="id-name" id="cardName">NAME</h2>
+             <span class="id-role">VERIFIED STUDENT</span>
+             
+             <div class="id-row"><span class="lbl">ID NO:</span><span class="val" id="cardID">--</span></div>
+             <div class="id-row"><span class="lbl">CLASS:</span><span class="val" id="cardClass">--</span></div>
+             <div class="id-row"><span class="lbl">STREAM:</span><span class="val" id="cardStream">--</span></div>
+             <div class="id-row"><span class="lbl">VALID:</span><span class="val" id="cardValid">--</span></div>
+          </div>
+          
+          <button class="flip-btn" onclick="flipCard()">⟳ VIEW BACK SIDE</button>
+        </div>
+
+        <div class="face face-back">
+          <div class="back-content">
+             <div class="inst-title">INSTITUTE DETAILS</div>
+             
+             <div class="contact-row"><strong>HELPLINE</strong> 6267282808</div>
+             <div class="contact-row"><strong>EMAIL</strong> info.speclearn@gmail.com</div>
+             <div class="contact-row"><strong>LOC</strong> Raipur, Chhattisgarh</div>
+             
+             <div style="flex:1"></div>
+
+             <div class="qr-box">
+                <img id="qrImage" class="qr-image" src="" alt="QR">
+             </div>
+             <div class="scan-text">SCAN FOR OFFICIAL RECORD</div>
+          </div>
+          <button class="flip-btn" onclick="flipCard()">⟳ VIEW FRONT SIDE</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="close-id-btn" onclick="closeID()">&times;</button>
+  </div>
+
+<script>
+  /**
+   * ==========================================
+   * SPECLEARN PROFILE ENGINE (REAL LOGIC)
+   * ==========================================
+   */
+
+  // 1. STARS GENERATOR
+  function initStars() {
+    const container = document.getElementById('starsContainer');
+    for(let i=0; i<150; i++) {
+      const star = document.createElement('div');
+      star.className = 'star-point';
+      const size = Math.random() * 2 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      star.style.animationDelay = Math.random() + 's';
+      container.appendChild(star);
+    }
+  }
+
+  // 2. SESSION TIMER
+  let sessionSeconds = 0;
+  function startSessionTimer() {
+    const display = document.getElementById('sessionTimer');
+    setInterval(() => {
+        sessionSeconds++;
+        const mins = Math.floor(sessionSeconds / 60).toString().padStart(2, '0');
+        const secs = (sessionSeconds % 60).toString().padStart(2, '0');
+        display.innerText = `Session: ${mins}m ${secs}s`;
+        if(sessionSeconds % 30 === 0) updateTotalTimeInStorage();
+    }, 1000);
+  }
+
+  function updateTotalTimeInStorage() {
+      let currentTotal = parseInt(localStorage.getItem('speclearn_total_time_sec') || '0');
+      currentTotal += 30;
+      localStorage.setItem('speclearn_total_time_sec', currentTotal);
+      renderTimeStats(currentTotal);
+  }
+
+  function renderTimeStats(totalSeconds) {
+      const hours = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      document.getElementById('displayTotalTime').innerText = `${hours}h ${mins}m`;
+  }
+
+  // 3. CORE DATA LOADER
+  function loadProfile() {
+      const rawUser = localStorage.getItem('speclearn_user');
+      const isLoggedIn = localStorage.getItem('speclearn_loggedin');
+
+      if (!isLoggedIn || !rawUser) {
+          alert("Secure Session Expired. Redirecting to Login.");
+          window.location.href = 'index.html'; 
+          return;
+      }
+
+      const user = JSON.parse(rawUser);
+      const bio = localStorage.getItem('speclearn_bio') || "";
+
+      // Populate Identity Card
+      document.getElementById('displayFullName').innerText = `${user.firstName} ${user.lastName}`;
+      document.getElementById('userAvatarInitials').innerText = user.firstName.charAt(0);
+      document.getElementById('displayClassInfo').innerText = `${user.studentClass || user.cls} • ${formatStream(user.stream)}`;
+      
+      let planDisplay = user.plan === 'scholarship' ? "Scholarship (Merit)" : "Universal Access (Paid)";
+      document.getElementById('displayPlan').innerText = planDisplay;
+
+      // Populate Forms
+      document.getElementById('editFirstName').value = user.firstName;
+      document.getElementById('editLastName').value = user.lastName;
+      document.getElementById('editMobile').value = user.mobile;
+      document.getElementById('editBio').value = bio;
+
+      // Render Time
+      const savedTime = parseInt(localStorage.getItem('speclearn_total_time_sec') || '0');
+      renderTimeStats(savedTime);
+
+      // Generate Progress
+      generateSubjects(user.studentClass || user.cls, user.stream);
+
+      // Generate Activity
+      generateActivityLog(user.firstName);
+  }
+
+  function formatStream(code) {
+      if(!code) return "General";
+      const map = { 'pcm': 'Science (PCM)', 'pcb': 'Science (PCB)', 'commerce': 'Commerce', 'arts': 'Humanities' };
+      return map[code] || code.toUpperCase();
+  }
+
+  // 4. SUBJECT GENERATOR
+  function generateSubjects(clsStr, stream) {
+      const grid = document.getElementById('progressGrid');
+      grid.innerHTML = ''; 
+
+      let classNum = 0;
+      if(clsStr) {
+          const match = clsStr.match(/\d+/);
+          if(match) classNum = parseInt(match[0]);
+      }
+
+      let subjects = [];
+      if (classNum >= 11) {
+          if(stream === 'pcm') subjects = ['Physics', 'Chemistry', 'Mathematics', 'English', 'Computer Sci.'];
+          else if(stream === 'pcb') subjects = ['Physics', 'Chemistry', 'Biology', 'English', 'Psychology'];
+          else if(stream === 'commerce') subjects = ['Accountancy', 'Economics', 'Business Studies', 'English', 'Maths'];
+          else if(stream === 'arts') subjects = ['History', 'Political Sci', 'Sociology', 'English', 'Economics'];
+          else subjects = ['English', 'Elective 1', 'Elective 2', 'Elective 3', 'General Studies'];
+      } else {
+          subjects = ['Mathematics', 'Science', 'Social Studies', 'English', 'Second Language'];
+      }
+
+      let storedProgress = localStorage.getItem('speclearn_subject_progress');
+      let progressData = storedProgress ? JSON.parse(storedProgress) : {};
+      
+      if(!storedProgress) {
+          subjects.forEach(sub => progressData[sub] = 0);
+          localStorage.setItem('speclearn_subject_progress', JSON.stringify(progressData));
+      }
+
+      subjects.forEach(sub => {
+          const perc = progressData[sub] || 0;
+          const card = document.createElement('div');
+          card.className = 'subject-card';
+          card.innerHTML = `
+            <div class="subject-top">
+                <span class="subject-name">${sub}</span>
+                <span class="subject-perc">${perc}%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: ${perc}%"></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-gray); margin-top:8px;">
+                ${perc === 0 ? 'Not Started' : 'In Progress'}
+            </div>
+          `;
+          grid.appendChild(card);
+      });
+  }
+
+  // 5. ACTIVITY LOG
+  function generateActivityLog(name) {
+      const feed = document.getElementById('activityFeed');
+      feed.innerHTML = '';
+      const totalTime = parseInt(localStorage.getItem('speclearn_total_time_sec') || '0');
+      let activities = [];
+
+      if(totalTime < 300) {
+          activities.push({ icon: '🎉', title: 'Joined SpecLearn', time: 'Just now' });
+          activities.push({ icon: '🔐', title: 'Security Setup Complete', time: '1 min ago' });
+      } else {
+          activities.push({ icon: '🔓', title: 'Secure Login', time: 'Just now' });
+          activities.push({ icon: '⏱️', title: 'Learning Session Started', time: 'Active' });
+          activities.push({ icon: '📝', title: 'Profile Updated', time: 'Recently' });
+      }
+
+      activities.forEach(act => {
+          const item = document.createElement('li');
+          item.className = 'activity-item';
+          item.innerHTML = `
+            <div class="act-icon">${act.icon}</div>
+            <div class="act-details">
+                <h4>${act.title}</h4>
+                <div class="act-time">${act.time}</div>
+            </div>
+          `;
+          feed.appendChild(item);
+      });
+  }
+
+  // 6. SAVE FUNCTIONALITY
+  document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawUser = localStorage.getItem('speclearn_user');
+      let user = JSON.parse(rawUser);
+      
+      user.firstName = document.getElementById('editFirstName').value;
+      user.lastName = document.getElementById('editLastName').value;
+      const bio = document.getElementById('editBio').value;
+
+      localStorage.setItem('speclearn_user', JSON.stringify(user));
+      localStorage.setItem('speclearn_bio', bio);
+
+      const btn = document.querySelector('.save-btn');
+      const originalText = btn.innerText;
+      btn.innerText = "Saved Successfully! ✅";
+      btn.style.background = "var(--neon-green)";
+      
+      document.getElementById('displayFullName').innerText = `${user.firstName} ${user.lastName}`;
+
+      setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = "linear-gradient(90deg, var(--neon-blue), var(--neon-cyan))";
+      }, 2000);
+  });
+
+  // ===========================================
+  // 7. NEW: 3D ID CARD LOGIC
+  // ===========================================
+  
+  function openID() {
+      const raw = localStorage.getItem('speclearn_user');
+      if (!raw) return;
+      const user = JSON.parse(raw);
+
+      // A. Populate Text
+      document.getElementById('cardName').innerText = `${user.firstName} ${user.lastName}`;
+      document.getElementById('cardClass').innerText = user.studentClass || user.cls || "N/A";
+      document.getElementById('cardStream').innerText = (user.stream || "GEN").toUpperCase();
+      
+      // B. Generate Persistent ID
+      let pid = localStorage.getItem('speclearn_pid');
+      if(!pid) {
+          pid = "SL-" + Math.floor(10000 + Math.random() * 90000);
+          localStorage.setItem('speclearn_pid', pid);
+      }
+      document.getElementById('cardID').innerText = pid;
+
+      // C. Valid Date
+      const d = new Date(); d.setFullYear(d.getFullYear() + 1);
+      document.getElementById('cardValid').innerText = d.getFullYear();
+
+      // D. Photo
+      const pic = localStorage.getItem('speclearn_photo');
+      if(pic) {
+          document.getElementById('cardPhoto').src = pic;
+          document.getElementById('cardPhoto').style.display = 'block';
+          document.getElementById('cardInitials').style.display = 'none';
+      } else {
+          document.getElementById('cardInitials').innerText = "👤";
+      }
+
+      // E. Generate Real QR
+      const qrData = `Student:${user.firstName} ${user.lastName}%0AID:${pid}%0AClass:${user.studentClass}%0AContact:${user.mobile}%0AVerified:SpecLearn`;
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${qrData}&color=000000`;
+
+      // Show
+      document.getElementById('idModal').classList.add('active');
+  }
+
+  function closeID() {
+      document.getElementById('idModal').classList.remove('active');
+      setTimeout(() => document.getElementById('cardObj').classList.remove('flipped'), 500);
+  }
+
+  function flipCard() {
+      document.getElementById('cardObj').classList.toggle('flipped');
+  }
+
+  // INIT
+  window.addEventListener('DOMContentLoaded', () => {
+      initStars();
+      loadProfile();
+      startSessionTimer();
+  });
+
+</script>
+</body>
+</html>

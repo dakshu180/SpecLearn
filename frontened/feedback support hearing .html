@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Feedback & Support</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #eef6ff, #dfefff);
+    color: #1a2d4f;
+    margin: 0;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .container {
+    background: white;
+    max-width: 600px;
+    width: 90vw;
+    border-radius: 28px;
+    box-shadow: 0 0 38px #9fbfffaa;
+    padding: 2.5rem 3rem;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.8rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    user-select: none;
+    color: #224478;
+  }
+  label {
+    font-weight: 600;
+    font-size: 1.2rem;
+    display: block;
+    margin: 1.1rem 0 0.4rem 0;
+  }
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 0.85rem 1.2rem;
+    font-size: 1.1rem;
+    border-radius: 18px;
+    border: 2px solid #95adeb;
+    outline: none;
+    resize: vertical;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    border-color: #4063bf;
+  }
+  textarea {
+    min-height: 120px;
+  }
+  button {
+    margin-top: 2rem;
+    background-color: #3a64bf;
+    color: white;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  button:hover:enabled {
+    background-color: #274a82;
+  }
+  button:disabled {
+    background-color: #a3b3d9aa;
+    cursor: default;
+  }
+  .message {
+    margin-top: 1.6rem;
+    font-weight: 600;
+    color: #224478;
+  }
+</style>
+</head>
+<body>
+<div class="container" role="main" aria-label="Feedback and Support for Spec EduKids">
+  <h1>Feedback & Support</h1>
+  <form id="feedbackForm" novalidate>
+    <label for="nameInput">Name (optional)</label>
+    <input type="text" id="nameInput" name="name" placeholder="Your name" aria-label="Your name" />
+
+    <label for="emailInput">Email (optional)</label>
+    <input type="email" id="emailInput" name="email" placeholder="Your email" aria-label="Your email" />
+
+    <label for="feedbackInput" required>Feedback or Support Request</label>
+    <textarea id="feedbackInput" name="feedback" placeholder="Type your message here..." aria-label="Feedback or support request" required></textarea>
+
+    <button type="submit" disabled aria-disabled="true" id="submitBtn">Send</button>
+  </form>
+  <div class="message" aria-live="assertive" id="formMessage" role="alert"></div>
+</div>
+
+<script>
+  const feedbackForm = document.getElementById('feedbackForm');
+  const feedbackInput = document.getElementById('feedbackInput');
+  const submitBtn = document.getElementById('submitBtn');
+  const formMessage = document.getElementById('formMessage');
+
+  // Enable submit if textarea has content
+  feedbackInput.addEventListener('input', () => {
+    if(feedbackInput.value.trim().length > 0) {
+      submitBtn.disabled = false;
+      submitBtn.setAttribute('aria-disabled', 'false');
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-disabled', 'true');
+    }
+  });
+
+  feedbackForm.addEventListener('submit', e => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-disabled', 'true');
+    formMessage.textContent = "Sending your feedback...";
+    // Simulate server call delay
+    setTimeout(() => {
+      formMessage.textContent = "Thank you for your feedback! We will get back to you soon.";
+      feedbackForm.reset();
+    }, 1500);
+  });
+</script>
+</body>
+</html>

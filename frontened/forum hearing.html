@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Forum - Hearing Friendly</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(140deg, #e2f3f7 10%, #d7eefb 100%);
+    color: #29405E;
+    padding: 1.5rem;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 12px 38px #91baffaa;
+    padding: 1.8rem 2rem;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    text-align: center;
+    color: #134070;
+    margin-bottom: 1.5rem;
+    user-select:none;
+  }
+  .thread-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 430px;
+    overflow-y: auto;
+    border-top: 2px solid #97c2fb;
+    border-radius: 10px;
+  }
+  .thread-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid #d7e8fb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .thread-item:hover, .thread-item:focus {
+    background: #e4f0ff;
+    outline: none;
+  }
+  .thread-item p {
+    margin: 0;
+    font-weight: 600;
+  }
+  .badge {
+    background: #91b7ff;
+    color: white;
+    padding: 6px 14px;
+    font-weight: 700;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    user-select:none;
+  }
+  .new-thread-btn {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    background-color: #2070f7;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 24px;
+    padding: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 30px #1565ccaa;
+    transition: background-color 0.25s;
+  }
+  .new-thread-btn:hover {
+    background-color: #155aac;
+  }
+  /* Message panel */
+  .messages-panel {
+    border-top: 2px solid #97c2fb;
+    padding-top: 1.25rem;
+  }
+  .messages-header {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.9rem;
+    user-select: none;
+  }
+  .messages-list {
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+  }
+  .message {
+    margin-bottom: 14px;
+    background: #d4def9;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .input-container {
+    display: flex;
+    gap: 10px;
+  }
+  .input-container input {
+    flex-grow: 1;
+    padding: 0.65rem 1rem;
+    font-size: 1.1rem;
+    border-radius: 20px;
+    border: 2px solid #93afea;
+    outline: none;
+  }
+  .input-container button {
+    padding: 0.7rem 1.6rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 20px;
+    background-color: #4a78da;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .input-container button:hover {
+    background-color: #365fba;
+  }
+  /* Scrollbar styles */
+  .thread-list::-webkit-scrollbar,
+  .messages-list::-webkit-scrollbar {
+    width: 8px;
+  }
+  .thread-list::-webkit-scrollbar-thumb,
+  .messages-list::-webkit-scrollbar-thumb {
+    background-color: #8aa7f6;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Spec EduKids Hearing Accessible Forum">
+  <h1>Spec EduKids Forum 💬</h1>
+
+  <button class="new-thread-btn" id="new-thread-btn" aria-label="Create new discussion thread">+ New Thread</button>
+
+  <ul class="thread-list" tabindex="0" aria-label="Discussion threads" id="threadList">
+  </ul>
+
+  <div class="messages-panel" aria-live="polite" aria-atomic="true" aria-label="Selected thread messages">
+    <div class="messages-header" id="messagesHeader">Select a thread to view messages</div>
+    <div class="messages-list" id="messagesList" tabindex="0"></div>
+    <div class="input-container" id="inputContainer" style="display:none;">
+      <input type="text" id="messageInput" aria-label="Type your message" placeholder="Type your message here..." />
+      <button id="sendMessageBtn">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Dummy threads data
+  let threads = [
+    {id: 1, title: "How to prepare for Science quiz?", messages: [
+      {text: "Practice all multiple choice questions from previous exams.", sender: "teacher"},
+      {text: "Thanks! I'll start today.", sender: "student"}
+    ]},
+    {id: 2, title: "Exam date reminders", messages: [
+      {text: "Final exams start Dec 5th.", sender: "teacher"},
+      {text: "Will study hard! 💪", sender: "student"}
+    ]},
+    {id: 3, title: "Share your project ideas", messages: [
+      {text: "I’m thinking of a solar energy project.", sender: "student"},
+      {text: "Great idea! Make sure to include diagrams.", sender: "teacher"}
+    ]}
+  ];
+
+  const threadList = document.getElementById('threadList');
+  const messagesList = document.getElementById('messagesList');
+  const messagesHeader = document.getElementById('messagesHeader');
+  const inputContainer = document.getElementById('inputContainer');
+  const messageInput = document.getElementById('messageInput');
+  const sendMessageBtn = document.getElementById('sendMessageBtn');
+  let selectedThreadId = null;
+
+  function renderThreads() {
+    threadList.innerHTML = '';
+    threads.forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t.title;
+      li.className = "thread-item";
+      li.setAttribute('tabindex', '0');
+      li.addEventListener('click', () => selectThread(t.id));
+      li.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectThread(t.id);
+        }
+      });
+      threadList.appendChild(li);
+    });
+  }
+
+  function selectThread(id) {
+    selectedThreadId = id;
+    const thread = threads.find(t => t.id === id);
+    messagesHeader.textContent = `Thread: ${thread.title}`;
+    renderMessages(thread.messages);
+    inputContainer.style.display = 'flex';
+    messageInput.value = '';
+    messageInput.focus();
+  }
+
+  function renderMessages(messages) {
+    messagesList.innerHTML = '';
+    messages.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'message';
+      div.textContent = m.text;
+      messagesList.appendChild(div);
+    });
+  }
+
+  sendMessageBtn.addEventListener('click', () => {
+    const text = messageInput.value.trim();
+    if(!text || !selectedThreadId) return;
+    const thread = threads.find(t => t.id === selectedThreadId);
+    thread.messages.push({text: text, sender: "student"});
+    renderMessages(thread.messages);
+    messageInput.value = '';
+    messageInput.focus();
+  });
+
+  document.getElementById('new-thread-btn').addEventListener('click', () => {
+    const title = prompt("Enter new thread title:");
+    if(title && title.trim()) {
+      const newThread = {id: Date.now(), title: title.trim(), messages: []};
+      threads.push(newThread);
+      renderThreads();
+    }
+  });
+
+  renderThreads();
+</script>
+
+</body>
+</html>

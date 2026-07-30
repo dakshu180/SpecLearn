@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpecLearn - Parents Portal</title>
+  <meta name="description" content="SpecLearn Parents Portal - Monitor your child's learning journey">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      /* Space Theme Colors */
+      --space-primary: #3b82f6;
+      --space-primary-light: #60a5fa;
+      --space-primary-dark: #2563eb;
+      --space-secondary: #8b5cf6;
+      --space-secondary-light: #a78bfa;
+      --space-accent: #06b6d4;
+      --space-accent-light: #22d3ee;
+      
+      /* Status Colors */
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --color-error: #ef4444;
+      --color-info: #3b82f6;
+      
+      /* Backgrounds */
+      --bg-space-dark: #0f172a;
+      --bg-space-darker: #020617;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      
+      /* Text Colors */
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      
+      /* Spacing */
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      
+      /* Transitions */
+      --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-space-darker);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       SPACE BACKGROUND
+       ========================================== */
+
+    .space-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(ellipse at bottom, #1e293b 0%, #020617 100%);
+    }
+
+    .stars-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatPlanet ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatPlanet {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .planet-blue {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
+      box-shadow: inset -15px -15px 30px rgba(0, 0, 0, 0.5), 0 0 50px rgba(59, 130, 246, 0.5);
+      top: 10%;
+      right: 8%;
+      animation-duration: 20s;
+    }
+
+    .planet-purple {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed);
+      box-shadow: inset -12px -12px 25px rgba(0, 0, 0, 0.5), 0 0 40px rgba(139, 92, 246, 0.5);
+      bottom: 15%;
+      left: 5%;
+      animation-duration: 25s;
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: nebulaPulse 15s ease-in-out infinite;
+    }
+
+    .nebula-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: -100px;
+      left: -100px;
+    }
+
+    .nebula-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #8b5cf6, transparent);
+      bottom: -150px;
+      right: -150px;
+      animation-delay: 7s;
+    }
+
+    @keyframes nebulaPulse {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.2); }
+    }
+
+    /* ==========================================
+       PIN LOCK SCREEN
+       ========================================== */
+
+    .lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      background: rgba(2, 6, 23, 0.95);
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .lock-container {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: var(--space-8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lock-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-6);
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .lock-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-3);
+    }
+
+    .lock-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    .pin-display {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--space-primary);
+      transition: all var(--transition);
+    }
+
+    .pin-dot.filled {
+      background: var(--space-primary);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+    }
+
+    .pin-dot.error {
+      border-color: var(--color-error);
+      background: var(--color-error);
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .pin-key {
+      aspect-ratio: 1;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-key:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: scale(1.05);
+    }
+
+    .pin-key:active {
+      transform: scale(0.95);
+    }
+
+    .pin-message {
+      font-size: 0.9rem;
+      min-height: 24px;
+      margin-top: var(--space-4);
+    }
+
+    .pin-message.error {
+      color: var(--color-error);
+    }
+
+    .pin-message.success {
+      color: var(--color-success);
+    }
+
+    .setup-section {
+      display: none;
+    }
+
+    .setup-section.active {
+      display: block;
+    }
+
+    .setup-input {
+      width: 100%;
+      padding: var(--space-4);
+      background: rgba(30, 41, 59, 0.6);
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 8px;
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+    }
+
+    .setup-input:focus {
+      outline: none;
+      border-color: var(--space-primary);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .setup-btn {
+      width: 100%;
+      padding: var(--space-4);
+      background: linear-gradient(135deg, var(--space-primary), var(--space-accent));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .setup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+    }
+
+    /* ==========================================
+       LAYOUT
+       ========================================== */
+
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       HEADER
+       ========================================== */
+
+    .header {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: var(--space-4) var(--space-6);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .back-btn, .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all var(--transition);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .back-btn {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--space-primary-light);
+    }
+
+    .back-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateX(-3px);
+    }
+
+    .lock-btn {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .lock-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* ==========================================
+       MAIN CONTENT
+       ========================================== */
+
+    .main-content {
+      flex: 1;
+      padding: var(--space-8) var(--space-6);
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: var(--space-8);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-3);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8)); }
+    }
+
+    .page-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .student-info-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: var(--space-8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: var(--space-8);
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .student-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+    }
+
+    .student-details {
+      flex: 1;
+    }
+
+    .student-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .student-meta {
+      display: flex;
+      gap: var(--space-6);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .student-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* ==========================================
+       STATS GRID
+       ========================================== */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: var(--space-6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--card-color);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: var(--card-color);
+      margin-bottom: var(--space-4);
+      opacity: 0.2;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       TABS & SECTIONS
+       ========================================== */
+
+    .tabs {
+      display: flex;
+      gap: var(--space-2);
+      border-bottom: 2px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: var(--space-8);
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: var(--space-3) var(--space-6);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+    }
+
+    .tab.active {
+      color: var(--space-primary-light);
+      border-bottom-color: var(--space-primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: var(--space-8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: var(--space-6);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 10px;
+      border-left: 3px solid var(--item-color);
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--item-color);
+      opacity: 0.3;
+      flex-shrink: 0;
+    }
+
+    .activity-content {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-1);
+    }
+
+    .activity-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .activity-status {
+      padding: var(--space-2) var(--space-3);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       RESPONSIVE
+       ========================================== */
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page-title {
+        font-size: 2rem;
+      }
+
+      .student-info-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .student-meta {
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .planet-blue,
+      .planet-purple {
+        display: none;
+      }
+    }
+
+    /* ==========================================
+       ACCESSIBILITY
+       ========================================== */
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--space-primary);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Space Background -->
+  <div class="space-background" role="presentation" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="planet planet-blue"></div>
+    <div class="planet planet-purple"></div>
+  </div>
+
+  <!-- PIN Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-container">
+      <div class="lock-icon">🔒</div>
+      <h1 class="lock-title">Parents Portal</h1>
+      <p class="lock-subtitle" id="lockSubtitle">Enter your 4-digit PIN</p>
+
+      <!-- PIN Entry Section -->
+      <div id="pinSection">
+        <div class="pin-display">
+          <div class="pin-dot" id="dot1"></div>
+          <div class="pin-dot" id="dot2"></div>
+          <div class="pin-dot" id="dot3"></div>
+          <div class="pin-dot" id="dot4"></div>
+        </div>
+
+        <div class="pin-keypad">
+          <button class="pin-key" data-key="1">1</button>
+          <button class="pin-key" data-key="2">2</button>
+          <button class="pin-key" data-key="3">3</button>
+          <button class="pin-key" data-key="4">4</button>
+          <button class="pin-key" data-key="5">5</button>
+          <button class="pin-key" data-key="6">6</button>
+          <button class="pin-key" data-key="7">7</button>
+          <button class="pin-key" data-key="8">8</button>
+          <button class="pin-key" data-key="9">9</button>
+          <button class="pin-key" data-key="clear">⌫</button>
+          <button class="pin-key" data-key="0">0</button>
+          <button class="pin-key" data-key="enter">✓</button>
+        </div>
+
+        <div class="pin-message" id="pinMessage"></div>
+      </div>
+
+      <!-- Setup Section (shown if no PIN exists) -->
+      <div class="setup-section" id="setupSection">
+        <input 
+          type="password" 
+          class="setup-input" 
+          id="setupPin" 
+          maxlength="4" 
+          placeholder="Set 4-digit PIN"
+          inputmode="numeric"
+        />
+        <input 
+          type="password" 
+          class="setup-input" 
+          id="confirmPin" 
+          maxlength="4" 
+          placeholder="Confirm PIN"
+          inputmode="numeric"
+        />
+        <button class="setup-btn" id="setupBtn">Set PIN</button>
+        <div class="pin-message" id="setupMessage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <a href="dashboard.html" class="logo-section">
+          <div class="logo-icon" role="img" aria-label="SpecLearn logo">👨‍👩‍👧</div>
+          <span class="logo-text">SpecLearn</span>
+        </a>
+        <div class="header-actions">
+          <a href="dashboard.html" class="back-btn">
+            <span>←</span>
+            <span>Dashboard</span>
+          </a>
+          <button class="lock-btn" id="lockPortalBtn">
+            <span>🔒</span>
+            <span>Lock Portal</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+      
+      <!-- Page Header -->
+      <section class="page-header">
+        <h1 class="page-title">Parents Portal</h1>
+        <p class="page-subtitle">Monitor and support your child's learning journey</p>
+      </section>
+
+      <!-- Student Info Card -->
+      <div class="student-info-card">
+        <div class="student-avatar">👦</div>
+        <div class="student-details">
+          <h2 class="student-name" id="studentName">Daksh Jain</h2>
+          <div class="student-meta">
+            <div class="student-meta-item">
+              <span>📚</span>
+              <span>Grade 8 • CBSE</span>
+            </div>
+            <div class="student-meta-item">
+              <span>🎓</span>
+              <span>Class: 8</span>
+            </div>
+            <div class="student-meta-item">
+              <span>📅</span>
+              <span>Joined: Nov 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card" style="--card-color: var(--color-success);">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value">91%</div>
+          <div class="stat-label">Attendance Rate</div>
+        </div>
+
+        <div class="stat-card" style="--card-color: var(--color-info);">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value">87%</div>
+          <div class="stat-label">Average Grade</div>
+        </div>
+
+        <div class="stat-card" style="--card-color: var(--color-warning);">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">Pending Assignments</div>
+        </div>
+
+        <div class="stat-card" style="--card-color: var(--space-accent);">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="grades">Grades & Progress</button>
+        <button class="tab" data-tab="activity">Recent Activity</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div class="tab-content active" id="overviewTab">
+        <div class="section-card">
+          <h3 class="section-title">
+            <span>📈</span>
+            <span>Academic Performance</span>
+          </h3>
+          <div class="activity-list">
+            <div class="activity-item" style="--item-color: var(--color-success);">
+              <div class="activity-icon">📐</div>
+              <div class="activity-content">
+                <div class="activity-title">Mathematics - Excellent Progress</div>
+                <div class="activity-time">Current Grade: 92% • Improved by 8%</div>
+              </div>
+              <div class="activity-status" style="background: rgba(16, 185, 129, 0.2); color: var(--color-success);">
+                Excellent
+              </div>
+            </div>
+
+            <div class="activity-item" style="--item-color: var(--color-success);">
+              <div class="activity-icon">🔬</div>
+              <div class="activity-content">
+                <div class="activity-title">Science - Strong Performance</div>
+                <div class="activity-time">Current Grade: 88% • Consistent</div>
+              </div>
+              <div class="activity-status" style="background: rgba(16, 185, 129, 0.2); color: var(--color-success);">
+                Good
+              </div>
+            </div>
+
+            <div class="activity-item" style="--item-color: var(--color-warning);">
+              <div class="activity-icon">📖</div>
+              <div class="activity-content">
+                <div class="activity-title">English - Needs Attention</div>
+                <div class="activity-time">Current Grade: 78% • Slight decline</div>
+              </div>
+              <div class="activity-status" style="background: rgba(245, 158, 11, 0.2); color: var(--color-warning);">
+                Monitor
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3 class="section-title">
+            <span>📝</span>
+            <span>Upcoming Assignments</span>
+          </h3>
+          <div class="activity-list">
+            <div class="activity-item" style="--item-color: var(--color-error);">
+              <div class="activity-icon">📋</div>
+              <div class="activity-content">
+                <div class="activity-title">Essay on Climate Change</div>
+                <div class="activity-time">Due: Nov 28, 2025 • Science</div>
+              </div>
+              <div class="activity-status" style="background: rgba(239, 68, 68, 0.2); color: var(--color-error);">
+                Urgent
+              </div>
+            </div>
+
+            <div class="activity-item" style="--item-color: var(--color-warning);">
+              <div class="activity-icon">📐</div>
+              <div class="activity-content">
+                <div class="activity-title">Quadratic Equations Practice</div>
+                <div class="activity-time">Due: Nov 25, 2025 • Mathematics</div>
+              </div>
+              <div class="activity-status" style="background: rgba(245, 158, 11, 0.2); color: var(--color-warning);">
+                Pending
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="gradesTab">
+        <div class="section-card">
+          <h3 class="section-title">
+            <span>📊</span>
+            <span>Grade Report</span>
+          </h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">
+            Detailed grade reports and progress tracking coming soon. You'll be able to view subject-wise performance, test scores, and improvement trends.
+          </p>
+        </div>
+      </div>
+
+      <div class="tab-content" id="activityTab">
+        <div class="section-card">
+          <h3 class="section-title">
+            <span>🕐</span>
+            <span>Recent Activity Log</span>
+          </h3>
+          <div class="activity-list">
+            <div class="activity-item" style="--item-color: var(--color-success);">
+              <div class="activity-icon">✅</div>
+              <div class="activity-content">
+                <div class="activity-title">Attendance Marked</div>
+                <div class="activity-time">Today at 9:00 AM</div>
+              </div>
+            </div>
+            <div class="activity-item" style="--item-color: var(--color-info);">
+              <div class="activity-icon">📚</div>
+              <div class="activity-content">
+                <div class="activity-title">Study Materials Accessed</div>
+                <div class="activity-time">Yesterday at 4:30 PM</div>
+              </div>
+            </div>
+            <div class="activity-item" style="--item-color: var(--color-success);">
+              <div class="activity-icon">📝</div>
+              <div class="activity-content">
+                <div class="activity-title">Assignment Submitted</div>
+                <div class="activity-time">Nov 20 at 6:15 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="settingsTab">
+        <div class="section-card">
+          <h3 class="section-title">
+            <span>⚙️</span>
+            <span>Portal Settings</span>
+          </h3>
+          <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-6);">
+            Manage notification preferences, change PIN, and configure monitoring settings.
+          </p>
+          <button class="setup-btn" onclick="changePIN()">
+            🔐 Change PIN
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // SPACE BACKGROUND ANIMATION
+    // ==========================================
+
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      const starCount = 150;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+        
+        container.appendChild(star);
+      }
+    }
+
+    createStars();
+
+    // ==========================================
+    // PIN LOCK SYSTEM
+    // ==========================================
+
+    let currentPin = '';
+    let storedPin = localStorage.getItem('speclearn_parent_pin');
+    const lockScreen = document.getElementById('lockScreen');
+    const pinSection = document.getElementById('pinSection');
+    const setupSection = document.getElementById('setupSection');
+    const pinMessage = document.getElementById('pinMessage');
+    const setupMessage = document.getElementById('setupMessage');
+
+    // Check if PIN exists
+    if (!storedPin) {
+      // Show setup screen
+      pinSection.style.display = 'none';
+      setupSection.classList.add('active');
+      document.getElementById('lockSubtitle').textContent = 'Set up your secure PIN';
+    }
+
+    // PIN Keypad Handler
+    document.querySelectorAll('.pin-key').forEach(key => {
+      key.addEventListener('click', () => {
+        const keyValue = key.dataset.key;
+        
+        if (keyValue === 'clear') {
+          currentPin = '';
+          updatePinDisplay();
+          pinMessage.textContent = '';
+          pinMessage.className = 'pin-message';
+        } else if (keyValue === 'enter') {
+          verifyPin();
+        } else {
+          if (currentPin.length < 4) {
+            currentPin += keyValue;
+            updatePinDisplay();
+          }
+        }
+      });
+    });
+
+    function updatePinDisplay() {
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        if (i <= currentPin.length) {
+          dot.classList.add('filled');
+          dot.classList.remove('error');
+        } else {
+          dot.classList.remove('filled', 'error');
+        }
+      }
+    }
+
+    function verifyPin() {
+      if (currentPin.length !== 4) {
+        showPinError('Please enter 4 digits');
+        return;
+      }
+
+      if (currentPin === storedPin) {
+        pinMessage.textContent = '✓ Access Granted!';
+        pinMessage.className = 'pin-message success';
+        
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+        }, 500);
+      } else {
+        showPinError('Incorrect PIN. Try again.');
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`dot${i}`).classList.add('error');
+        }
+        setTimeout(() => {
+          currentPin = '';
+          updatePinDisplay();
+        }, 1000);
+      }
+    }
+
+    function showPinError(message) {
+      pinMessage.textContent = message;
+      pinMessage.className = 'pin-message error';
+    }
+
+    // Setup PIN Handler
+    document.getElementById('setupBtn').addEventListener('click', () => {
+      const pin = document.getElementById('setupPin').value;
+      const confirmPin = document.getElementById('confirmPin').value;
+
+      if (pin.length !== 4 || confirmPin.length !== 4) {
+        setupMessage.textContent = 'PIN must be 4 digits';
+        setupMessage.className = 'pin-message error';
+        return;
+      }
+
+      if (pin !== confirmPin) {
+        setupMessage.textContent = 'PINs do not match';
+        setupMessage.className = 'pin-message error';
+        return;
+      }
+
+      // Save PIN
+      localStorage.setItem('speclearn_parent_pin', pin);
+      storedPin = pin;
+
+      setupMessage.textContent = '✓ PIN set successfully!';
+      setupMessage.className = 'pin-message success';
+
+      setTimeout(() => {
+        setupSection.classList.remove('active');
+        pinSection.style.display = 'block';
+        document.getElementById('lockSubtitle').textContent = 'Enter your 4-digit PIN';
+      }, 1000);
+    });
+
+    // Lock Portal Button
+    document.getElementById('lockPortalBtn').addEventListener('click', () => {
+      currentPin = '';
+      updatePinDisplay();
+      pinMessage.textContent = '';
+      lockScreen.classList.remove('hidden');
+    });
+
+    // Change PIN Function
+    function changePIN() {
+      const newPin = prompt('Enter new 4-digit PIN:');
+      if (newPin && newPin.length === 4 && /^\d{4}$/.test(newPin)) {
+        const confirm = prompt('Confirm new PIN:');
+        if (confirm === newPin) {
+          localStorage.setItem('speclearn_parent_pin', newPin);
+          storedPin = newPin;
+          alert('✓ PIN changed successfully!');
+        } else {
+          alert('❌ PINs do not match');
+        }
+      } else {
+        alert('❌ Invalid PIN. Must be 4 digits.');
+      }
+    }
+
+    // ==========================================
+    // TAB SWITCHING
+    // ==========================================
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active from all
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        // Add active to clicked
+        tab.classList.add('active');
+        const tabName = tab.dataset.tab;
+        document.getElementById(tabName + 'Tab').classList.add('active');
+      });
+    });
+
+    // Console branding
+    console.log('%c👨‍👩‍👧 SpecLearn Parents Portal', 'font-size: 24px; font-weight: bold; color: #3b82f6;');
+    console.log('%cSecure monitoring for your child', 'font-size: 14px; color: #8b5cf6;');
+
+  </script>
+
+</body>
+</html>

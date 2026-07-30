@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Voice Commands & AI Tutor - Accessible Online School</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto+Mono&display=swap');
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #050d2f 0%, #000715 100%);
+      color: #66fcf1;
+      font-family: 'Roboto Mono', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem;
+      user-select: none;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #45a29e;
+      text-shadow: 0 0 15px #45a29ebb;
+    }
+
+    #backBtn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: #45a29e;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.7rem;
+      color: #0b0c10;
+      box-shadow: 0 0 18px #66fcf1cc;
+      cursor: pointer;
+      transition: background-color 0.3s, box-shadow 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      z-index: 100;
+    }
+
+    #backBtn:hover,
+    #backBtn:focus {
+      background-color: #66fcf1;
+      box-shadow: 0 0 35px #45a29ecc;
+      outline: none;
+    }
+
+    main {
+      max-width: 700px;
+      width: 100%;
+      background-color: #1f2833cc;
+      border-radius: 30px;
+      box-shadow: 0 0 45px #22ffe0cc;
+      padding: 3rem 2.5rem 3.5rem;
+      text-align: center;
+      color: #c5f3f3;
+      border: 2px solid #22ffe0;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    #startBtn,
+    #stopBtn {
+      background-color: #45a29e;
+      border: none;
+      border-radius: 40px;
+      padding: 1.15rem 3rem;
+      margin: 0 1rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #0b0c10;
+      box-shadow: 0 0 22px #7ee5e0;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s ease;
+      user-select: none;
+    }
+
+    #startBtn:disabled,
+    #stopBtn:disabled {
+      background-color: #2d3d44aa;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #startBtn:hover:not(:disabled),
+    #stopBtn:hover:not(:disabled) {
+      background-color: #66fcf1;
+      transform: scale(1.1);
+      box-shadow: 0 0 55px #2ffae0cc;
+    }
+
+    #transcript {
+      margin-top: 2rem;
+      min-height: 160px;
+      background: #0b0c10;
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: #aaf0f0;
+      box-shadow: inset 0 0 30px #1ef8edcc;
+      text-align: left;
+      font-family: 'Roboto Mono', monospace;
+      user-select: text;
+      border: 1px solid #22ffe0aa;
+      overflow-y: auto;
+      max-height: 200px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Scrollbar style */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background-color: #0b0c10;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #22ffe0aa;
+      border-radius: 10px;
+    }
+
+    @media(max-width: 550px) {
+      main {
+        padding: 2rem 1.5rem;
+      }
+
+      #startBtn,
+      #stopBtn {
+        margin: 0.5rem 0.5rem;
+        padding: 1rem 2rem;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button id="backBtn" aria-label="Go back to dashboard" title="Back">←</button>
+
+  <h1>Real-Time Voice Commands & AI Tutor</h1>
+
+  <main>
+    <div>
+      <button id="startBtn" aria-label="Start Listening">Start Listening</button>
+      <button id="stopBtn" aria-label="Stop Listening" disabled>Stop Listening</button>
+    </div>
+    <div id="transcript" aria-live="polite" aria-atomic="true" tabindex="0">
+      <!-- Transcribed voice command will appear here -->
+      Speak now or press Start Listening.
+    </div>
+  </main>
+
+  <script>
+    const backBtn = document.getElementById('backBtn');
+    backBtn.addEventListener('click', () => {
+      window.location.href = 'dashboard.html';
+    });
+
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const transcriptDiv = document.getElementById('transcript');
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+
+      recognition.onresult = event => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        transcriptDiv.textContent = transcript;
+      };
+
+      recognition.onerror = event => {
+        console.error('Recognition error:', event.error);
+        transcriptDiv.textContent = 'Error occurred: ' + event.error;
+      };
+
+      recognition.onend = () => {
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        transcriptDiv.textContent += '\n[Voice recognition stopped]';
+      };
+
+      startBtn.onclick = () => {
+        transcriptDiv.textContent = 'Listening...';
+        recognition.start();
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+      };
+
+      stopBtn.onclick = () => {
+        recognition.stop();
+      };
+    } else {
+      transcriptDiv.textContent = 'Sorry, your browser does not support speech recognition.';
+      startBtn.disabled = true;
+      stopBtn.disabled = true;
+    }
+  </script>
+</body>
+</html>

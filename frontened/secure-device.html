@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Study Device - Accessible Online School</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #dceefe, #e9dafb);
+      font-family: 'Baloo 2', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a3a76;
+      padding: 3rem 1rem;
+    }
+
+    .lock-screen {
+      background: #fffafa;
+      box-shadow: 0 18px 50px #a098c1bb;
+      padding: 3rem 3.5rem 4rem;
+      border-radius: 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      animation: fadeInScale 1.4s ease forwards;
+    }
+
+    #lockTitle {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 3rem;
+      color: #6248a0;
+      text-shadow: 0 0 12px #a258f8a1;
+      user-select: none;
+    }
+
+    #pinInput {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      font-size: 1.6rem;
+      border-radius: 25px;
+      border: 3px solid #8e7cd6;
+      outline: none;
+      box-shadow: inset 0 0 12px #a9a2f9cc;
+      letter-spacing: 0.35rem;
+      font-family: monospace;
+      text-align: center;
+      transition: border-color 0.3s ease;
+    }
+
+    #pinInput:focus {
+      border-color: #5c3aad;
+      box-shadow: 0 0 18px #7d5ffebf;
+    }
+
+    #unlockBtn {
+      margin-top: 3rem;
+      background: linear-gradient(90deg, #6c4ac1, #8e7cd6);
+      border: none;
+      border-radius: 32px;
+      padding: 1.2rem 3.5rem;
+      font-weight: 900;
+      font-size: 1.7rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 50px #9b82f7cc;
+      transition: background-color 0.3s ease, transform 0.25s ease;
+      user-select: none;
+      width: 100%;
+    }
+
+    #unlockBtn:hover {
+      background: linear-gradient(90deg, #4a2993, #6c4ac1);
+      box-shadow: 0 0 80px #a490f9bb;
+      transform: scale(1.07);
+    }
+
+    #lockMessage {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: #b64a4a;
+      height: 1.4em;
+      user-select: text;
+      min-height: 20px;
+    }
+
+    main.device-interface {
+      max-width: 760px;
+      width: 100%;
+      background: #faf7ff;
+      border-radius: 30px;
+      padding: 3rem 3.5rem 4rem;
+      box-shadow: 0 15px 55px #aea9d6db;
+      color: #4a3e8c;
+      animation: fadeInUp 1.6s ease forwards;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    main.device-interface[aria-hidden="false"] {
+      display: flex;
+    }
+
+    main.device-interface header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 3rem;
+      user-select: none;
+    }
+
+    main.device-interface header h1 {
+      font-weight: 900;
+      font-size: 2.8rem;
+      letter-spacing: 0.1rem;
+      text-shadow: 0 0 12px #927fffbb;
+    }
+
+    #lockBtn {
+      padding: 0.8rem 1.7rem;
+      background: #a67efa;
+      border: none;
+      border-radius: 28px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 25px #9675f9cc;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+      user-select: none;
+    }
+
+    #lockBtn:hover {
+      background: #7a54d5;
+      box-shadow: 0 0 50px #b69bfff2;
+      transform: scale(1.07);
+    }
+
+    nav[aria-label="Study applications"] {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .app-btn {
+      background: #afa7fc;
+      color: #3b2f7b;
+      border: none;
+      font-size: 1.5rem;
+      font-weight: 800;
+      border-radius: 28px;
+      padding: 1rem 2rem;
+      box-shadow: 0 0 30px #7e6ef6bb;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease, transform 0.25s ease;
+      min-width: 160px;
+    }
+
+    .app-btn:hover {
+      background: #7e6ef6;
+      color: white;
+      box-shadow: 0 0 55px #a593ffcc;
+      transform: scale(1.1);
+    }
+
+    #appContent {
+      width: 100%;
+      min-height: 240px;
+      background: #e5e0ff;
+      border-radius: 20px;
+      box-shadow: inset 0 0 40px #d0c6feaa;
+      padding: 2rem 2.5rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #3a2f7b;
+      user-select: text;
+      transition: background-color 0.4s ease;
+      outline-offset: 4px;
+      outline-color: #a593ff;
+      margin-bottom: 3rem;
+    }
+
+    footer[aria-label="Study session timer"] p {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #7055b2;
+      user-select: none;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      main.device-interface {
+        padding: 2rem 1.5rem 3rem;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      nav[aria-label="Study applications"] {
+        flex-direction: column;
+        align-items: center;
+      }
+      .app-btn {
+        width: 100%;
+        max-width: 320px;
+      }
+      #appContent {
+        font-size: 1.1rem;
+        min-height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <h1 id="lockTitle">Enter PIN to Unlock Study Device</h1>
+    <input type="password" id="pinInput" aria-label="PIN input" maxlength="6" autocomplete="off" />
+    <button id="unlockBtn">Unlock</button>
+    <p id="lockMessage" role="alert" aria-live="assertive"></p>
+  </div>
+
+  <main class="device-interface" id="deviceInterface" aria-live="polite" aria-hidden="true" hidden>
+    <header>
+      <h1>Secure Study Device 🔒</h1>
+      <button id="lockBtn" aria-label="Lock device">Lock</button>
+    </header>
+
+    <nav aria-label="Study applications">
+      <button class="app-btn" data-app="studyMaterials" aria-label="Open Study Materials">📚 Study Materials</button>
+      <button class="app-btn" data-app="aiTutor" aria-label="Open AI Tutor">🤖 AI Tutor</button>
+      <button class="app-btn" data-app="attendance" aria-label="Open Attendance Tracker">✔️ Attendance</button>
+    </nav>
+
+    <section id="appContent" tabindex="0">
+      <h2>Welcome! Choose an app to start studying.</h2>
+    </section>
+
+    <footer aria-label="Study session timer">
+      <p>Session Time Left: <span id="sessionTimer">30:00</span></p>
+    </footer>
+  </main>
+
+  <script>
+    // Secure device JS logic (you can keep your original logic here)
+    const lockScreen = document.getElementById('lockScreen');
+    const deviceInterface = document.getElementById('deviceInterface');
+    const pinInput = document.getElementById('pinInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const lockMessage = document.getElementById('lockMessage');
+    const lockBtn = document.getElementById('lockBtn');
+    const appContent = document.getElementById('appContent');
+    const sessionTimer = document.getElementById('sessionTimer');
+    const appButtons = document.querySelectorAll('.app-btn');
+
+    const correctPIN = '123456'; // You should replace with your real validation logic
+
+    // Unlock button click handler
+    unlockBtn.addEventListener('click', () => {
+      if (pinInput.value === correctPIN) {
+        lockMessage.textContent = '';
+        lockScreen.hidden = true;
+        deviceInterface.hidden = false;
+        deviceInterface.setAttribute('aria-hidden', 'false');
+        pinInput.value = '';
+        startSessionTimer();
+      } else {
+        lockMessage.textContent = 'Incorrect PIN. Try again!';
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    });
+
+    // Lock device button click handler
+    lockBtn.addEventListener('click', () => {
+      deviceInterface.hidden = true;
+      deviceInterface.setAttribute('aria-hidden', 'true');
+      lockScreen.hidden = false;
+      resetSessionTimer();
+      pinInput.focus();
+    });
+
+    // Application buttons event handling
+    appButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const app = button.getAttribute('data-app');
+        loadAppContent(app);
+      });
+    });
+
+    function loadAppContent(app) {
+      switch (app) {
+        case 'studyMaterials':
+          appContent.innerHTML = '<h2>Study Materials 📚</h2><p>Explore interactive lessons and videos to enhance your knowledge.</p>';
+          break;
+        case 'aiTutor':
+          appContent.innerHTML = '<h2>AI Tutor 🤖</h2><p>Ask questions and get intelligent help whenever you need it.</p>';
+          break;
+        case 'attendance':
+          appContent.innerHTML = '<h2>Attendance Tracker ✔️</h2><p>Keep track of your attendance and progress over the course.</p>';
+          break;
+        default:
+          appContent.innerHTML = '<h2>Welcome! Choose an app to start studying.</h2>';
+      }
+    }
+
+    // Session timer logic (basic countdown)
+    let timerInterval;
+    let timeLeft = 1800; // 30 minutes in seconds
+
+    function startSessionTimer() {
+      updateTimerDisplay();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Session ended! Please lock your device.');
+          lockBtn.click();
+        }
+      }, 1000);
+    }
+
+    function resetSessionTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 1800;
+      appContent.innerHTML = '<h2>Welcome! Choose an app to start studying.</h2>';
+      sessionTimer.textContent = '30:00';
+    }
+
+    function updateTimerDisplay() {
+      const minutes = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const seconds = String(timeLeft % 60).padStart(2, '0');
+      sessionTimer.textContent = `${minutes}:${seconds}`;
+    }
+
+    // Focus the PIN input on page load for usability
+    window.addEventListener('load', () => {
+      pinInput.focus();
+    });
+  </script>
+
+</body>
+</html>

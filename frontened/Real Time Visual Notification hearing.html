@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec EduKids Notifications Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&family=Poppins&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #dfe9ff, #f1f7ff);
+    color: #1a2d4a;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    border-radius: 28px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 0 38px #8fb2ff77;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.8rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #1b3a74;
+    user-select: none;
+  }
+  .filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 0.6rem 1.3rem;
+    border-radius: 20px;
+    border: 2px solid #5a88e6;
+    background: white;
+    color: #2a4d8f;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+  }
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: #5a88e6;
+    color: white;
+  }
+  .notifications-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .notif-item {
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border-radius: 18px;
+    border-left: 6px solid;
+    box-shadow: 0 0 20px #95b2ff55;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .notif-item.info {
+    background: #e3f0ff;
+    border-left-color: #4a7de6;
+  }
+  .notif-item.warning {
+    background: #fff6e3;
+    border-left-color: #f0a83e;
+  }
+  .notif-item.success {
+    background: #e7ffe3;
+    border-left-color: #3ec86f;
+  }
+  .notif-icon {
+    font-size: 2rem;
+    user-select: none;
+  }
+  .notif-content {
+    flex-grow: 1;
+  }
+  .notif-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: #1a2d4a;
+  }
+  .notif-desc {
+    font-size: 1rem;
+    color: #3f4f6d;
+  }
+  .notif-time {
+    font-size: 0.9rem;
+    color: #6b7a99;
+    margin-top: 0.3rem;
+  }
+  .no-notifs {
+    text-align: center;
+    color: #6b7a99;
+    font-style: italic;
+    padding: 2rem;
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Visual notifications and alerts center">
+    <h1>Notifications & Alerts 🔔</h1>
+    
+    <div class="filter-buttons" role="group" aria-label="Filter notifications by type">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="info">Info</button>
+      <button class="filter-btn" data-filter="warning">Reminders</button>
+      <button class="filter-btn" data-filter="success">Success</button>
+    </div>
+
+    <ul class="notifications-list" id="notifList" aria-live="polite" aria-atomic="true">
+      <!-- Notifications dynamically inserted here -->
+    </ul>
+  </div>
+
+<script>
+  const notifications = [
+    {type: 'info', icon: 'ℹ️', title: 'New lesson available', desc: 'Check out the new sign language module.', time: '10 mins ago'},
+    {type: 'warning', icon: '⏰', title: 'Quiz reminder', desc: 'Math quiz starts in 1 hour.', time: '30 mins ago'},
+    {type: 'success', icon: '✅', title: 'Assignment submitted', desc: 'Your science project was successfully submitted.', time: '2 hours ago'},
+    {type: 'info', icon: 'ℹ️', title: 'Community post', desc: 'New discussion thread about accessibility tips.', time: '3 hours ago'},
+    {type: 'warning', icon: '⏰', title: 'Study session', desc: 'Scheduled study session at 4 PM today.', time: '5 hours ago'},
+    {type: 'success', icon: '✅', title: 'Badge earned', desc: 'You earned the "Quiz Master" badge!', time: '1 day ago'}
+  ];
+
+  const notifList = document.getElementById('notifList');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  let currentFilter = 'all';
+
+  function renderNotifications(filter = 'all') {
+    notifList.innerHTML = '';
+    const filtered = filter === 'all' ? notifications : notifications.filter(n => n.type === filter);
+    
+    if(filtered.length === 0) {
+      notifList.innerHTML = '<li class="no-notifs">No notifications to display.</li>';
+      return;
+    }
+
+    filtered.forEach(notif => {
+      const li = document.createElement('li');
+      li.className = `notif-item ${notif.type}`;
+      li.innerHTML = `
+        <div class="notif-icon" aria-hidden="true">${notif.icon}</div>
+        <div class="notif-content">
+          <div class="notif-title">${notif.title}</div>
+          <div class="notif-desc">${notif.desc}</div>
+          <div class="notif-time">${notif.time}</div>
+        </div>
+      `;
+      notifList.appendChild(li);
+    });
+  }
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderNotifications(currentFilter);
+    });
+  });
+
+  renderNotifications();
+</script>
+</body>
+</html>

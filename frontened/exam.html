@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spec EduKids Olympiad - Exam Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Poppins:wght@600&display=swap');
+    html,body {margin:0; padding:0; min-height:100vh;}
+
+    body {
+      background: linear-gradient(120deg, #f8fffe, #b6ffc7 45%, #b1c8ea 90%);
+      min-height:100vh;
+      font-family:'Poppins',sans-serif;
+      color:#222b45;
+      overflow-x:hidden;
+    }
+
+    .container {
+      max-width:950px;
+      width:98vw;
+      margin:2.5rem auto;
+      background:rgba(255,255,255,0.99);
+      border-radius:36px;
+      box-shadow:0 15px 50px #acb8eb69;
+      padding:3.2rem 2.5rem 2.2rem 2.5rem;
+      z-index:1;
+      position:relative;
+    }
+
+    h1 {
+      font-family:'Baloo 2',cursive;
+      font-size:2.7rem;
+      text-align:center;
+      margin-top:0;
+      margin-bottom:0.5rem;
+      color:#31838f;
+      font-weight:bold;
+      text-shadow:0 0 24px #abfff2cc;
+      letter-spacing:0.07em;
+      animation: titleGlow 3.5s linear infinite alternate;
+      user-select:none;
+    }
+    @keyframes titleGlow {
+      from {text-shadow:0 0 12px #69ffb8bb,0 0 44px #c7e7ffe7;}
+      to   {text-shadow:0 0 50px #0ce8c585,0 0 90px #2bc0e5c9;}
+    }
+    .clock-area {display:flex; justify-content:center; align-items:center;}
+    #clock {
+      font-family:'Baloo 2',cursive;
+      font-size:2.4rem;
+      font-weight:900;
+      margin:1rem auto 2rem auto;
+      background:#e0fffe;
+      border-radius:99px;
+      box-shadow: 0 0 20px #71e6e8cc;
+      letter-spacing:0.08em;
+      color:#167f93;
+      padding: 0.6rem 2.2rem;
+      animation: bounceC 3s infinite alternate;
+    }
+    @keyframes bounceC { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+
+    .confetti {position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:2;}
+    .confetti span {
+      position:absolute;font-size:32px;opacity:0.7;
+      animation: fallConf .9s linear infinite;
+    }
+    @keyframes fallConf {
+      to {transform:translateY(100vh) rotate(360deg);}
+    }
+
+    .info-panel {margin:2.0rem 0 2rem 0;}
+    .info-cards {
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between;
+      gap:1.2rem;
+    }
+    .card {
+      flex:1 0 260px;
+      background:linear-gradient(125deg,#d1f9ff 60%,#fffdf1 100%);
+      border-radius: 24px;
+      box-shadow:0 2px 22px #7ee3c066;
+      padding:1.0rem 1.3rem 1.05rem 1.3rem;
+      margin-bottom:1.5rem;
+      min-width:210px;
+      transition:box-shadow .25s,transform .22s;
+      position:relative;
+      z-index: 0;
+    }
+    .card:hover {
+      box-shadow:0 10px 38px #4fc6ffb1;
+      transform:translateY(-5px) scale(1.04);
+      z-index:1;
+    }
+    .card h3 {
+      font-size:1.36rem;
+      margin-top:-0.1rem;
+      margin-bottom:0.6rem;
+      color:#297e77;
+      display:flex;align-items:center;gap:0.4rem;
+      letter-spacing:0.03em;
+    }
+    .card .emoji {font-size: 1.55rem;}
+    .syllabus-table {
+      width:100%;
+      background:rgba(255,255,255,0.99);border-radius:18px;
+      margin-top:.5rem;
+      margin-bottom:1.2rem;
+      border-collapse:collapse;
+      font-size:1.07rem;
+      box-shadow:0 4px 18px #c7e7ee3c;
+    }
+    .syllabus-table th,.syllabus-table td{padding:0.7rem 1.1rem;border-bottom:1px solid #ecf8f2;}
+    .syllabus-table th{background:#b8e6eeb6;font-weight:800;color:#227590;}
+    .syllabus-table tr:last-child td{border-bottom:none;}
+    .syllabus-link-btn {
+      background: #974ffa;
+      color: white;
+      border-radius: 16px;
+      border: none;
+      padding: .55rem 1.7rem;
+      font-weight: 700;
+      font-size: 1.13rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, box-shadow 0.23s;
+      box-shadow: 0 3px 20px #a681ff33;
+    }
+    .syllabus-link-btn:hover{background:#30c986;box-shadow:0 3px 38px #87fcbb44;}
+    @media (max-width: 700px) {
+      .container {padding: 1.1rem 0.5rem;}
+      .info-cards {flex-direction:column;}
+      .card {margin-bottom:1.8rem;}
+      .syllabus-table th,.syllabus-table td{padding:0.62rem 0.2rem;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="confetti" aria-hidden="true"></div>
+
+<div class="container" aria-labelledby="pageTitle" role="main">
+  <h1 id="pageTitle">Spec EduKids Olympiad - Exam Info</h1>
+
+  <div class="clock-area">
+    <div id="clock"></div>
+  </div>
+
+  <div class="info-panel">
+    <div class="info-cards">
+      <div class="card">
+        <h3><span class="emoji">📝</span>Exam Pattern</h3>
+        <table class="syllabus-table">
+          <tr><th>Subject & Type</th><th>No. of Qs</th><th>Marks</th></tr>
+          <tr><td>Science/Maths MCQ</td><td>30</td><td>60</td></tr>
+          <tr><td>Logical Reasoning</td><td>10</td><td>20</td></tr>
+          <tr><td>General Knowledge</td><td>5</td><td>10</td></tr>
+          <tr><td>Special Topics*</td><td>5</td><td>10</td></tr>
+        </table>
+        <div style="font-size: 0.93rem;"><b>Total: 50 MCQs / 100 Marks</b> &bull; 45 Minutes<br>
+        <span style="color:#e02424;font-weight:700">-0.5</span> for each wrong answer</div>
+      </div>
+      <div class="card">
+        <h3><span class="emoji">📗</span>Syllabus by Class</h3>
+        <table class="syllabus-table">
+          <tr><th>Class</th><th>Download</th></tr>
+          <tr><td>VI</td><td><a class="syllabus-link-btn" href="#" target="_blank">View/Download</a></td></tr>
+          <tr><td>VII</td><td><a class="syllabus-link-btn" href="#" target="_blank">View/Download</a></td></tr>
+          <tr><td>VIII</td><td><a class="syllabus-link-btn" href="#" target="_blank">View/Download</a></td></tr>
+          <tr><td>IX</td><td><a class="syllabus-link-btn" href="#" target="_blank">View/Download</a></td></tr>
+          <tr><td>X</td><td><a class="syllabus-link-btn" href="#" target="_blank">View/Download</a></td></tr>
+        </table>
+        *Special Topics include projects & innovation, life stories, or current events.
+      </div>
+    </div>
+    <div class="info-cards">
+      <div class="card">
+        <h3><span class="emoji">⏳</span>Exam Schedule</h3>
+        <ul>
+          <li><strong>Registration Deadline:</strong> 20 Nov 2025</li>
+          <li><strong>Online Olympiad:</strong> 7 Dec 2025, 10:00 AM</li>
+          <li><strong>Result Declaration:</strong> 28 Dec 2025</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="emoji">🔐</span>Security & Fairness</h3>
+        <ul>
+          <li>Randomized question sets per student</li>
+          <li>Secure browser & anti-tab switch alert</li>
+          <li>Encrypted answer submission</li>
+          <li>AI proctoring during exam</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-cards">
+      <div class="card">
+        <h3><span class="emoji">💡</span>Tips & Instructions</h3>
+        <ul>
+          <li>Read each question carefully; manage your time</li>
+          <li>Calculator, notes, or external help are <b>not allowed</b></li>
+          <li>Practice with open sample tests on Spec EduKids portal</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="emoji">🌐</span>Exam Link</h3>
+        <a class="syllabus-link-btn" href="#" onclick="alert('Exam link will be active on the exam day 10:00 AM!')">Take Live Exam</a>
+        <div style="margin-top:0.6rem;color:#8791a1;font-size:.95rem;">(Opens 7 Dec 2025, 10:00 AM)</div>
+      </div>
+    </div>
+  </div>
+  <a href="scholarship.html" class="back-btn" aria-label="Go back to scholarship">Back to Registration Page</a>
+</div>
+
+<script>
+  // Animated Confetti
+  function createConfetti() {
+    const emojis = ['🎉','🎈','⭐','🔵','🟣','🟢','💛','💠'];
+    const confetti = document.querySelector('.confetti');
+    for (let i = 0; i < 16; ++i) {
+      const span = document.createElement('span');
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.animationDuration = (2+Math.random()*2)+'s';
+      span.style.fontSize = (28+Math.random()*20) + 'px';
+      confetti.appendChild(span);
+    }
+  }
+  createConfetti();
+
+  // Animated Exam Countdown
+  function formatNum(n){return n<10?'0'+n:n;}
+  function updateClock(){
+    const c = document.getElementById('clock');
+    const exam = new Date(2025,11,7,10,0,0); // Dec 7, 2025, 10am
+    const now = new Date();
+    let t = exam - now;
+    if(t <= 0){
+      c.textContent = "Exam LIVE! Good luck!";
+    }else{
+      const d=Math.floor(t/864e5), h=Math.floor(t/36e5)%24, m=Math.floor(t/6e4)%60, s=Math.floor(t/1e3)%60;
+      c.textContent=`${formatNum(d)}d : ${formatNum(h)}h : ${formatNum(m)}m : ${formatNum(s)}s`;
+    }
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+</body>
+</html>

@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpecLearn - Assignments & Projects</title>
+  <meta name="description" content="SpecLearn Assignments - Track and submit your learning projects">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      /* Space Theme Colors */
+      --space-primary: #3b82f6;
+      --space-primary-light: #60a5fa;
+      --space-primary-dark: #2563eb;
+      --space-secondary: #8b5cf6;
+      --space-secondary-light: #a78bfa;
+      --space-accent: #06b6d4;
+      --space-accent-light: #22d3ee;
+      
+      /* Status Colors */
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --color-error: #ef4444;
+      --color-info: #3b82f6;
+      
+      /* Backgrounds */
+      --bg-space-dark: #0f172a;
+      --bg-space-darker: #020617;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      
+      /* Text Colors */
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      
+      /* Spacing */
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      
+      /* Transitions */
+      --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-space-darker);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       SPACE BACKGROUND
+       ========================================== */
+
+    .space-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(ellipse at bottom, #1e293b 0%, #020617 100%);
+    }
+
+    .stars-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatPlanet ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatPlanet {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .planet-blue {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
+      box-shadow: inset -15px -15px 30px rgba(0, 0, 0, 0.5), 0 0 50px rgba(59, 130, 246, 0.5);
+      top: 10%;
+      right: 8%;
+      animation-duration: 20s;
+    }
+
+    .planet-purple {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed);
+      box-shadow: inset -12px -12px 25px rgba(0, 0, 0, 0.5), 0 0 40px rgba(139, 92, 246, 0.5);
+      bottom: 15%;
+      left: 5%;
+      animation-duration: 25s;
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: nebulaPulse 15s ease-in-out infinite;
+    }
+
+    .nebula-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: -100px;
+      left: -100px;
+    }
+
+    .nebula-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #8b5cf6, transparent);
+      bottom: -150px;
+      right: -150px;
+      animation-delay: 7s;
+    }
+
+    @keyframes nebulaPulse {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.2); }
+    }
+
+    /* ==========================================
+       LAYOUT
+       ========================================== */
+
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       HEADER
+       ========================================== */
+
+    .header {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: var(--space-4) var(--space-6);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 8px;
+      color: var(--space-primary-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .back-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateX(-3px);
+    }
+
+    /* ==========================================
+       MAIN CONTENT
+       ========================================== */
+
+    .main-content {
+      flex: 1;
+      padding: var(--space-8) var(--space-6);
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: var(--space-8);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-3);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8)); }
+    }
+
+    .page-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================
+       STATS OVERVIEW
+       ========================================== */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: var(--space-6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--space-primary), var(--space-secondary));
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+    }
+
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       TABS
+       ========================================== */
+
+    .tabs-container {
+      margin-bottom: var(--space-6);
+    }
+
+    .tabs {
+      display: flex;
+      gap: var(--space-2);
+      border-bottom: 2px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: var(--space-6);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      padding: var(--space-3) var(--space-6);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+    }
+
+    .tab.active {
+      color: var(--space-primary-light);
+      border-bottom-color: var(--space-primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* ==========================================
+       ASSIGNMENTS GRID
+       ========================================== */
+
+    .assignments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+
+    .assignment-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      overflow: hidden;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .assignment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+    }
+
+    .assignment-header {
+      padding: var(--space-6);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.05));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .assignment-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .assignment-subject {
+      display: inline-block;
+      padding: var(--space-2) var(--space-3);
+      background: rgba(6, 182, 212, 0.2);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--space-accent-light);
+    }
+
+    .assignment-body {
+      padding: var(--space-6);
+    }
+
+    .assignment-description {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+      line-height: 1.6;
+    }
+
+    .assignment-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .assignment-due {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .assignment-status {
+      padding: var(--space-2) var(--space-3);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--color-warning);
+    }
+
+    .status-submitted {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--color-success);
+    }
+
+    .status-overdue {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--color-error);
+    }
+
+    .status-graded {
+      background: rgba(59, 130, 246, 0.2);
+      color: var(--color-info);
+    }
+
+    /* ==========================================
+       SUBMIT FORM
+       ========================================== */
+
+    .submit-section {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: var(--space-8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: var(--space-8);
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .section-icon {
+      font-size: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-6);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .form-select,
+    .form-textarea,
+    .form-input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: rgba(30, 41, 59, 0.6);
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all var(--transition);
+    }
+
+    .form-select:focus,
+    .form-textarea:focus,
+    .form-input:focus {
+      outline: none;
+      border-color: var(--space-primary);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .file-upload-area {
+      border: 2px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: var(--space-8);
+      text-align: center;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .file-upload-area:hover {
+      border-color: var(--space-primary);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .file-upload-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .file-upload-text {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-2);
+    }
+
+    .file-upload-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .selected-files {
+      margin-top: var(--space-4);
+    }
+
+    .file-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 6px;
+      margin: var(--space-2);
+      font-size: 0.85rem;
+      color: var(--space-primary-light);
+    }
+
+    .file-remove {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: var(--space-4);
+      background: linear-gradient(135deg, var(--space-primary), var(--space-accent));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================
+       FEEDBACK SECTION
+       ========================================== */
+
+    .feedback-grid {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .feedback-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 12px;
+      padding: var(--space-6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: all var(--transition);
+    }
+
+    .feedback-card:hover {
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .feedback-grade {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-success);
+    }
+
+    .feedback-text {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-3);
+    }
+
+    .feedback-teacher {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       ALERT MESSAGE
+       ========================================== */
+
+    .alert {
+      padding: var(--space-4);
+      border-radius: 10px;
+      margin-top: var(--space-4);
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--color-success);
+      color: var(--color-success);
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid var(--color-error);
+      color: var(--color-error);
+    }
+
+    /* ==========================================
+       RESPONSIVE
+       ========================================== */
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page-title {
+        font-size: 2rem;
+      }
+
+      .assignments-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .planet-blue,
+      .planet-purple {
+        display: none;
+      }
+    }
+
+    /* ==========================================
+       ACCESSIBILITY
+       ========================================== */
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--space-primary);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Space Background -->
+  <div class="space-background" role="presentation" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="planet planet-blue"></div>
+    <div class="planet planet-purple"></div>
+  </div>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <a href="dashboard.html" class="logo-section">
+          <div class="logo-icon" role="img" aria-label="SpecLearn logo">📝</div>
+          <span class="logo-text">SpecLearn</span>
+        </a>
+        <a href="dashboard.html" class="back-btn">
+          <span>←</span>
+          <span>Back to Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+      
+      <!-- Page Header -->
+      <section class="page-header">
+        <h1 class="page-title">Assignments & Projects</h1>
+        <p class="page-subtitle">Track your progress and submit your work</p>
+      </section>
+
+      <!-- Stats Overview -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-value" id="totalAssignments">8</div>
+          <div class="stat-label">Total Assignments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value" id="pendingAssignments">3</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="completedAssignments">5</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="averageGrade">87%</div>
+          <div class="stat-label">Average Grade</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-container">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="active" aria-selected="true">
+            Active Assignments
+          </button>
+          <button class="tab" role="tab" data-tab="submit" aria-selected="false">
+            Submit Work
+          </button>
+          <button class="tab" role="tab" data-tab="feedback" aria-selected="false">
+            Feedback & Grades
+          </button>
+        </div>
+
+        <!-- Active Assignments Tab -->
+        <div class="tab-content active" id="activeTab" role="tabpanel">
+          <div class="assignments-grid" id="assignmentsGrid">
+            <!-- Assignments will be dynamically loaded here -->
+          </div>
+        </div>
+
+        <!-- Submit Work Tab -->
+        <div class="tab-content" id="submitTab" role="tabpanel">
+          <div class="submit-section">
+            <h2 class="section-title">
+              <span class="section-icon">📤</span>
+              <span>Submit Your Assignment</span>
+            </h2>
+
+            <form id="submitForm">
+              <div class="form-group">
+                <label for="assignmentSelect" class="form-label">
+                  Select Assignment <span style="color: var(--color-error);">*</span>
+                </label>
+                <select id="assignmentSelect" class="form-select" required>
+                  <option value="" disabled selected>Choose an assignment to submit</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="submissionText" class="form-label">
+                  Submission Description <span style="color: var(--color-error);">*</span>
+                </label>
+                <textarea 
+                  id="submissionText" 
+                  class="form-textarea" 
+                  placeholder="Describe your work, approach, and any challenges you faced..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Upload Files (Optional)</label>
+                <div class="file-upload-area" id="fileUploadArea">
+                  <div class="file-upload-icon">📎</div>
+                  <div class="file-upload-text">Click to upload or drag and drop</div>
+                  <div class="file-upload-hint">PDF, Images, Videos, Audio (Max 50MB)</div>
+                </div>
+                <input 
+                  type="file" 
+                  id="fileInput" 
+                  class="file-input-hidden" 
+                  multiple 
+                  accept=".pdf,.jpg,.jpeg,.png,.mp4,.mp3,.wav"
+                />
+                <div class="selected-files" id="selectedFiles"></div>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">
+                🚀 Submit Assignment
+              </button>
+
+              <div class="alert alert-success" id="successAlert">
+                ✅ Assignment submitted successfully!
+              </div>
+              <div class="alert alert-error" id="errorAlert">
+                ❌ Please fill in all required fields.
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Feedback Tab -->
+        <div class="tab-content" id="feedbackTab" role="tabpanel">
+          <div class="feedback-grid" id="feedbackGrid">
+            <!-- Feedback will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // SPACE BACKGROUND ANIMATION
+    // ==========================================
+
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      const starCount = 150;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+        
+        container.appendChild(star);
+      }
+    }
+
+    createStars();
+
+    // ==========================================
+    // ASSIGNMENTS DATA
+    // ==========================================
+
+    const assignments = [
+      {
+        id: 1,
+        title: 'Essay on Climate Change',
+        subject: 'Environmental Science',
+        description: 'Write a comprehensive essay analyzing the causes and effects of climate change, including potential solutions.',
+        dueDate: '2025-11-28',
+        status: 'pending',
+        grade: null
+      },
+      {
+        id: 2,
+        title: 'Quadratic Equations Practice',
+        subject: 'Mathematics',
+        description: 'Solve the given set of 20 quadratic equations showing all work and steps.',
+        dueDate: '2025-11-25',
+        status: 'submitted',
+        grade: null
+      },
+      {
+        id: 3,
+        title: 'Photosynthesis Lab Report',
+        subject: 'Biology',
+        description: 'Document your observations from the photosynthesis experiment and analyze the results.',
+        dueDate: '2025-11-22',
+        status: 'graded',
+        grade: 92
+      },
+      {
+        id: 4,
+        title: 'World War II Timeline',
+        subject: 'History',
+        description: 'Create a detailed timeline of major events during World War II with descriptions.',
+        dueDate: '2025-11-30',
+        status: 'pending',
+        grade: null
+      },
+      {
+        id: 5,
+        title: 'Poetry Analysis',
+        subject: 'English Literature',
+        description: 'Analyze the themes, literary devices, and meaning of the assigned poems.',
+        dueDate: '2025-11-20',
+        status: 'overdue',
+        grade: null
+      }
+    ];
+
+    const feedbackData = [
+      {
+        assignmentTitle: 'Photosynthesis Lab Report',
+        grade: 92,
+        feedback: 'Excellent work! Your observations were thorough and your analysis showed deep understanding of the process. Consider including more detail about the control variables next time.',
+        teacher: 'Ms. Sarah Johnson',
+        date: '2025-11-19'
+      },
+      {
+        assignmentTitle: 'Previous Math Assignment',
+        grade: 85,
+        feedback: 'Good effort! Your calculations were mostly correct. Pay attention to showing all intermediate steps clearly.',
+        teacher: 'Mr. David Chen',
+        date: '2025-11-15'
+      }
+    ];
+
+    // ==========================================
+    // RENDER ASSIGNMENTS
+    // ==========================================
+
+    function renderAssignments() {
+      const grid = document.getElementById('assignmentsGrid');
+      const select = document.getElementById('assignmentSelect');
+
+      grid.innerHTML = assignments.map(assignment => {
+        const dueDate = new Date(assignment.dueDate);
+        const formattedDate = dueDate.toLocaleDateString('en-US', { 
+          month: 'short', 
+          day: 'numeric', 
+          year: 'numeric' 
+        });
+
+        return `
+          <div class="assignment-card">
+            <div class="assignment-header">
+              <h3 class="assignment-title">${assignment.title}</h3>
+              <span class="assignment-subject">${assignment.subject}</span>
+            </div>
+            <div class="assignment-body">
+              <p class="assignment-description">${assignment.description}</p>
+              <div class="assignment-meta">
+                <div class="assignment-due">
+                  <span>📅</span>
+                  <span>Due: ${formattedDate}</span>
+                </div>
+                <span class="assignment-status status-${assignment.status}">
+                  ${assignment.status.charAt(0).toUpperCase() + assignment.status.slice(1)}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Populate select dropdown with pending assignments
+      const pendingAssignments = assignments.filter(a => a.status === 'pending' || a.status === 'overdue');
+      select.innerHTML = '<option value="" disabled selected>Choose an assignment to submit</option>' +
+        pendingAssignments.map(a => `<option value="${a.id}">${a.title}</option>`).join('');
+    }
+
+    // ==========================================
+    // RENDER FEEDBACK
+    // ==========================================
+
+    function renderFeedback() {
+      const grid = document.getElementById('feedbackGrid');
+
+      grid.innerHTML = feedbackData.map(feedback => `
+        <div class="feedback-card">
+          <div class="feedback-header">
+            <h3 class="feedback-title">${feedback.assignmentTitle}</h3>
+            <div class="feedback-grade">${feedback.grade}%</div>
+          </div>
+          <p class="feedback-text">${feedback.feedback}</p>
+          <p class="feedback-teacher">
+            <strong>Teacher:</strong> ${feedback.teacher} • 
+            <strong>Date:</strong> ${feedback.date}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // TAB SWITCHING
+    // ==========================================
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Update active tab
+        document.querySelectorAll('.tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        // Show corresponding content
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.classList.remove('active');
+        });
+        const tabName = tab.dataset.tab;
+        document.getElementById(tabName + 'Tab').classList.add('active');
+      });
+    });
+
+    // ==========================================
+    // FILE UPLOAD
+    // ==========================================
+
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const selectedFilesDiv = document.getElementById('selectedFiles');
+    let selectedFiles = [];
+
+    fileUploadArea.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      selectedFiles = [...selectedFiles, ...files];
+      displaySelectedFiles();
+    });
+
+    // Drag and drop
+    fileUploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileUploadArea.style.borderColor = 'var(--space-primary)';
+      fileUploadArea.style.background = 'rgba(59, 130, 246, 0.1)';
+    });
+
+    fileUploadArea.addEventListener('dragleave', () => {
+      fileUploadArea.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+      fileUploadArea.style.background = 'transparent';
+    });
+
+    fileUploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUploadArea.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+      fileUploadArea.style.background = 'transparent';
+      
+      const files = Array.from(e.dataTransfer.files);
+      selectedFiles = [...selectedFiles, ...files];
+      displaySelectedFiles();
+    });
+
+    function displaySelectedFiles() {
+      selectedFilesDiv.innerHTML = selectedFiles.map((file, index) => `
+        <span class="file-tag">
+          📎 ${file.name}
+          <span class="file-remove" onclick="removeFile(${index})">×</span>
+        </span>
+      `).join('');
+    }
+
+    function removeFile(index) {
+      selectedFiles.splice(index, 1);
+      displaySelectedFiles();
+    }
+
+    // ==========================================
+    // FORM SUBMISSION
+    // ==========================================
+
+    document.getElementById('submitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const assignmentId = document.getElementById('assignmentSelect').value;
+      const submissionText = document.getElementById('submissionText').value.trim();
+      const successAlert = document.getElementById('successAlert');
+      const errorAlert = document.getElementById('errorAlert');
+
+      // Hide previous alerts
+      successAlert.classList.remove('show');
+      errorAlert.classList.remove('show');
+
+      // Validation
+      if (!assignmentId || !submissionText) {
+        errorAlert.classList.add('show');
+        setTimeout(() => errorAlert.classList.remove('show'), 5000);
+        return;
+      }
+
+      // Simulate submission
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Submitting...';
+
+      setTimeout(() => {
+        // Update assignment status
+        const assignment = assignments.find(a => a.id == assignmentId);
+        if (assignment) {
+          assignment.status = 'submitted';
+        }
+
+        // Show success message
+        successAlert.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🚀 Submit Assignment';
+
+        // Reset form
+        document.getElementById('submitForm').reset();
+        selectedFiles = [];
+        displaySelectedFiles();
+
+        // Re-render assignments
+        renderAssignments();
+
+        // Update stats
+        updateStats();
+
+        setTimeout(() => successAlert.classList.remove('show'), 5000);
+      }, 2000);
+    });
+
+    // ==========================================
+    // UPDATE STATS
+    // ==========================================
+
+    function updateStats() {
+      const total = assignments.length;
+      const pending = assignments.filter(a => a.status === 'pending' || a.status === 'overdue').length;
+      const completed = assignments.filter(a => a.status === 'submitted' || a.status === 'graded').length;
+      const graded = assignments.filter(a => a.grade !== null);
+      const average = graded.length > 0 
+        ? Math.round(graded.reduce((sum, a) => sum + a.grade, 0) / graded.length)
+        : 0;
+
+      document.getElementById('totalAssignments').textContent = total;
+      document.getElementById('pendingAssignments').textContent = pending;
+      document.getElementById('completedAssignments').textContent = completed;
+      document.getElementById('averageGrade').textContent = average + '%';
+    }
+
+    // ==========================================
+    // INITIALIZE
+    // ==========================================
+
+    renderAssignments();
+    renderFeedback();
+    updateStats();
+
+    // Console branding
+    console.log('%c📝 SpecLearn Assignments', 'font-size: 24px; font-weight: bold; color: #3b82f6;');
+    console.log('%cTrack and submit your work', 'font-size: 14px; color: #8b5cf6;');
+
+  </script>
+
+</body>
+</html>

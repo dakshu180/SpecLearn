@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #1b1f38;
+  color: #dde3ff;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.lock-screen {
+  background: #24305e;
+  border-radius: 15px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 0 25px #3a4f9fcc;
+  text-align: center;
+  width: 320px;
+}
+
+.lock-screen h1 {
+  margin-bottom: 1rem;
+}
+
+.lock-screen input {
+  width: 100%;
+  font-size: 1.4rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  margin-bottom: 1rem;
+  text-align: center;
+  letter-spacing: 1rem;
+  color: #223d8d;
+  background: #dae6f9;
+  -webkit-text-security: disc;
+}
+
+.lock-screen button {
+  background: #4466f2;
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 0.7rem 1.6rem;
+  border-radius: 24px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px #4466f2cc;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  user-select: none;
+}
+
+.lock-screen button:hover {
+  background: #2d4ada;
+  transform: scale(1.05);
+  box-shadow: 0 0 35px #5c81ffcc;
+}
+
+#lockMessage {
+  margin-top: 1rem;
+  min-height: 1.3em;
+}
+
+/* Device interface */
+
+.device-interface {
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+  width: 420px;
+  background: linear-gradient(135deg, #283e6f, #415ba5);
+  border-radius: 20px;
+  box-shadow: 0 0 40px #4a6ae0cc;
+  padding: 1.5rem 2rem;
+}
+
+.device-interface header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.device-interface header h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #c1d1ff;
+  user-select: none;
+}
+
+.device-interface header button {
+  background: #ff5555;
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #ff5555bb;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  user-select: none;
+}
+
+.device-interface header button:hover {
+  background: #dd4444;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #ff7777cc;
+}
+
+nav {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-around;
+}
+
+.app-btn {
+  background: #5974f2;
+  padding: 0.8rem 1.4rem;
+  font-size: 1.2rem;
+  border-radius: 20px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 15px #5b7ffc;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  user-select: none;
+}
+
+.app-btn:hover, .app-btn:focus {
+  background: #7f9eff;
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #a3baff;
+}
+
+#appContent {
+  margin-top: 1.8rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  height: 350px;
+  overflow-y: auto;
+  color: #222a5b;
+  font-weight: 600;
+  user-select: text;
+  outline-offset: 4px;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  color: #bdd7ff;
+  font

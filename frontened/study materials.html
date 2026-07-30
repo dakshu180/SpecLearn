@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpecLearn - Comprehensive Study Library</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --space-primary: #3b82f6;
+      --space-primary-light: #60a5fa;
+      --space-secondary: #8b5cf6;
+      --space-secondary-light: #a78bfa;
+      --space-accent: #06b6d4;
+      --bg-space-darker: #020617;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-space-darker);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Animation */
+    .space-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; background: radial-gradient(ellipse at bottom, #1e293b 0%, #020617 100%); }
+    .stars-container { position: absolute; width: 100%; height: 100%; }
+    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+    .nebula { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25; animation: nebulaPulse 15s ease-in-out infinite; }
+    .nebula-1 { width: 400px; height: 400px; background: radial-gradient(circle, #3b82f6, transparent); top: -100px; left: -100px; }
+    .nebula-2 { width: 500px; height: 500px; background: radial-gradient(circle, #8b5cf6, transparent); bottom: -150px; right: -150px; animation-delay: 7s; }
+    @keyframes nebulaPulse { 0%, 100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.2); } }
+
+    /* Layout */
+    .page-wrapper { position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Header */
+    .header { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(148, 163, 184, 0.1); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+    .logo-section { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit; }
+    .logo-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--space-primary), var(--space-secondary)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+    .logo-text { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, var(--space-primary-light), var(--space-secondary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
+    .back-btn { padding: 0.5rem 1rem; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; color: var(--space-primary-light); text-decoration: none; font-weight: 600; transition: all 0.2s; }
+    .back-btn:hover { background: rgba(59, 130, 246, 0.2); transform: translateX(-3px); }
+    
+    .badges { display: flex; gap: 0.5rem; align-items: center; }
+    .badge { padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: capitalize; }
+    .badge-class { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; }
+    .badge-stream { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: #a78bfa; display: none; }
+
+    /* Content */
+    .main-content { flex: 1; padding: 3rem 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+    .page-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fff, #cbd5e1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .page-subtitle { color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem; }
+
+    /* Filter Tabs */
+    .filters { display: flex; gap: 1rem; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 0.5rem; }
+    .filter-btn { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(148, 163, 184, 0.2); color: var(--text-secondary); padding: 0.5rem 1.2rem; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: var(--space-primary); color: white; border-color: var(--space-primary); }
+
+    /* Grid */
+    .materials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    
+    /* Card */
+    .material-card { background: var(--bg-card); backdrop-filter: blur(12px); border-radius: 16px; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .material-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); border-color: rgba(59, 130, 246, 0.4); }
+    .material-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--space-primary), var(--space-secondary)); transform: scaleX(0); transition: 0.3s; }
+    .material-card:hover::before { transform: scaleX(1); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+    .card-icon { font-size: 2.5rem; }
+    .card-type-badge { font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(255,255,255,0.1); text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; line-height: 1.3; }
+    .card-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    .card-meta { display: flex; gap: 1rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .meta-item { display: flex; align-items: center; gap: 0.3rem; }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .tag { font-size: 0.75rem; padding: 0.2rem 0.6rem; background: rgba(59, 130, 246, 0.1); color: var(--space-primary-light); border-radius: 10px; border: 1px solid rgba(59, 130, 246, 0.2); }
+
+    .access-btn { width: 100%; padding: 0.8rem; background: linear-gradient(135deg, var(--space-primary), var(--space-secondary)); border: none; border-radius: 10px; color: white; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: auto; }
+    .access-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+    /* Empty State */
+    .empty-state { text-align: center; padding: 4rem; grid-column: 1 / -1; color: var(--text-muted); }
+    .empty-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .header { flex-direction: column; gap: 1rem; align-items: stretch; }
+      .header-actions { justify-content: space-between; }
+      .materials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="space-background">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="stars-container" id="starsContainer"></div>
+  </div>
+
+  <div class="page-wrapper">
+    <header class="header">
+      <a href="dashboard.html" class="logo-section">
+        <div class="logo-icon">📚</div>
+        <span class="logo-text">SpecLearn</span>
+      </a>
+      <div class="header-actions">
+        <div class="badges">
+          <div class="badge badge-class" id="classBadge">Class --</div>
+          <div class="badge badge-stream" id="streamBadge">Stream</div>
+        </div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <h1 class="page-title">Study Library</h1>
+      <p class="page-subtitle" id="subtitle">Select a subject to filter materials</p>
+
+      <div class="filters" id="subjectFilters">
+        <button class="filter-btn active" onclick="filterBySubject('All')">All Subjects</button>
+      </div>
+
+      <div class="materials-grid" id="materialsGrid">
+        </div>
+    </main>
+  </div>
+
+  <script>
+    // --- 1. Background Animation ---
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        container.appendChild(star);
+      }
+    }
+    createStars();
+
+    // --- 2. User Data Handling ---
+    function getUserData() {
+      const data = JSON.parse(localStorage.getItem('speclearn_user') || '{}');
+      return {
+        class: data.studentClass || 'Class 10', 
+        stream: (data.stream || '').toLowerCase(), // e.g., 'pcm', 'commerce_math'
+        name: data.firstName || 'Student'
+      };
+    }
+
+    const user = getUserData();
+    let currentMaterials = [];
+
+    // --- 3. HUGE DATABASE OF MATERIALS (Section Wise) ---
+    const database = {
+      // PRIMARY SCHOOL (1-5)
+      'Class 1': [
+        { title: 'Fun with Phonics', subject: 'English', type: 'Video', dur: '10m', icon: '🅰️', tags: ['Basics'] },
+        { title: 'Counting 1-50', subject: 'Math', type: 'Game', dur: '15m', icon: '🔢', tags: ['Numbers'] },
+        { title: 'My Family & Home', subject: 'EVS', type: 'PDF', dur: '5pg', icon: '🏠', tags: ['Social'] },
+        { title: 'Colors & Shapes', subject: 'Art', type: 'Video', dur: '12m', icon: '🎨', tags: ['Creative'] },
+        { title: 'Hindi Varnmala', subject: 'Hindi', type: 'Video', dur: '20m', icon: '🕉️', tags: ['Language'] }
+      ],
+      'Class 2': [
+        { title: 'Simple Stories', subject: 'English', type: 'PDF', dur: '8pg', icon: '📖', tags: ['Reading'] },
+        { title: 'Addition & Subtraction', subject: 'Math', type: 'Quiz', dur: '15m', icon: '➕', tags: ['Arithmetic'] },
+        { title: 'Plants Around Us', subject: 'EVS', type: 'Video', dur: '10m', icon: '🌱', tags: ['Nature'] },
+        { title: 'Good Habits', subject: 'Moral Science', type: 'Video', dur: '8m', icon: '🙏', tags: ['Values'] }
+      ],
+      'Class 3': [
+        { title: 'Nouns & Verbs', subject: 'English', type: 'Video', dur: '15m', icon: '📝', tags: ['Grammar'] },
+        { title: 'Multiplication Tables', subject: 'Math', type: 'Game', dur: '20m', icon: '✖️', tags: ['Tables'] },
+        { title: 'The Water Cycle', subject: 'Science', type: 'Video', dur: '12m', icon: '💧', tags: ['Environment'] },
+        { title: 'Our Solar System', subject: 'Social Studies', type: 'Video', dur: '18m', icon: '🪐', tags: ['Space'] },
+        { title: 'Computer Basics', subject: 'Computer', type: 'PDF', dur: '10pg', icon: '💻', tags: ['Tech'] }
+      ],
+      'Class 4': [
+        { title: 'Reading Comprehension', subject: 'English', type: 'PDF', dur: '12pg', icon: '🧐', tags: ['Reading'] },
+        { title: 'Fractions Intro', subject: 'Math', type: 'Video', dur: '20m', icon: '🍰', tags: ['Numbers'] },
+        { title: 'States of Matter', subject: 'Science', type: 'Video', dur: '15m', icon: '🧊', tags: ['Physics'] },
+        { title: 'Maps & Globes', subject: 'Social Studies', type: 'PDF', dur: '15pg', icon: '🗺️', tags: ['Geography'] }
+      ],
+      'Class 5': [
+        { title: 'Story Writing', subject: 'English', type: 'PDF', dur: '6pg', icon: '✍️', tags: ['Creative'] },
+        { title: 'Decimals & Percentage', subject: 'Math', type: 'Video', dur: '25m', icon: '➗', tags: ['Advanced Math'] },
+        { title: 'Human Body Systems', subject: 'Science', type: 'Video', dur: '30m', icon: '🫀', tags: ['Biology'] },
+        { title: 'Freedom Fighters', subject: 'Social Studies', type: 'PDF', dur: '20pg', icon: '🇮🇳', tags: ['History'] }
+      ],
+
+      // MIDDLE SCHOOL (6-8)
+      'Class 6': [
+        { title: 'Algebra Introduction', subject: 'Math', type: 'Video', dur: '25m', icon: '📐', tags: ['Algebra'] },
+        { title: 'Ratio & Proportion', subject: 'Math', type: 'PDF', dur: '15pg', icon: '⚖️', tags: ['Arithmetic'] },
+        { title: 'Food: Where does it come from?', subject: 'Science', type: 'Video', dur: '20m', icon: '🍲', tags: ['Biology'] },
+        { title: 'Separation of Substances', subject: 'Science', type: 'Lab', dur: '30m', icon: '⚗️', tags: ['Chemistry'] },
+        { title: 'The Earth in Solar System', subject: 'Geography', type: 'Video', dur: '22m', icon: '🌍', tags: ['Geo'] },
+        { title: 'Ashoka The Great', subject: 'History', type: 'PDF', dur: '18pg', icon: '👑', tags: ['Ancient'] },
+        { title: 'Diversity & Discrimination', subject: 'Civics', type: 'Video', dur: '15m', icon: '🤝', tags: ['Society'] }
+      ],
+      'Class 7': [
+        { title: 'Integers & Fractions', subject: 'Math', type: 'Quiz', dur: '30m', icon: '#️⃣', tags: ['Numbers'] },
+        { title: 'Simple Equations', subject: 'Math', type: 'Video', dur: '25m', icon: '🟰', tags: ['Algebra'] },
+        { title: 'Acids, Bases & Salts', subject: 'Science', type: 'Video', dur: '35m', icon: '🧪', tags: ['Chemistry'] },
+        { title: 'Respiration in Organisms', subject: 'Science', type: 'PDF', dur: '12pg', icon: '🫁', tags: ['Biology'] },
+        { title: 'The Mughal Empire', subject: 'History', type: 'Video', dur: '40m', icon: '🕌', tags: ['Medieval'] },
+        { title: 'Our Environment', subject: 'Geography', type: 'PDF', dur: '20pg', icon: '🌳', tags: ['Environment'] },
+        { title: 'Understanding Media', subject: 'Civics', type: 'Video', dur: '20m', icon: '📺', tags: ['Media'] }
+      ],
+      'Class 8': [
+        { title: 'Linear Equations', subject: 'Math', type: 'Video', dur: '40m', icon: '📈', tags: ['Algebra'] },
+        { title: 'Mensuration', subject: 'Math', type: 'PDF', dur: '25pg', icon: '📏', tags: ['Geometry'] },
+        { title: 'Force and Pressure', subject: 'Science', type: 'Video', dur: '30m', icon: '🏋️', tags: ['Physics'] },
+        { title: 'Cell Structure', subject: 'Science', type: '3D Model', dur: '15m', icon: '🦠', tags: ['Biology'] },
+        { title: 'Weavers, Iron Smelters', subject: 'History', type: 'PDF', dur: '22pg', icon: '🏭', tags: ['Modern'] },
+        { title: 'Resources', subject: 'Geography', type: 'Video', dur: '20m', icon: '⛏️', tags: ['Eco'] },
+        { title: 'The Indian Constitution', subject: 'Civics', type: 'PDF', dur: '15pg', icon: '📜', tags: ['Law'] },
+        { title: 'Python Introduction', subject: 'Computer', type: 'Code', dur: '45m', icon: '🐍', tags: ['Coding'] }
+      ],
+
+      // HIGH SCHOOL (9-10)
+      'Class 9': [
+        { title: 'Laws of Motion', subject: 'Physics', type: 'Video', dur: '45m', icon: '🍎', tags: ['Science'] },
+        { title: 'Atoms & Molecules', subject: 'Chemistry', type: 'PDF', dur: '30pg', icon: '⚛️', tags: ['Science'] },
+        { title: 'Fundamental Unit of Life', subject: 'Biology', type: 'Video', dur: '35m', icon: '🔬', tags: ['Science'] },
+        { title: 'Polynomials', subject: 'Math', type: 'Quiz', dur: '40m', icon: '📉', tags: ['Math'] },
+        { title: 'French Revolution', subject: 'History', type: 'Video', dur: '50m', icon: '🇫🇷', tags: ['Social'] },
+        { title: 'Drainage Systems', subject: 'Geography', type: 'PDF', dur: '20pg', icon: '🌊', tags: ['Social'] },
+        { title: 'Constitutional Design', subject: 'Pol. Science', type: 'Video', dur: '30m', icon: '⚖️', tags: ['Social'] },
+        { title: 'Poverty as a Challenge', subject: 'Economics', type: 'PDF', dur: '15pg', icon: '💸', tags: ['Social'] }
+      ],
+      'Class 10': [
+        { title: 'Light: Reflection', subject: 'Physics', type: 'Video', dur: '50m', icon: '🔦', tags: ['Science'] },
+        { title: 'Carbon Compounds', subject: 'Chemistry', type: 'PDF', dur: '40pg', icon: '💎', tags: ['Science'] },
+        { title: 'Life Processes', subject: 'Biology', type: '3D Model', dur: '30m', icon: '🧬', tags: ['Science'] },
+        { title: 'Trigonometry', subject: 'Math', type: 'Video', dur: '60m', icon: '📐', tags: ['Math'] },
+        { title: 'Nationalism in India', subject: 'History', type: 'Video', dur: '55m', icon: '🇮🇳', tags: ['Social'] },
+        { title: 'Agriculture', subject: 'Geography', type: 'PDF', dur: '25pg', icon: '🌾', tags: ['Social'] },
+        { title: 'Federalism', subject: 'Pol. Science', type: 'Video', dur: '25m', icon: '🏛️', tags: ['Social'] },
+        { title: 'Money and Credit', subject: 'Economics', type: 'PDF', dur: '20pg', icon: '💳', tags: ['Social'] }
+      ],
+
+      // SENIOR SECONDARY (11-12) - STREAM BASED
+      // NOTE: 'stream_tags' help filter content based on user's stream selection
+      'Class 11': [
+        // SCIENCE (PCM/PCB)
+        { title: 'Kinematics', subject: 'Physics', type: 'Video', dur: '1h', icon: '🚀', stream_tags: ['pcm', 'pcb', 'pcmb', 'engineering', 'medical'] },
+        { title: 'Thermodynamics', subject: 'Physics', type: 'PDF', dur: '45pg', icon: '🔥', stream_tags: ['pcm', 'pcb', 'pcmb', 'engineering', 'medical'] },
+        { title: 'Chemical Bonding', subject: 'Chemistry', type: 'Video', dur: '50m', icon: '🔗', stream_tags: ['pcm', 'pcb', 'pcmb', 'engineering', 'medical'] },
+        { title: 'Sets & Functions', subject: 'Math', type: 'Video', dur: '55m', icon: '📊', stream_tags: ['pcm', 'pcmb', 'commerce_math'] },
+        { title: 'Biological Classification', subject: 'Biology', type: 'PDF', dur: '35pg', icon: '🦠', stream_tags: ['pcb', 'pcmb', 'medical'] },
+        { title: 'Python Lists & Tuples', subject: 'Computer Sci', type: 'Code', dur: '40m', icon: '💻', stream_tags: ['pcm_cs', 'commerce_cs'] },
+        
+        // COMMERCE
+        { title: 'Accounting Equation', subject: 'Accountancy', type: 'Video', dur: '45m', icon: '📒', stream_tags: ['commerce'] },
+        { title: 'Forms of Business', subject: 'Business Studies', type: 'PDF', dur: '30pg', icon: '🏢', stream_tags: ['commerce'] },
+        { title: 'Microeconomics Intro', subject: 'Economics', type: 'Video', dur: '40m', icon: '📉', stream_tags: ['commerce', 'arts_economics'] },
+        
+        // ARTS
+        { title: 'Early Societies', subject: 'History', type: 'PDF', dur: '25pg', icon: '🏺', stream_tags: ['arts'] },
+        { title: 'Political Theory', subject: 'Pol. Science', type: 'Video', dur: '35m', icon: '🗣️', stream_tags: ['arts'] },
+        { title: 'Psychology Basics', subject: 'Psychology', type: 'Video', dur: '40m', icon: '🧠', stream_tags: ['arts', 'arts_psychology'] },
+        
+        // COMMON
+        { title: 'Hornbill: The Portrait of a Lady', subject: 'English', type: 'Audio', dur: '20m', icon: '👵', stream_tags: ['all'] }
+      ],
+      
+      'Class 12': [
+        // SCIENCE
+        { title: 'Electrostatics', subject: 'Physics', type: 'Video', dur: '1.2h', icon: '⚡', stream_tags: ['pcm', 'pcb', 'pcmb'] },
+        { title: 'Optics', subject: 'Physics', type: 'Lab', dur: '40m', icon: '👓', stream_tags: ['pcm', 'pcb', 'pcmb'] },
+        { title: 'Solutions', subject: 'Chemistry', type: 'PDF', dur: '50pg', icon: '🧪', stream_tags: ['pcm', 'pcb', 'pcmb'] },
+        { title: 'Calculus: Integrals', subject: 'Math', type: 'Video', dur: '2h', icon: '∫', stream_tags: ['pcm', 'pcmb', 'commerce_math'] },
+        { title: 'Genetics & Evolution', subject: 'Biology', type: 'Video', dur: '1h', icon: '🧬', stream_tags: ['pcb', 'pcmb'] },
+        { title: 'Database Management', subject: 'Computer Sci', type: 'SQL', dur: '50m', icon: '🗄️', stream_tags: ['pcm_cs', 'commerce_cs'] },
+
+        // COMMERCE
+        { title: 'Partnership Firms', subject: 'Accountancy', type: 'Video', dur: '1h', icon: '🤝', stream_tags: ['commerce'] },
+        { title: 'Financial Management', subject: 'Business Studies', type: 'PDF', dur: '40pg', icon: '💰', stream_tags: ['commerce'] },
+        { title: 'Macroeconomics: Money', subject: 'Economics', type: 'Video', dur: '45m', icon: '🏦', stream_tags: ['commerce', 'arts_economics'] },
+
+        // ARTS
+        { title: 'Bricks, Beads and Bones', subject: 'History', type: 'Video', dur: '50m', icon: '🧱', stream_tags: ['arts'] },
+        { title: 'Cold War Era', subject: 'Pol. Science', type: 'PDF', dur: '30pg', icon: '🧊', stream_tags: ['arts'] },
+        { title: 'Social Institutions', subject: 'Sociology', type: 'Video', dur: '35m', icon: '👥', stream_tags: ['arts'] },
+
+        // COMMON
+        { title: 'The Last Lesson', subject: 'English', type: 'PDF', dur: '15pg', icon: '🇫🇷', stream_tags: ['all'] }
+      ]
+    };
+
+    // --- 4. Render Functions ---
+    function init() {
+      // Set Header info
+      document.getElementById('classBadge').textContent = user.class;
+      
+      const streamBadge = document.getElementById('streamBadge');
+      if (['Class 11', 'Class 12'].includes(user.class)) {
+        streamBadge.style.display = 'block';
+        streamBadge.textContent = user.stream.replace(/_/g, ' ');
+      }
+
+      // 1. Get Materials for Class
+      let materials = database[user.class] || [];
+
+      // 2. Filter by Stream (Only for 11/12)
+      if (['Class 11', 'Class 12'].includes(user.class)) {
+        materials = materials.filter(item => {
+          if (item.stream_tags.includes('all')) return true;
+          // Check if any tag matches user stream parts
+          // e.g. user='pcm_cs' matches tag 'pcm' or 'pcm_cs' or 'engineering'
+          const uStream = user.stream;
+          return item.stream_tags.some(tag => uStream.includes(tag) || (tag === 'commerce' && uStream.includes('commerce')) || (tag === 'arts' && uStream.includes('arts')));
+        });
+      }
+
+      currentMaterials = materials;
+      
+      // 3. Generate Subject Filters
+      const subjects = ['All', ...new Set(materials.map(m => m.subject))];
+      const filterContainer = document.getElementById('subjectFilters');
+      filterContainer.innerHTML = subjects.map(sub => 
+        `<button class="filter-btn ${sub === 'All' ? 'active' : ''}" onclick="filterBySubject('${sub}')">${sub}</button>`
+      ).join('');
+
+      renderCards(materials);
+    }
+
+    function filterBySubject(subject) {
+      // Update UI active state
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === subject);
+      });
+
+      if (subject === 'All') {
+        renderCards(currentMaterials);
+      } else {
+        const filtered = currentMaterials.filter(m => m.subject === subject);
+        renderCards(filtered);
+      }
+    }
+
+    function renderCards(items) {
+      const grid = document.getElementById('materialsGrid');
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h3>No Materials Found</h3>
+            <p>Try selecting a different subject or check back later.</p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((item, index) => {
+        // Create Card HTML
+        const card = document.createElement('div');
+        card.className = 'material-card';
+        card.style.animationDelay = `${index * 0.05}s`;
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-icon">${item.icon}</div>
+            <span class="card-type-badge">${item.type}</span>
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-desc">Comprehensive study material for ${item.subject}. Click to access full content.</p>
+          <div class="card-meta">
+            <div class="meta-item"><span>📚</span> ${item.subject}</div>
+            <div class="meta-item"><span>⏱️</span> ${item.dur}</div>
+          </div>
+          <div class="card-tags">
+            ${item.tags ? item.tags.map(t => `<span class="tag">#${t}</span>`).join('') : ''}
+          </div>
+          <button class="access-btn" onclick="openMaterial('${item.title}')">Start Learning</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openMaterial(title) {
+      // Simulation of opening material
+      alert(`🚀 Opening Material:\n"${title}"\n\n(In a real app, this would open a PDF viewer or Video player)`);
+    }
+
+    // Start
+    init();
+
+  </script>
+</body>
+</html>
